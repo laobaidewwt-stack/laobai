@@ -31,6 +31,9 @@ ul{list-style:none}
 li{margin:0;border-bottom:1px solid #e6f4ec}
 li a{display:block;padding:9px 2px;color:#3370ff;text-decoration:none;font-size:15px;line-height:1.6}
 li a:hover{text-decoration:underline}
+li[data-number]{display:grid;grid-template-columns:2.35rem minmax(0,1fr);align-items:start;column-gap:4px}
+li[data-number] a{grid-column:2;overflow-wrap:anywhere}
+li .item-number{grid-column:1;padding:9px 0;color:#4e7560;font-size:14px;line-height:24px;font-variant-numeric:tabular-nums}
 li.hidden{display:none}
 .donate{margin-top:22px;text-align:center;color:#2e4438;font-size:14px;line-height:1.8}
 .donate img{width:180px;height:auto;margin-top:10px;border:1px solid #e6f4ec;border-radius:10px}
@@ -50,210 +53,213 @@ li.hidden{display:none}
 <p class="count"><a href="#nov-late" style="color:#15764a">跳到本次新增（73 项）↓</a></p>
 <p class="count" id="count" aria-live="polite">共 191 项</p>
 <ul id="list">
-  <li data-number="001"><a href="https://pan.baidu.com/s/1kRC9mk_WKydPHnMC3A3Wwg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《失忆后和死对头结婚了》2026</a></li>
-  <li data-number="002"><a href="https://pan.baidu.com/s/1E_S2CqPuTHROUlzuObhI3A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《误闯女皇的枕边》2026</a></li>
-  <li data-number="003"><a href="https://pan.baidu.com/s/1Dq7JpxafmJHgf8V4m2S6zg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《逃婚千金撞上赏金猎人》2026</a></li>
-  <li data-number="004"><a href="https://pan.baidu.com/s/1wtzhvWYuBOBSidsvNjYBjQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女总裁的五百万怪力娇妻》2026</a></li>
-  <li data-number="005"><a href="https://pan.baidu.com/s/1VSfKdIYEVv7bBEp9-AnIdA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《她在婚礼上先吻了我》2026</a></li>
-  <li data-number="006"><a href="https://pan.baidu.com/s/1uM4QPrBNi0-Pv-A7dObrdQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《浴缸里捡来的海妖公主》2026</a></li>
-  <li data-number="007"><a href="https://pan.baidu.com/s/1RSeGcuYG5vD8O8gArpK3sw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的仿生战神女友》2026</a></li>
-  <li data-number="008"><a href="https://pan.baidu.com/s/1KjT1ME9Uv848nt5ftYFeKw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的直女新娘是仇家千金》2026</a></li>
-  <li data-number="009"><a href="https://pan.baidu.com/s/1y_x2ncX-C2UyXlotQIVJKw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《误入女巫的私宠游戏》2026</a></li>
-  <li data-number="010"><a href="https://pan.baidu.com/s/1GErw0q7UkZzXDJKG8xFn0Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《诅咒因你而终》2026</a></li>
-  <li data-number="011"><a href="https://pan.baidu.com/s/1eBoY2Rw4EPcPVwMIubsONA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《卖给吸血鬼女王》2026</a></li>
-  <li data-number="012"><a href="https://pan.baidu.com/s/1i7u4lo8SU3VlKZKJVZlu9Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《她镜头下的禁忌恋人》2026</a></li>
-  <li data-number="013"><a href="https://pan.baidu.com/s/1NOdtpyqQ6fH2AokSRi6htA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暗月女王的私藏月光》2026</a></li>
-  <li data-number="014"><a href="https://pan.baidu.com/s/1FEeR0D7HqnNy-TDq7X7zSg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王的私藏画师》2026</a></li>
-  <li data-number="015"><a href="https://pan.baidu.com/s/1fS5hPZwGbsT9FusuhWuoVw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《糟糕，我的包养对象是豪门千金》2026</a></li>
-  <li data-number="016"><a href="https://pan.baidu.com/s/1BZbGv-Rcdka5UjIL133NSg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《甩了渣男，闪婚女教父》2026</a></li>
-  <li data-number="017"><a href="https://pan.baidu.com/s/16CXxUZHCnhdhOGfKzIYIWQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿进禁忌漫画，替哥哥嫁给蛇族女王》2026</a></li>
-  <li data-number="018"><a href="https://pan.baidu.com/s/1dPXD5NIIza-_mrf2tOB8yg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《以她之名，甘愿臣服》2026</a></li>
-  <li data-number="019"><a href="https://pan.baidu.com/s/1CM6tvjTxuUY2EsCLfTKylg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《错嫁狼族，嫂子才是命定恋人》2026</a></li>
-  <li data-number="020"><a href="https://pan.baidu.com/s/1pZfxGB_9VolhPlClvIhopA?pwd=lenb" target="_blank" rel="noopener noreferrer">交换身份过圣诞</a></li>
-  <li data-number="021"><a href="https://pan.baidu.com/s/1qkQj_RwsAbnNyh4H4CW5nQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《假装陌生，偏偏还爱你》2026</a></li>
-  <li data-number="022"><a href="https://pan.baidu.com/s/1r0218fypVEvqROwRjM-1sQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《六位女Alpha的命定魅魔》2026</a></li>
-  <li data-number="023"><a href="https://pan.baidu.com/s/1HyOL3J_Zggun4ltghK5XRg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《换上龙心后，我吻了王后》2026</a></li>
-  <li data-number="024"><a href="https://pan.baidu.com/s/1Hj6keiA1-1NCYyDEx6i0aQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《叛骑复仇：俘获旧主》2026</a></li>
-  <li data-number="025"><a href="https://pan.baidu.com/s/1uHiJ3gQwAo7D1aW20lFMtw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《总裁的契约假未婚妻》2026</a></li>
-  <li data-number="026"><a href="https://pan.baidu.com/s/1xvLsefExkuEzMPzK64YZ7w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《监狱长前任偏要囚宠我》2026</a></li>
-  <li data-number="027"><a href="https://pan.baidu.com/s/1EV4zdJT98433Fbu8Lgk-ZQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《婚礼被弃，财阀千金为我加冕》2026</a></li>
-  <li data-number="028"><a href="https://pan.baidu.com/s/1kfVPe7EG-NOQNnz_eCCPxQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《闺蜜的妈妈，是我的秘密情人》2026</a></li>
-  <li data-number="029"><a href="https://pan.baidu.com/s/1St-K7vXYOdBd1V7z1ZiLaQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《欠女公爵的债，用吻来还》2026</a></li>
-  <li data-number="030"><a href="https://pan.baidu.com/s/1ymQueVGw1E-cFAIwewfr1Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《丈夫送來的女友》2026</a></li>
-  <li data-number="031"><a href="https://pan.baidu.com/s/1Ssl-ebXB65XO84HeE_Gg-g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暗恋十年，我怀了血族女王的崽》2026</a></li>
-  <li data-number="032"><a href="https://pan.baidu.com/s/1NmDL5bzmT0GzlPfxFmQnWg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿书后，我怀了龙族公主的崽》2026</a></li>
-  <li data-number="033"><a href="https://pan.baidu.com/s/18x2LP8veJw64uEIRAX8qxA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《婆婆的掌心囚爱》2026</a></li>
-  <li data-number="034"><a href="https://pan.baidu.com/s/1_JtR1Xp-JD1smTq-KTeKsQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《她是千金，我是佣人之女》2026</a></li>
-  <li data-number="035"><a href="https://pan.baidu.com/s/1AeOohTO0yom21xeW-ADxxQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《乖女孩，向她的女王臣服》2026</a></li>
-  <li data-number="036"><a href="https://pan.baidu.com/s/1nX0F1zqP_yIuxAvCCy3AZQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《霸道总裁的秘密继承人》高清</a></li>
-  <li data-number="037"><a href="https://pan.baidu.com/s/1S-hprKDJ3fZtosJ0vch0PQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《王冠之下，她是我的禁忌》2026</a></li>
-  <li data-number="038"><a href="https://pan.baidu.com/s/1aRHiclqRkBNZMVkhueD8FQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《前任，改口叫妈咪》2026</a></li>
-  <li data-number="039"><a href="https://pan.baidu.com/s/1nTuJUwFJAlNvtqWa6YtDiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《逃婚后睡了黑帮未婚妻》2026</a></li>
-  <li data-number="040"><a href="https://pan.baidu.com/s/11kgKeZJgg37JKNlyd-dEIA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《吸血鬼教授的专属夜课》2026</a></li>
-  <li data-number="041"><a href="https://pan.baidu.com/s/1fZvN57AjQsSFt-l8U3dUHw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《总裁大人别咬我》2026</a></li>
-  <li data-number="042"><a href="https://pan.baidu.com/s/1sKR7dJPG95FbUSBvo_wYVQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《被妈妈的闺蜜驯服了》2026</a></li>
-  <li data-number="043"><a href="https://pan.baidu.com/s/1WdSpKJjDS5do4iM2vwc9RA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女教父的满级小保姆》2026</a></li>
-  <li data-number="044"><a href="https://pan.baidu.com/s/1sGOjCHHORZOfhj4eeGvurw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《她的独占情人》2026</a></li>
-  <li data-number="045"><a href="https://pan.baidu.com/s/16nBfA3z-FlfrLcwYaskihQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿成恶毒女配后，被女主缠上了》2026</a></li>
-  <li data-number="046"><a href="https://pan.baidu.com/s/1P2NH6KmAnearASh99tUyjw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女王的私有女主角》2026</a><a href="https://pan.baidu.com/s/1CrKg_J9QixomczrfeqJcQw?pwd=lenb" target="_blank" rel="noopener noreferrer">另一个网盘链接（Cast Me, My Queen）</a></li>
-  <li data-number="047"><a href="https://pan.baidu.com/s/1d0uzWtaLDd5s5DtJffOilA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《救命！女总裁看上我了》2026</a></li>
-  <li data-number="048"><a href="https://pan.baidu.com/s/1o2nMqF2oAMUo1hiXk1dVzg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《仇人竟成了我的枕边人》2026</a></li>
-  <li data-number="049"><a href="https://pan.baidu.com/s/15HK-x6qIf-t2KevXDZTLFg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《游戏终局：复仇誓约》2026</a></li>
-  <li data-number="050"><a href="https://pan.baidu.com/s/1P8UTYPN3lLtc_HpoGm2AEw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《装傻撩上黑帮教母》2026</a></li>
-  <li data-number="051"><a href="https://pan.baidu.com/s/1or2LZWqcswG6srj93ZZb1w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暴戾女教父的替嫁解药》2026</a></li>
-  <li data-number="052"><a href="https://pan.baidu.com/s/1n_ry-rwYVoWtL205nBFiRQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《病娇前任只认我这味药》2026</a></li>
-  <li data-number="053"><a href="https://pan.baidu.com/s/1cCz60d8Zg46lDK6Htv14Nw?pwd=lenb" target="_blank" rel="noopener noreferrer">《医生的秘密处方》</a></li>
-  <li data-number="054"><a href="https://pan.baidu.com/s/15k91-ns3aKrEDe0-gti_fw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和霸道千金共感后怀孕了》2026</a></li>
-  <li data-number="055"><a href="https://pan.baidu.com/s/1QSGHBQJgcdg0WfbdQDJSVQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《五岁重生救我的反派妈妈》2026</a></li>
-  <li data-number="056"><a href="https://pan.baidu.com/s/1hlwdVZL77w5jZ_mh0UhEfQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王抢我做新娘》2026</a></li>
-  <li data-number="057"><a href="https://pan.baidu.com/s/1Zk9hG1uHHETcnJITvGjcFA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《总统千金的假婚真爱》2026</a></li>
-  <li data-number="058"><a href="https://pan.baidu.com/s/1YRHfb1V--Ku4PeGMXqcC1w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶魔典狱长的专属囚宠》2026</a></li>
-  <li data-number="059"><a href="https://pan.baidu.com/s/1lZvmpA2aV26EudBShrbKXw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《滑进冰山教练的心尖》2026</a></li>
-  <li data-number="060"><a href="https://pan.baidu.com/s/1MyCB_tsWj5pVi4stZo0LOw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《禁忌之恋：他的继母，我的命定女王》2026</a></li>
-  <li data-number="061"><a href="https://pan.baidu.com/s/13b58mmvRv-QqFNDHXcWE5Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶女是公主唯一解药》2026</a></li>
-  <li data-number="062"><a href="https://pan.baidu.com/s/11xI_YD4GOTOAaqw2S-V94g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《从她的囚徒到她的妻》2026</a></li>
-  <li data-number="063"><a href="https://pan.baidu.com/s/1Z8HdTJkUvPBLDAsLSfpxCA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女公爵为她的笼中雀低头》2026</a></li>
-  <li data-number="064"><a href="https://pan.baidu.com/s/1PmckyeRgpiDIm6XILlc-dw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《开着恋爱滤镜攻略恐怖女王》2026</a></li>
-  <li data-number="065"><a href="https://pan.baidu.com/s/1-s6HX61wrwokobWAIxzoiw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《爱上男友的黑帮继母》2026</a></li>
-  <li data-number="066"><a href="https://pan.baidu.com/s/1Ij5iwgMFQrHah-HsA3ADTw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和赛车死对头假戏真做了》2026</a></li>
-  <li data-number="067"><a href="https://pan.baidu.com/s/1oqe2q1uCARH-pIjARua4KA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《带球跑后，被机长前任缠上了》2026</a></li>
-  <li data-number="068"><a href="https://pan.baidu.com/s/1kbaCsPuiwCGg5UjLwJV2ug?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《保护名单上的前任》2026</a></li>
-  <li data-number="069"><a href="https://pan.baidu.com/s/1lLYb3vjSNLkzn5VURiNgzw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《跪下，老板》2026</a></li>
-  <li data-number="070"><a href="https://pan.baidu.com/s/1XIp0_xPkiXy4aIboDsX6NA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《蛇女盯上我后，竹马急了》2026</a></li>
-  <li data-number="071"><a href="https://pan.baidu.com/s/16TAUoWqmlDa_qkZRTCFQRA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《原来你一直在等我》2026</a></li>
-  <li data-number="072"><a href="https://pan.baidu.com/s/11odJD8ie8652Tr_f9uTbZw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《前未婚夫的母亲要娶我》2026</a></li>
-  <li data-number="073"><a href="https://pan.baidu.com/s/1tkvNo4CMPjlh-fIZAuismQ?pwd=lenb" target="_blank" rel="noopener noreferrer">泰爱的烙印</a></li>
-  <li data-number="074"><a href="https://pan.baidu.com/s/1eUwk1335l1XtfmFlrDt16Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮千金的枕边欢》2026</a></li>
-  <li data-number="075"><a href="https://pan.baidu.com/s/1ge8lSLRoPApHp8xteqbNcA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《总裁的秘密主人》2026</a></li>
-  <li data-number="076"><a href="https://pan.baidu.com/s/1okyB9GOaYzBVkh6SJOjIqw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的网恋女友是我的教授》2026</a></li>
-  <li data-number="077"><a href="https://pan.baidu.com/s/1Gf0mYlaY0lDtEJNXvCuqiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《蛇蝎夫人偏要我越界》2026</a></li>
-  <li data-number="078"><a href="https://pan.baidu.com/s/1IOjW8AKkCcZAJG6Je4IFvA?pwd=lenb" target="_blank" rel="noopener noreferrer">泰.她的法则</a></li>
-  <li data-number="079"><a href="https://pan.baidu.com/s/1EUro4_FsaP5EY86xoyejAw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《精灵女王的致命偏宠》2026</a></li>
-  <li data-number="080"><a href="https://pan.baidu.com/s/1ud2AuSwXXLZ8ihO0UTaDWg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女魔头的独家契约》2026</a></li>
-  <li data-number="081"><a href="https://pan.baidu.com/s/1qFTDweJXOTBOQzG4m1lRTg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《冰山总裁偏要圈养我》2026</a></li>
-  <li data-number="082"><a href="https://pan.baidu.com/s/1MiiBqmm5RUB-6wN9MomwLg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《他毁约后，我成了黑帮女王的偏爱》2026</a></li>
-  <li data-number="083"><a href="https://pan.baidu.com/s/1-Zlp9zBQDtk4TZD0sAuRMA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《姐姐的心上人，我要定了》2026</a></li>
-  <li data-number="084"><a href="https://pan.baidu.com/s/15WdGArBO4uXb5_Ge1GYpHA?pwd=lenb" target="_blank" rel="noopener noreferrer">泰爱恨交织</a></li>
-  <li data-number="085"><a href="https://pan.baidu.com/s/1CTzV0xJUdHkPYDvVoHEW-Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《禁欲导师，被龙女撩到破戒》2026</a></li>
-  <li data-number="086"><a href="https://pan.baidu.com/s/1GRly4DIgZOFD8oQe_Sp2JA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《霸凌我的财阀千金，别想独占我》2026</a></li>
-  <li data-number="087"><a href="https://pan.baidu.com/s/1bS0VUbAZ1eEBkw7nKINIIA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶魔寻了百年的天使》2026</a></li>
-  <li data-number="088"><a href="https://pan.baidu.com/s/1Us90DhG4GujVR_3WVI9PNg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暗恋对象的死对头偏要我》2023</a></li>
-  <li data-number="089"><a href="https://pan.baidu.com/s/1EuafOPoKgD_JSYAMLjSD_g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的狱中女友是财阀千金》2026</a></li>
-  <li data-number="090"><a href="https://pan.baidu.com/s/1z2VRI8XNPbierdNlSo1Nuw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《偷我脸孔嫁我爱人》2026</a></li>
-  <li data-number="091"><a href="https://pan.baidu.com/s/104c78I6dKVIqCI-qKLEOJw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《为她诱君，至死沉沦》2026</a></li>
-  <li data-number="092"><a href="https://pan.baidu.com/s/1Nd9GIju7duh1LCPTFSHiGA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《财阀继姐，别只把我当妹妹》2026</a></li>
-  <li data-number="093"><a href="https://pan.baidu.com/s/1TAg84MnApYZgSuuHB-XbjQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑玫瑰复仇：血与谎言》2026</a></li>
-  <li data-number="094"><a href="https://pan.baidu.com/s/1Rmql-jEE9W-khPBIBOAUwQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《被我拉黑的网恋女友成了我的班长》2026</a></li>
-  <li data-number="095"><a href="https://pan.baidu.com/s/1yQwWGYvyIAfM0V5sWlS23A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女教父错认的一夜情人》2026</a><a href="https://pan.baidu.com/s/1buL5kS_qX_xs-xmlfKeQkg?pwd=lenb" target="_blank" rel="noopener noreferrer">另一个网盘链接（女教父错认的人）</a></li>
-  <li data-number="096"><a href="https://pan.baidu.com/s/1ol_r4RprLNG0fGaSVJAIhQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《诱惑人夫后爱上雇主》2026</a></li>
-  <li data-number="097"><a href="https://pan.baidu.com/s/1txLIyzk0Va7CLf7hzjSvJQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王偏要我叫主人》2026</a></li>
-  <li data-number="098"><a href="https://pan.baidu.com/s/1H2odRwzRpYtyeWxxA-h4sQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮室友的笼中野玫瑰》2026</a></li>
-  <li data-number="099"><a href="https://pan.baidu.com/s/1fY9A0i5b4JpSR5310DvHww?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女公爵强娶的公主新娘》2026</a></li>
-  <li data-number="100"><a href="https://pan.baidu.com/s/1OJz2cRTC5JkyodEJCU8Deg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《不该心动的教授》2026</a></li>
-  <li data-number="101"><a href="https://pan.baidu.com/s/18IxmuuMQHeixIkH4pHJriA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《装失忆后，我攀上黑道女王》2026</a></li>
-  <li data-number="102"><a href="https://pan.baidu.com/s/1CJjhANHphKP0nLTWVkV-pA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《为她侍君》2026</a></li>
-  <li data-number="103"><a href="https://pan.baidu.com/s/13fkQEVbnNpl2YjVqwDDlLQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女公爵的禁忌新娘》2026</a></li>
-  <li data-number="104"><a href="https://pan.baidu.com/s/1qe44mn88S6j2ibyz2_ybAw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《前任继母的独宠缪斯》2026</a></li>
-  <li data-number="105"><a href="https://pan.baidu.com/s/1V1wbWTLgYYTRSmlJl1Yzdg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《假男友归你，你归我》2026</a></li>
-  <li data-number="106"><a href="https://pan.baidu.com/s/13qndMYQSgWEn7N_Z_RddnQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《错撩队长，假戏真爱》2026</a></li>
-  <li data-number="107"><a href="https://pan.baidu.com/s/18SRtVKOUqW63slbDiVhhbQ?pwd=lenb" target="_blank" rel="noopener noreferrer">电影《Come Closer》2024中字</a></li>
-  <li data-number="108"><a href="https://pan.baidu.com/s/1iGPc2obXeMo1BuQu9eh1UA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶魔主厨的禁忌食谱》2026</a></li>
-  <li data-number="109"><a href="https://pan.baidu.com/s/1qMBc-BkB8-Gnne0JzSgBFA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《猫娘学院：死对头偏要追我》2026</a></li>
-  <li data-number="110"><a href="https://pan.baidu.com/s/1v0Uq0cGMqrp66pQwIw2ueQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿成海盗船长的短命恋人》2026</a></li>
-  <li data-number="111"><a href="https://pan.baidu.com/s/1_9h-ecR-wFyXhqyeu98SJQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《退婚后，嫁给前任的黑帮姑姑》2026</a></li>
-  <li data-number="112"><a href="https://pan.baidu.com/s/1MwSn2JiYRodYr8ISQxktuw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《等我毕业，老师就归我》2026</a></li>
-  <li data-number="113"><a href="https://pan.baidu.com/s/1MKOXkDpbqlfC__q8JiJIuw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《包养错人：我的妻子是亿万总裁》2026</a></li>
-  <li data-number="114"><a href="https://pan.baidu.com/s/1KvU3vgWOYkW65_F9zSeseA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《吻我或杀我：女王的命令》2026</a></li>
-  <li data-number="115"><a href="https://pan.baidu.com/s/1Th3OqNaRn19Izhb3EuopqA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《镇上来了位美杜莎》2026</a></li>
-  <li data-number="116"><a href="https://pan.baidu.com/s/1HuepBnGshMkh-TAUiUXq-g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我们之间的秘密：爱上闺蜜的妈妈》</a></li>
-  <li id="nov-late" data-number="121"><a href="https://pan.baidu.com/s/14EibheJQ6hmtLLWhGpG2cw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《越界之后，她要独占我》2026</a></li>
-  <li data-number="122"><a href="https://pan.baidu.com/s/1L5a8W5k0SwYR0XtGp5NlXg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《亲爱的，至死也要你》2026</a></li>
-  <li data-number="123"><a href="https://pan.baidu.com/s/1Vj_x0zqx-F5PQvMjHBAp8A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和冷面女保镖越界了》2026</a></li>
-  <li data-number="124"><a href="https://pan.baidu.com/s/1Exb6cWFEc3d0qcduaQaEeg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《心动藏在她眼里》2026</a></li>
-  <li data-number="125"><a href="https://pan.baidu.com/s/1ax4TP4drK2aA_tTQuA-wvA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《闺蜜的妈妈，吻过界了》2026</a></li>
-  <li data-number="126"><a href="https://pan.baidu.com/s/1rfKu3Ai43peJ2vY39rMiTA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《与她结契，永不相离》2026</a></li>
-  <li data-number="127"><a href="https://pan.baidu.com/s/1rg8EwNM-BxrMPXVPGm83uA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《为她复仇，诱你入局》2026</a></li>
-  <li data-number="128"><a href="https://pan.baidu.com/s/1KtW73_5lUs9eJafKJiL9UQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《臣服于闺蜜的妈妈》2026</a></li>
-  <li data-number="129"><a href="https://pan.baidu.com/s/1uU9RslDFNn-hWg9NF1C0zg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《她的危险驯养》2026</a></li>
-  <li data-number="130"><a href="https://pan.baidu.com/s/1-EI1PSkVD3klJ9BBw2x53g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《总裁继母偏要掌控我》2026</a></li>
-  <li data-number="131"><a href="https://pan.baidu.com/s/18uIaeLIF7w3JIN-3a9bOiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《与导师共舞沉沦》2026</a></li>
-  <li data-number="132"><a href="https://pan.baidu.com/s/1R6PAhWjUQHd2Lps4Op2u5Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《不做受气包，转身成天后》2026</a></li>
-  <li data-number="133"><a href="https://pan.baidu.com/s/1K_hHrBMewbOd9T5Kg7t1ag?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《海妖公主的禁忌猎物》2026</a></li>
-  <li data-number="134"><a href="https://pan.baidu.com/s/1P_GMExpr-YjK1-FfCOoWmg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《街拍女友竟是财阀大小姐》2026</a></li>
-  <li data-number="135"><a href="https://pan.baidu.com/s/1MIShhTtbi7Bmtpzi4WB_ag?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《听懂血族幼崽后，始祖也要我哄》2026</a></li>
-  <li data-number="136"><a href="https://pan.baidu.com/s/1MRVlWsWOxcVmRNVejUkF5g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王的枕边猎手》2026</a></li>
-  <li data-number="137"><a href="https://pan.baidu.com/s/1LDnd9reV6BK3v9cgJHPk2w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《同床室友，越吻越犯规》2026</a></li>
-  <li data-number="138"><a href="https://pan.baidu.com/s/1Ij68jkAiLYKw29Kkz-Xn8A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《抵债给黑帮女王的拳击新娘》2026</a></li>
-  <li data-number="139"><a href="https://pan.baidu.com/s/1uozqaR6eC6P-JyTpDfi-iw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《顶尖女阿尔法的复仇》2026</a></li>
-  <li data-number="140"><a href="https://pan.baidu.com/s/1DeD_JWMk7nS0wg22ljDW1w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿越夺命荒原》2026</a></li>
-  <li data-number="141"><a href="https://pan.baidu.com/s/1YnXP66AyloSHpKnufl41DA?pwd=lenb" target="_blank" rel="noopener noreferrer">泰我的老板</a></li>
-  <li data-number="142"><a href="https://pan.baidu.com/s/13p4op_AyTQhIBaqu9CqK2w?pwd=lenb" target="_blank" rel="noopener noreferrer">室友越界</a></li>
-  <li data-number="143"><a href="https://pan.baidu.com/s/1IXMGKOOLWDrtZkZI7Lo-Ag?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《三场雨后，与女王共冕》2026</a></li>
-  <li data-number="144"><a href="https://pan.baidu.com/s/1_MMFHcc7i8dktyddjSoYqA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的人鱼女友》2026</a></li>
-  <li data-number="145"><a href="https://pan.baidu.com/s/1W9oz470G_vnymvz5DzTi5A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《人人怕她凶，她却怕我哭》2026</a></li>
-  <li data-number="146"><a href="https://pan.baidu.com/s/1nw8Q3FD_JGVkvPKONB-8IA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《先是心上人，后是准儿媳》2026</a></li>
-  <li data-number="147"><a href="https://pan.baidu.com/s/1Hv9BelGnxkA8XWhJbAn_yQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暴戾女帝的替嫁新娘》2026</a></li>
-  <li data-number="148"><a href="https://pan.baidu.com/s/1feYbH0oZwb4faSikimCdgA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和我的女牛仔私奔》2026</a></li>
-  <li data-number="149"><a href="https://pan.baidu.com/s/1blwKvdU45cbeaJeX38TzRA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《她是撒旦，不是圣诞老人》2026</a></li>
-  <li data-number="150"><a href="https://pan.baidu.com/s/12SHqK_ga8WY9OGpwS7zQ6Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《甩了渣夫，嫁给黑帮嫂子》2026</a></li>
-  <li data-number="151"><a href="https://pan.baidu.com/s/1eNSFleolU6-myJufiqrjWA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《偏偏爱上已婚女教授》2026</a></li>
-  <li data-number="152"><a href="https://pan.baidu.com/s/1osi98zRO86HUAv9LPkE6Iw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《冷面总裁，今夜别停》2026</a></li>
-  <li data-number="153"><a href="https://pan.baidu.com/s/1HltReFDjmcVgrzFGFOVy8A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《小透明归来，校园由我说了算》2026</a></li>
-  <li data-number="154"><a href="https://pan.baidu.com/s/1D1qyhLp1akb2Q649oV5ExA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女教父偏宠小寡妇》2026</a></li>
-  <li data-number="155"><a href="https://pan.baidu.com/s/10bh_QqSxYMzpKhbeFnK-sw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《与精灵女王的禁忌婚誓》2026</a></li>
-  <li data-number="156"><a href="https://pan.baidu.com/s/17XON2B_I5tOuDYr9sfRXvA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《隔壁水管工的秘密情人》2026</a></li>
-  <li data-number="157"><a href="https://pan.baidu.com/s/1Zmz-5m9pu-W65qjI8UhEdQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《驯养我的血族小情人》2026</a></li>
-  <li data-number="158"><a href="https://pan.baidu.com/s/1Zc-wjggr7PVxcvN-qNctjA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女教父的冒牌白月光》2026</a></li>
-  <li data-number="159"><a href="https://pan.baidu.com/s/1s1Xqyn3Q2ct2DnBybCgULQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《末世龙女的专属驭龙人》2026</a></li>
-  <li data-number="160"><a href="https://pan.baidu.com/s/1Y5AWEIYQdLHJd_oHxvBJyQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《邻居太太成了我的枕边人》2026</a></li>
-  <li data-number="161"><a href="https://pan.baidu.com/s/1KnUd2TAxWif_J5lhknZVWQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《亡妻归来，枪口却对准我》2026</a></li>
-  <li data-number="162"><a href="https://pan.baidu.com/s/1oWbouH1p0WMOdGGe7DILTg?pwd=lenb" target="_blank" rel="noopener noreferrer">The.Hunting.Wives-(Sophie &amp; Margo) 2025</a></li>
-  <li data-number="163"><a href="https://pan.baidu.com/s/1RZ0BokHuHrXH-AiM4Ug9ag?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《霓虹塔回响》2026</a></li>
-  <li data-number="164"><a href="https://pan.baidu.com/s/1ybLd-Xq16UheTlDfz7KkHQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《主编，轮到你跪下了》2026</a></li>
-  <li data-number="165"><a href="https://pan.baidu.com/s/1FGrALF4iPgKI6X5-Ps2-Jw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《六个顶A的魅魔小助理》2026</a></li>
-  <li data-number="166"><a href="https://pan.baidu.com/s/1y4bIPNmpSwwG6byGLdfEjg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《他的继母，我的金主》2026</a></li>
-  <li data-number="167"><a href="https://pan.baidu.com/s/1fDWmr952q0G6ypwNdnJSqA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿上女仆裙，勾走仇人的女儿》2026</a><a href="https://pan.baidu.com/s/1i6ExV1Um3bGb0fOFWycJsg?pwd=lenb" target="_blank" rel="noopener noreferrer">另一个网盘链接（Gown of Vengeance）</a></li>
-  <li data-number="168"><a href="https://pan.baidu.com/s/1Pj0kRsHycim-0eyn6bAyDw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王偏要宠坏小废兔》2026</a></li>
-  <li data-number="169"><a href="https://pan.baidu.com/s/1hnNZjQPn0565P-86hSFx7Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《离婚后，成了前夫的嫂子》2026</a></li>
-  <li data-number="170"><a href="https://pan.baidu.com/s/1AjglaJruq4tH9NPQbPordg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《血族亲王的逃婚新娘》2026</a></li>
-  <li data-number="171"><a href="https://pan.baidu.com/s/1e9Sy6CtGz0HrkpHuqhwsiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《今夜，做我黑狼的新娘》2026</a></li>
-  <li data-number="172"><a href="https://pan.baidu.com/s/18K_bMSqAybww5PTazNMo2g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑天鹅只为她低头》2026</a></li>
-  <li data-number="173"><a href="https://pan.baidu.com/s/1gRHFqdhCO_paZ2nQoBK1ng?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《继母难逃：来自前任的强制爱》2026</a></li>
-  <li data-number="174"><a href="https://pan.baidu.com/s/1qCG9KhHqcLX9W3oTBAey3w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《不愿只做你的姐妹》2026</a></li>
-  <li data-number="175"><a href="https://pan.baidu.com/s/1O3e5S1OmyBoOCrk2EopYYQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿成废柴后，被女将军标记了》2026</a></li>
-  <li data-number="176"><a href="https://pan.baidu.com/s/169cNQZKA3YOkW7QgY6rlpw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《影后的秘密编剧女友》2026</a></li>
-  <li data-number="177"><a href="https://pan.baidu.com/s/1NfP4Y0xZ0OT0umHaBsDm0w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《三位千金都想独占我》2026</a></li>
-  <li data-number="178"><a href="https://pan.baidu.com/s/1sTj4cI5ImFL6ZMkfZWALbg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《婚戒之下，为她指尖越界》2026</a></li>
-  <li data-number="179"><a href="https://pan.baidu.com/s/1K6ztFosS1dohZ2oGswxorw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《她的枕边替身》2026</a></li>
-  <li data-number="180"><a href="https://pan.baidu.com/s/1c_zxE_k0Ntlr93KXzenXnA?pwd=lenb" target="_blank" rel="noopener noreferrer">标记盛宴</a></li>
-  <li data-number="181"><a href="https://pan.baidu.com/s/1lHEI4MFTIem8RTja9cUibw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《通关后再次重逢》2026</a></li>
-  <li data-number="182"><a href="https://pan.baidu.com/s/1_UCZgiB2P6qcCh6yaXzypQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《离婚后，成了前夫的新妈咪》2026</a></li>
-  <li data-number="183"><a href="https://pan.baidu.com/s/1j1ChV78XKCfJ5C3E4avd3A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《一夜误会后的夺爱宣言》2026</a></li>
-  <li data-number="184"><a href="https://pan.baidu.com/s/1Fh8_A5d64Mi0nz3IzhoSHg?pwd=lenb" target="_blank" rel="noopener noreferrer">教练</a></li>
-  <li data-number="185"><a href="https://pan.baidu.com/s/16zrnZg0HnEkpHrnRORAg_w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶女只肯为我低头》2026</a></li>
-  <li data-number="186"><a href="https://pan.baidu.com/s/1wfcayEb3Nib0sebJ0rAtbQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《不做她的替身情人》2026</a></li>
-  <li data-number="187"><a href="https://pan.baidu.com/s/1yGEvncnpk1gJTVcK0m2Vmw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《为她的欲望量身定制》2026</a></li>
-  <li data-number="188"><a href="https://pan.baidu.com/s/1L07coThSO2eFsiLuQgj-8g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和假老公组团追妻》2026</a></li>
-  <li data-number="189"><a href="https://pan.baidu.com/s/1t0Ax4QIzJ0lsRl1vINECiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《吸血鬼小姐不谈柏拉图》2026</a></li>
-  <li data-number="190"><a href="https://pan.baidu.com/s/1plPyk4x5CHVqeUPy32_RqA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《觉醒双修系统后，五位新娘找上门》2026</a></li>
-  <li data-number="191"><a href="https://pan.baidu.com/s/124CkrWoZFikfb2K56dmCZA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《诱惑蔷薇》2026</a></li>
-  <li data-number="192"><a href="https://pan.baidu.com/s/1ySRWbPKS6c4Qb0rbiPFOPg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《重生后驯服暗黑女王》2026</a></li>
-  <li data-number="193"><a href="https://pan.baidu.com/s/1FMGhOBmC33bGsRmK2mcVEw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《乖乖女的危险复仇》2026</a></li>
+  <li data-number="001"><span class="item-number">001</span><a href="https://pan.baidu.com/s/1kRC9mk_WKydPHnMC3A3Wwg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《失忆后和死对头结婚了》2026</a></li>
+  <li data-number="002"><span class="item-number">002</span><a href="https://pan.baidu.com/s/1E_S2CqPuTHROUlzuObhI3A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《误闯女皇的枕边》2026</a></li>
+  <li data-number="003"><span class="item-number">003</span><a href="https://pan.baidu.com/s/1Dq7JpxafmJHgf8V4m2S6zg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《逃婚千金撞上赏金猎人》2026</a></li>
+  <li data-number="004"><span class="item-number">004</span><a href="https://pan.baidu.com/s/1wtzhvWYuBOBSidsvNjYBjQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女总裁的五百万怪力娇妻》2026</a></li>
+  <li data-number="005"><span class="item-number">005</span><a href="https://pan.baidu.com/s/1VSfKdIYEVv7bBEp9-AnIdA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《她在婚礼上先吻了我》2026</a></li>
+  <li data-number="006"><span class="item-number">006</span><a href="https://pan.baidu.com/s/1uM4QPrBNi0-Pv-A7dObrdQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《浴缸里捡来的海妖公主》2026</a></li>
+  <li data-number="007"><span class="item-number">007</span><a href="https://pan.baidu.com/s/1RSeGcuYG5vD8O8gArpK3sw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的仿生战神女友》2026</a></li>
+  <li data-number="008"><span class="item-number">008</span><a href="https://pan.baidu.com/s/1KjT1ME9Uv848nt5ftYFeKw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的直女新娘是仇家千金》2026</a></li>
+  <li data-number="009"><span class="item-number">009</span><a href="https://pan.baidu.com/s/1y_x2ncX-C2UyXlotQIVJKw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《误入女巫的私宠游戏》2026</a></li>
+  <li data-number="010"><span class="item-number">010</span><a href="https://pan.baidu.com/s/1GErw0q7UkZzXDJKG8xFn0Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《诅咒因你而终》2026</a></li>
+  <li data-number="011"><span class="item-number">011</span><a href="https://pan.baidu.com/s/1eBoY2Rw4EPcPVwMIubsONA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《卖给吸血鬼女王》2026</a></li>
+  <li data-number="012"><span class="item-number">012</span><a href="https://pan.baidu.com/s/1i7u4lo8SU3VlKZKJVZlu9Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《她镜头下的禁忌恋人》2026</a></li>
+  <li data-number="013"><span class="item-number">013</span><a href="https://pan.baidu.com/s/1NOdtpyqQ6fH2AokSRi6htA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暗月女王的私藏月光》2026</a></li>
+  <li data-number="014"><span class="item-number">014</span><a href="https://pan.baidu.com/s/1FEeR0D7HqnNy-TDq7X7zSg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王的私藏画师》2026</a></li>
+  <li data-number="015"><span class="item-number">015</span><a href="https://pan.baidu.com/s/1fS5hPZwGbsT9FusuhWuoVw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《糟糕，我的包养对象是豪门千金》2026</a></li>
+  <li data-number="016"><span class="item-number">016</span><a href="https://pan.baidu.com/s/1BZbGv-Rcdka5UjIL133NSg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《甩了渣男，闪婚女教父》2026</a></li>
+  <li data-number="017"><span class="item-number">017</span><a href="https://pan.baidu.com/s/16CXxUZHCnhdhOGfKzIYIWQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿进禁忌漫画，替哥哥嫁给蛇族女王》2026</a></li>
+  <li data-number="018"><span class="item-number">018</span><a href="https://pan.baidu.com/s/1dPXD5NIIza-_mrf2tOB8yg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《以她之名，甘愿臣服》2026</a></li>
+  <li data-number="019"><span class="item-number">019</span><a href="https://pan.baidu.com/s/1CM6tvjTxuUY2EsCLfTKylg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《错嫁狼族，嫂子才是命定恋人》2026</a></li>
+  <li data-number="020"><span class="item-number">020</span><a href="https://pan.baidu.com/s/1pZfxGB_9VolhPlClvIhopA?pwd=lenb" target="_blank" rel="noopener noreferrer">交换身份过圣诞</a></li>
+  <li data-number="021"><span class="item-number">021</span><a href="https://pan.baidu.com/s/1qkQj_RwsAbnNyh4H4CW5nQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《假装陌生，偏偏还爱你》2026</a></li>
+  <li data-number="022"><span class="item-number">022</span><a href="https://pan.baidu.com/s/1r0218fypVEvqROwRjM-1sQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《六位女Alpha的命定魅魔》2026</a></li>
+  <li data-number="023"><span class="item-number">023</span><a href="https://pan.baidu.com/s/1HyOL3J_Zggun4ltghK5XRg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《换上龙心后，我吻了王后》2026</a></li>
+  <li data-number="024"><span class="item-number">024</span><a href="https://pan.baidu.com/s/1Hj6keiA1-1NCYyDEx6i0aQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《叛骑复仇：俘获旧主》2026</a></li>
+  <li data-number="025"><span class="item-number">025</span><a href="https://pan.baidu.com/s/1uHiJ3gQwAo7D1aW20lFMtw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《总裁的契约假未婚妻》2026</a></li>
+  <li data-number="026"><span class="item-number">026</span><a href="https://pan.baidu.com/s/1xvLsefExkuEzMPzK64YZ7w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《监狱长前任偏要囚宠我》2026</a></li>
+  <li data-number="027"><span class="item-number">027</span><a href="https://pan.baidu.com/s/1EV4zdJT98433Fbu8Lgk-ZQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《婚礼被弃，财阀千金为我加冕》2026</a></li>
+  <li data-number="028"><span class="item-number">028</span><a href="https://pan.baidu.com/s/1kfVPe7EG-NOQNnz_eCCPxQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《闺蜜的妈妈，是我的秘密情人》2026</a></li>
+  <li data-number="029"><span class="item-number">029</span><a href="https://pan.baidu.com/s/1St-K7vXYOdBd1V7z1ZiLaQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《欠女公爵的债，用吻来还》2026</a></li>
+  <li data-number="030"><span class="item-number">030</span><a href="https://pan.baidu.com/s/1ymQueVGw1E-cFAIwewfr1Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《丈夫送來的女友》2026</a></li>
+  <li data-number="031"><span class="item-number">031</span><a href="https://pan.baidu.com/s/1Ssl-ebXB65XO84HeE_Gg-g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暗恋十年，我怀了血族女王的崽》2026</a></li>
+  <li data-number="032"><span class="item-number">032</span><a href="https://pan.baidu.com/s/1NmDL5bzmT0GzlPfxFmQnWg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿书后，我怀了龙族公主的崽》2026</a></li>
+  <li data-number="033"><span class="item-number">033</span><a href="https://pan.baidu.com/s/18x2LP8veJw64uEIRAX8qxA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《婆婆的掌心囚爱》2026</a></li>
+  <li data-number="034"><span class="item-number">034</span><a href="https://pan.baidu.com/s/1_JtR1Xp-JD1smTq-KTeKsQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《她是千金，我是佣人之女》2026</a></li>
+  <li data-number="035"><span class="item-number">035</span><a href="https://pan.baidu.com/s/1AeOohTO0yom21xeW-ADxxQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《乖女孩，向她的女王臣服》2026</a></li>
+  <li data-number="036"><span class="item-number">036</span><a href="https://pan.baidu.com/s/1nX0F1zqP_yIuxAvCCy3AZQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《霸道总裁的秘密继承人》高清</a></li>
+  <li data-number="037"><span class="item-number">037</span><a href="https://pan.baidu.com/s/1S-hprKDJ3fZtosJ0vch0PQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《王冠之下，她是我的禁忌》2026</a></li>
+  <li data-number="038"><span class="item-number">038</span><a href="https://pan.baidu.com/s/1aRHiclqRkBNZMVkhueD8FQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《前任，改口叫妈咪》2026</a></li>
+  <li data-number="039"><span class="item-number">039</span><a href="https://pan.baidu.com/s/1nTuJUwFJAlNvtqWa6YtDiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《逃婚后睡了黑帮未婚妻》2026</a></li>
+  <li data-number="040"><span class="item-number">040</span><a href="https://pan.baidu.com/s/11kgKeZJgg37JKNlyd-dEIA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《吸血鬼教授的专属夜课》2026</a></li>
+  <li data-number="041"><span class="item-number">041</span><a href="https://pan.baidu.com/s/1fZvN57AjQsSFt-l8U3dUHw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《总裁大人别咬我》2026</a></li>
+  <li data-number="042"><span class="item-number">042</span><a href="https://pan.baidu.com/s/1sKR7dJPG95FbUSBvo_wYVQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《被妈妈的闺蜜驯服了》2026</a></li>
+  <li data-number="043"><span class="item-number">043</span><a href="https://pan.baidu.com/s/1WdSpKJjDS5do4iM2vwc9RA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女教父的满级小保姆》2026</a></li>
+  <li data-number="044"><span class="item-number">044</span><a href="https://pan.baidu.com/s/1sGOjCHHORZOfhj4eeGvurw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《她的独占情人》2026</a></li>
+  <li data-number="045"><span class="item-number">045</span><a href="https://pan.baidu.com/s/16nBfA3z-FlfrLcwYaskihQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿成恶毒女配后，被女主缠上了》2026</a></li>
+  <li data-number="046"><span class="item-number">046</span><a href="https://pan.baidu.com/s/1P2NH6KmAnearASh99tUyjw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女王的私有女主角》2026</a><a href="https://pan.baidu.com/s/1CrKg_J9QixomczrfeqJcQw?pwd=lenb" target="_blank" rel="noopener noreferrer">另一个网盘链接（Cast Me, My Queen）</a></li>
+  <li data-number="047"><span class="item-number">047</span><a href="https://pan.baidu.com/s/1d0uzWtaLDd5s5DtJffOilA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《救命！女总裁看上我了》2026</a></li>
+  <li data-number="048"><span class="item-number">048</span><a href="https://pan.baidu.com/s/1o2nMqF2oAMUo1hiXk1dVzg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《仇人竟成了我的枕边人》2026</a></li>
+  <li data-number="049"><span class="item-number">049</span><a href="https://pan.baidu.com/s/15HK-x6qIf-t2KevXDZTLFg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《游戏终局：复仇誓约》2026</a></li>
+  <li data-number="050"><span class="item-number">050</span><a href="https://pan.baidu.com/s/1P8UTYPN3lLtc_HpoGm2AEw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《装傻撩上黑帮教母》2026</a></li>
+  <li data-number="051"><span class="item-number">051</span><a href="https://pan.baidu.com/s/1or2LZWqcswG6srj93ZZb1w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暴戾女教父的替嫁解药》2026</a></li>
+  <li data-number="052"><span class="item-number">052</span><a href="https://pan.baidu.com/s/1n_ry-rwYVoWtL205nBFiRQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《病娇前任只认我这味药》2026</a></li>
+  <li data-number="053"><span class="item-number">053</span><a href="https://pan.baidu.com/s/1cCz60d8Zg46lDK6Htv14Nw?pwd=lenb" target="_blank" rel="noopener noreferrer">《医生的秘密处方》</a></li>
+  <li data-number="054"><span class="item-number">054</span><a href="https://pan.baidu.com/s/15k91-ns3aKrEDe0-gti_fw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和霸道千金共感后怀孕了》2026</a></li>
+  <li data-number="055"><span class="item-number">055</span><a href="https://pan.baidu.com/s/1QSGHBQJgcdg0WfbdQDJSVQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《五岁重生救我的反派妈妈》2026</a></li>
+  <li data-number="056"><span class="item-number">056</span><a href="https://pan.baidu.com/s/1hlwdVZL77w5jZ_mh0UhEfQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王抢我做新娘》2026</a></li>
+  <li data-number="057"><span class="item-number">057</span><a href="https://pan.baidu.com/s/1Zk9hG1uHHETcnJITvGjcFA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《总统千金的假婚真爱》2026</a></li>
+  <li data-number="058"><span class="item-number">058</span><a href="https://pan.baidu.com/s/1YRHfb1V--Ku4PeGMXqcC1w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶魔典狱长的专属囚宠》2026</a></li>
+  <li data-number="059"><span class="item-number">059</span><a href="https://pan.baidu.com/s/1lZvmpA2aV26EudBShrbKXw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《滑进冰山教练的心尖》2026</a></li>
+  <li data-number="060"><span class="item-number">060</span><a href="https://pan.baidu.com/s/1MyCB_tsWj5pVi4stZo0LOw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《禁忌之恋：他的继母，我的命定女王》2026</a></li>
+  <li data-number="061"><span class="item-number">061</span><a href="https://pan.baidu.com/s/13b58mmvRv-QqFNDHXcWE5Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶女是公主唯一解药》2026</a></li>
+  <li data-number="062"><span class="item-number">062</span><a href="https://pan.baidu.com/s/11xI_YD4GOTOAaqw2S-V94g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《从她的囚徒到她的妻》2026</a></li>
+  <li data-number="063"><span class="item-number">063</span><a href="https://pan.baidu.com/s/1Z8HdTJkUvPBLDAsLSfpxCA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女公爵为她的笼中雀低头》2026</a></li>
+  <li data-number="064"><span class="item-number">064</span><a href="https://pan.baidu.com/s/1PmckyeRgpiDIm6XILlc-dw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《开着恋爱滤镜攻略恐怖女王》2026</a></li>
+  <li data-number="065"><span class="item-number">065</span><a href="https://pan.baidu.com/s/1-s6HX61wrwokobWAIxzoiw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《爱上男友的黑帮继母》2026</a></li>
+  <li data-number="066"><span class="item-number">066</span><a href="https://pan.baidu.com/s/1Ij5iwgMFQrHah-HsA3ADTw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和赛车死对头假戏真做了》2026</a></li>
+  <li data-number="067"><span class="item-number">067</span><a href="https://pan.baidu.com/s/1oqe2q1uCARH-pIjARua4KA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《带球跑后，被机长前任缠上了》2026</a></li>
+  <li data-number="068"><span class="item-number">068</span><a href="https://pan.baidu.com/s/1kbaCsPuiwCGg5UjLwJV2ug?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《保护名单上的前任》2026</a></li>
+  <li data-number="069"><span class="item-number">069</span><a href="https://pan.baidu.com/s/1lLYb3vjSNLkzn5VURiNgzw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《跪下，老板》2026</a></li>
+  <li data-number="070"><span class="item-number">070</span><a href="https://pan.baidu.com/s/1XIp0_xPkiXy4aIboDsX6NA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《蛇女盯上我后，竹马急了》2026</a></li>
+  <li data-number="071"><span class="item-number">071</span><a href="https://pan.baidu.com/s/16TAUoWqmlDa_qkZRTCFQRA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《原来你一直在等我》2026</a></li>
+  <li data-number="072"><span class="item-number">072</span><a href="https://pan.baidu.com/s/11odJD8ie8652Tr_f9uTbZw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《前未婚夫的母亲要娶我》2026</a></li>
+  <li data-number="073"><span class="item-number">073</span><a href="https://pan.baidu.com/s/1tkvNo4CMPjlh-fIZAuismQ?pwd=lenb" target="_blank" rel="noopener noreferrer">泰爱的烙印</a></li>
+  <li data-number="074"><span class="item-number">074</span><a href="https://pan.baidu.com/s/1eUwk1335l1XtfmFlrDt16Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮千金的枕边欢》2026</a></li>
+  <li data-number="075"><span class="item-number">075</span><a href="https://pan.baidu.com/s/1ge8lSLRoPApHp8xteqbNcA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《总裁的秘密主人》2026</a></li>
+  <li data-number="076"><span class="item-number">076</span><a href="https://pan.baidu.com/s/1okyB9GOaYzBVkh6SJOjIqw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的网恋女友是我的教授》2026</a></li>
+  <li data-number="077"><span class="item-number">077</span><a href="https://pan.baidu.com/s/1Gf0mYlaY0lDtEJNXvCuqiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《蛇蝎夫人偏要我越界》2026</a></li>
+  <li data-number="078"><span class="item-number">078</span><a href="https://pan.baidu.com/s/1IOjW8AKkCcZAJG6Je4IFvA?pwd=lenb" target="_blank" rel="noopener noreferrer">泰.她的法则</a></li>
+  <li data-number="079"><span class="item-number">079</span><a href="https://pan.baidu.com/s/1EUro4_FsaP5EY86xoyejAw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《精灵女王的致命偏宠》2026</a></li>
+  <li data-number="080"><span class="item-number">080</span><a href="https://pan.baidu.com/s/1ud2AuSwXXLZ8ihO0UTaDWg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女魔头的独家契约》2026</a></li>
+  <li data-number="081"><span class="item-number">081</span><a href="https://pan.baidu.com/s/1qFTDweJXOTBOQzG4m1lRTg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《冰山总裁偏要圈养我》2026</a></li>
+  <li data-number="082"><span class="item-number">082</span><a href="https://pan.baidu.com/s/1MiiBqmm5RUB-6wN9MomwLg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《他毁约后，我成了黑帮女王的偏爱》2026</a></li>
+  <li data-number="083"><span class="item-number">083</span><a href="https://pan.baidu.com/s/1-Zlp9zBQDtk4TZD0sAuRMA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《姐姐的心上人，我要定了》2026</a></li>
+  <li data-number="084"><span class="item-number">084</span><a href="https://pan.baidu.com/s/15WdGArBO4uXb5_Ge1GYpHA?pwd=lenb" target="_blank" rel="noopener noreferrer">泰爱恨交织</a></li>
+  <li data-number="085"><span class="item-number">085</span><a href="https://pan.baidu.com/s/1CTzV0xJUdHkPYDvVoHEW-Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《禁欲导师，被龙女撩到破戒》2026</a></li>
+  <li data-number="086"><span class="item-number">086</span><a href="https://pan.baidu.com/s/1GRly4DIgZOFD8oQe_Sp2JA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《霸凌我的财阀千金，别想独占我》2026</a></li>
+  <li data-number="087"><span class="item-number">087</span><a href="https://pan.baidu.com/s/1bS0VUbAZ1eEBkw7nKINIIA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶魔寻了百年的天使》2026</a></li>
+  <li data-number="088"><span class="item-number">088</span><a href="https://pan.baidu.com/s/1Us90DhG4GujVR_3WVI9PNg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暗恋对象的死对头偏要我》2023</a></li>
+  <li data-number="089"><span class="item-number">089</span><a href="https://pan.baidu.com/s/1EuafOPoKgD_JSYAMLjSD_g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的狱中女友是财阀千金》2026</a></li>
+  <li data-number="090"><span class="item-number">090</span><a href="https://pan.baidu.com/s/1z2VRI8XNPbierdNlSo1Nuw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《偷我脸孔嫁我爱人》2026</a></li>
+  <li data-number="091"><span class="item-number">091</span><a href="https://pan.baidu.com/s/104c78I6dKVIqCI-qKLEOJw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《为她诱君，至死沉沦》2026</a></li>
+  <li data-number="092"><span class="item-number">092</span><a href="https://pan.baidu.com/s/1Nd9GIju7duh1LCPTFSHiGA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《财阀继姐，别只把我当妹妹》2026</a></li>
+  <li data-number="093"><span class="item-number">093</span><a href="https://pan.baidu.com/s/1TAg84MnApYZgSuuHB-XbjQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑玫瑰复仇：血与谎言》2026</a></li>
+  <li data-number="094"><span class="item-number">094</span><a href="https://pan.baidu.com/s/1Rmql-jEE9W-khPBIBOAUwQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《被我拉黑的网恋女友成了我的班长》2026</a></li>
+  <li data-number="095"><span class="item-number">095</span><a href="https://pan.baidu.com/s/1yQwWGYvyIAfM0V5sWlS23A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女教父错认的一夜情人》2026</a><a href="https://pan.baidu.com/s/1buL5kS_qX_xs-xmlfKeQkg?pwd=lenb" target="_blank" rel="noopener noreferrer">另一个网盘链接（女教父错认的人）</a></li>
+  <li data-number="096"><span class="item-number">096</span><a href="https://pan.baidu.com/s/1ol_r4RprLNG0fGaSVJAIhQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《诱惑人夫后爱上雇主》2026</a></li>
+  <li data-number="097"><span class="item-number">097</span><a href="https://pan.baidu.com/s/1txLIyzk0Va7CLf7hzjSvJQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王偏要我叫主人》2026</a></li>
+  <li data-number="098"><span class="item-number">098</span><a href="https://pan.baidu.com/s/1H2odRwzRpYtyeWxxA-h4sQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮室友的笼中野玫瑰》2026</a></li>
+  <li data-number="099"><span class="item-number">099</span><a href="https://pan.baidu.com/s/1fY9A0i5b4JpSR5310DvHww?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女公爵强娶的公主新娘》2026</a></li>
+  <li data-number="100"><span class="item-number">100</span><a href="https://pan.baidu.com/s/1OJz2cRTC5JkyodEJCU8Deg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《不该心动的教授》2026</a></li>
+  <li data-number="101"><span class="item-number">101</span><a href="https://pan.baidu.com/s/18IxmuuMQHeixIkH4pHJriA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《装失忆后，我攀上黑道女王》2026</a></li>
+  <li data-number="102"><span class="item-number">102</span><a href="https://pan.baidu.com/s/1CJjhANHphKP0nLTWVkV-pA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《为她侍君》2026</a></li>
+  <li data-number="103"><span class="item-number">103</span><a href="https://pan.baidu.com/s/13fkQEVbnNpl2YjVqwDDlLQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女公爵的禁忌新娘》2026</a></li>
+  <li data-number="104"><span class="item-number">104</span><a href="https://pan.baidu.com/s/1qe44mn88S6j2ibyz2_ybAw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《前任继母的独宠缪斯》2026</a></li>
+  <li data-number="105"><span class="item-number">105</span><a href="https://pan.baidu.com/s/1V1wbWTLgYYTRSmlJl1Yzdg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《假男友归你，你归我》2026</a></li>
+  <li data-number="106"><span class="item-number">106</span><a href="https://pan.baidu.com/s/13qndMYQSgWEn7N_Z_RddnQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《错撩队长，假戏真爱》2026</a></li>
+  <li data-number="107"><span class="item-number">107</span><a href="https://pan.baidu.com/s/18SRtVKOUqW63slbDiVhhbQ?pwd=lenb" target="_blank" rel="noopener noreferrer">电影《Come Closer》2024中字</a></li>
+  <li data-number="108"><span class="item-number">108</span><a href="https://pan.baidu.com/s/1iGPc2obXeMo1BuQu9eh1UA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶魔主厨的禁忌食谱》2026</a></li>
+  <li data-number="109"><span class="item-number">109</span><a href="https://pan.baidu.com/s/1qMBc-BkB8-Gnne0JzSgBFA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《猫娘学院：死对头偏要追我》2026</a></li>
+  <li data-number="110"><span class="item-number">110</span><a href="https://pan.baidu.com/s/1v0Uq0cGMqrp66pQwIw2ueQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿成海盗船长的短命恋人》2026</a></li>
+  <li data-number="111"><span class="item-number">111</span><a href="https://pan.baidu.com/s/1_9h-ecR-wFyXhqyeu98SJQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《退婚后，嫁给前任的黑帮姑姑》2026</a></li>
+  <li data-number="112"><span class="item-number">112</span><a href="https://pan.baidu.com/s/1MwSn2JiYRodYr8ISQxktuw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《等我毕业，老师就归我》2026</a></li>
+  <li data-number="113"><span class="item-number">113</span><a href="https://pan.baidu.com/s/1MKOXkDpbqlfC__q8JiJIuw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《包养错人：我的妻子是亿万总裁》2026</a></li>
+  <li data-number="114"><span class="item-number">114</span><a href="https://pan.baidu.com/s/1KvU3vgWOYkW65_F9zSeseA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《吻我或杀我：女王的命令》2026</a></li>
+  <li data-number="115"><span class="item-number">115</span><a href="https://pan.baidu.com/s/1Th3OqNaRn19Izhb3EuopqA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《镇上来了位美杜莎》2026</a></li>
+  <li data-number="116"><span class="item-number">116</span><a href="https://pan.baidu.com/s/1HuepBnGshMkh-TAUiUXq-g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我们之间的秘密：爱上闺蜜的妈妈》</a></li>
 </ul>
 <h2>另：本月自建分享</h2>
 <p class="note">以下是 2 项自建分享，共 3 个链接，各自的提取码已放在链接里。</p>
 <ul id="list2">
-  <li data-number="117"><a href="https://pan.baidu.com/s/1DknpItYy3HBh6-N7xZyyMA?pwd=2dhy" target="_blank" rel="noopener noreferrer">电影《The Christmas Writer》2025</a><a href="https://pan.baidu.com/s/1uhHjx1yPH9YVOnp8DgV46w?pwd=gvrw" target="_blank" rel="noopener noreferrer">另一个网盘链接</a></li>
-  <li data-number="118"><a href="https://pan.baidu.com/s/1Uzw980gAgE-kt-uaUf85aA?pwd=3ffx" target="_blank" rel="noopener noreferrer">电影《The Holiday Club》中字</a></li>
+  <li data-number="117"><span class="item-number">117</span><a href="https://pan.baidu.com/s/1DknpItYy3HBh6-N7xZyyMA?pwd=2dhy" target="_blank" rel="noopener noreferrer">电影《The Christmas Writer》2025</a><a href="https://pan.baidu.com/s/1uhHjx1yPH9YVOnp8DgV46w?pwd=gvrw" target="_blank" rel="noopener noreferrer">另一个网盘链接</a></li>
+  <li data-number="118"><span class="item-number">118</span><a href="https://pan.baidu.com/s/1Uzw980gAgE-kt-uaUf85aA?pwd=3ffx" target="_blank" rel="noopener noreferrer">电影《The Holiday Club》中字</a></li>
+</ul>
+<h2 id="nov-late">本次新增</h2>
+<ul id="list3">
+  <li data-number="121"><span class="item-number">121</span><a href="https://pan.baidu.com/s/14EibheJQ6hmtLLWhGpG2cw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《越界之后，她要独占我》2026</a></li>
+  <li data-number="122"><span class="item-number">122</span><a href="https://pan.baidu.com/s/1L5a8W5k0SwYR0XtGp5NlXg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《亲爱的，至死也要你》2026</a></li>
+  <li data-number="123"><span class="item-number">123</span><a href="https://pan.baidu.com/s/1Vj_x0zqx-F5PQvMjHBAp8A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和冷面女保镖越界了》2026</a></li>
+  <li data-number="124"><span class="item-number">124</span><a href="https://pan.baidu.com/s/1Exb6cWFEc3d0qcduaQaEeg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《心动藏在她眼里》2026</a></li>
+  <li data-number="125"><span class="item-number">125</span><a href="https://pan.baidu.com/s/1ax4TP4drK2aA_tTQuA-wvA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《闺蜜的妈妈，吻过界了》2026</a></li>
+  <li data-number="126"><span class="item-number">126</span><a href="https://pan.baidu.com/s/1rfKu3Ai43peJ2vY39rMiTA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《与她结契，永不相离》2026</a></li>
+  <li data-number="127"><span class="item-number">127</span><a href="https://pan.baidu.com/s/1rg8EwNM-BxrMPXVPGm83uA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《为她复仇，诱你入局》2026</a></li>
+  <li data-number="128"><span class="item-number">128</span><a href="https://pan.baidu.com/s/1KtW73_5lUs9eJafKJiL9UQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《臣服于闺蜜的妈妈》2026</a></li>
+  <li data-number="129"><span class="item-number">129</span><a href="https://pan.baidu.com/s/1uU9RslDFNn-hWg9NF1C0zg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《她的危险驯养》2026</a></li>
+  <li data-number="130"><span class="item-number">130</span><a href="https://pan.baidu.com/s/1-EI1PSkVD3klJ9BBw2x53g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《总裁继母偏要掌控我》2026</a></li>
+  <li data-number="131"><span class="item-number">131</span><a href="https://pan.baidu.com/s/18uIaeLIF7w3JIN-3a9bOiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《与导师共舞沉沦》2026</a></li>
+  <li data-number="132"><span class="item-number">132</span><a href="https://pan.baidu.com/s/1R6PAhWjUQHd2Lps4Op2u5Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《不做受气包，转身成天后》2026</a></li>
+  <li data-number="133"><span class="item-number">133</span><a href="https://pan.baidu.com/s/1K_hHrBMewbOd9T5Kg7t1ag?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《海妖公主的禁忌猎物》2026</a></li>
+  <li data-number="134"><span class="item-number">134</span><a href="https://pan.baidu.com/s/1P_GMExpr-YjK1-FfCOoWmg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《街拍女友竟是财阀大小姐》2026</a></li>
+  <li data-number="135"><span class="item-number">135</span><a href="https://pan.baidu.com/s/1MIShhTtbi7Bmtpzi4WB_ag?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《听懂血族幼崽后，始祖也要我哄》2026</a></li>
+  <li data-number="136"><span class="item-number">136</span><a href="https://pan.baidu.com/s/1MRVlWsWOxcVmRNVejUkF5g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王的枕边猎手》2026</a></li>
+  <li data-number="137"><span class="item-number">137</span><a href="https://pan.baidu.com/s/1LDnd9reV6BK3v9cgJHPk2w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《同床室友，越吻越犯规》2026</a></li>
+  <li data-number="138"><span class="item-number">138</span><a href="https://pan.baidu.com/s/1Ij68jkAiLYKw29Kkz-Xn8A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《抵债给黑帮女王的拳击新娘》2026</a></li>
+  <li data-number="139"><span class="item-number">139</span><a href="https://pan.baidu.com/s/1uozqaR6eC6P-JyTpDfi-iw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《顶尖女阿尔法的复仇》2026</a></li>
+  <li data-number="140"><span class="item-number">140</span><a href="https://pan.baidu.com/s/1DeD_JWMk7nS0wg22ljDW1w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿越夺命荒原》2026</a></li>
+  <li data-number="141"><span class="item-number">141</span><a href="https://pan.baidu.com/s/1YnXP66AyloSHpKnufl41DA?pwd=lenb" target="_blank" rel="noopener noreferrer">泰我的老板</a></li>
+  <li data-number="142"><span class="item-number">142</span><a href="https://pan.baidu.com/s/13p4op_AyTQhIBaqu9CqK2w?pwd=lenb" target="_blank" rel="noopener noreferrer">室友越界</a></li>
+  <li data-number="143"><span class="item-number">143</span><a href="https://pan.baidu.com/s/1IXMGKOOLWDrtZkZI7Lo-Ag?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《三场雨后，与女王共冕》2026</a></li>
+  <li data-number="144"><span class="item-number">144</span><a href="https://pan.baidu.com/s/1_MMFHcc7i8dktyddjSoYqA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《我的人鱼女友》2026</a></li>
+  <li data-number="145"><span class="item-number">145</span><a href="https://pan.baidu.com/s/1W9oz470G_vnymvz5DzTi5A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《人人怕她凶，她却怕我哭》2026</a></li>
+  <li data-number="146"><span class="item-number">146</span><a href="https://pan.baidu.com/s/1nw8Q3FD_JGVkvPKONB-8IA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《先是心上人，后是准儿媳》2026</a></li>
+  <li data-number="147"><span class="item-number">147</span><a href="https://pan.baidu.com/s/1Hv9BelGnxkA8XWhJbAn_yQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《暴戾女帝的替嫁新娘》2026</a></li>
+  <li data-number="148"><span class="item-number">148</span><a href="https://pan.baidu.com/s/1feYbH0oZwb4faSikimCdgA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和我的女牛仔私奔》2026</a></li>
+  <li data-number="149"><span class="item-number">149</span><a href="https://pan.baidu.com/s/1blwKvdU45cbeaJeX38TzRA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《她是撒旦，不是圣诞老人》2026</a></li>
+  <li data-number="150"><span class="item-number">150</span><a href="https://pan.baidu.com/s/12SHqK_ga8WY9OGpwS7zQ6Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《甩了渣夫，嫁给黑帮嫂子》2026</a></li>
+  <li data-number="151"><span class="item-number">151</span><a href="https://pan.baidu.com/s/1eNSFleolU6-myJufiqrjWA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《偏偏爱上已婚女教授》2026</a></li>
+  <li data-number="152"><span class="item-number">152</span><a href="https://pan.baidu.com/s/1osi98zRO86HUAv9LPkE6Iw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《冷面总裁，今夜别停》2026</a></li>
+  <li data-number="153"><span class="item-number">153</span><a href="https://pan.baidu.com/s/1HltReFDjmcVgrzFGFOVy8A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《小透明归来，校园由我说了算》2026</a></li>
+  <li data-number="154"><span class="item-number">154</span><a href="https://pan.baidu.com/s/1D1qyhLp1akb2Q649oV5ExA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女教父偏宠小寡妇》2026</a></li>
+  <li data-number="155"><span class="item-number">155</span><a href="https://pan.baidu.com/s/10bh_QqSxYMzpKhbeFnK-sw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《与精灵女王的禁忌婚誓》2026</a></li>
+  <li data-number="156"><span class="item-number">156</span><a href="https://pan.baidu.com/s/17XON2B_I5tOuDYr9sfRXvA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《隔壁水管工的秘密情人》2026</a></li>
+  <li data-number="157"><span class="item-number">157</span><a href="https://pan.baidu.com/s/1Zmz-5m9pu-W65qjI8UhEdQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《驯养我的血族小情人》2026</a></li>
+  <li data-number="158"><span class="item-number">158</span><a href="https://pan.baidu.com/s/1Zc-wjggr7PVxcvN-qNctjA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《女教父的冒牌白月光》2026</a></li>
+  <li data-number="159"><span class="item-number">159</span><a href="https://pan.baidu.com/s/1s1Xqyn3Q2ct2DnBybCgULQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《末世龙女的专属驭龙人》2026</a></li>
+  <li data-number="160"><span class="item-number">160</span><a href="https://pan.baidu.com/s/1Y5AWEIYQdLHJd_oHxvBJyQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《邻居太太成了我的枕边人》2026</a></li>
+  <li data-number="161"><span class="item-number">161</span><a href="https://pan.baidu.com/s/1KnUd2TAxWif_J5lhknZVWQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《亡妻归来，枪口却对准我》2026</a></li>
+  <li data-number="162"><span class="item-number">162</span><a href="https://pan.baidu.com/s/1oWbouH1p0WMOdGGe7DILTg?pwd=lenb" target="_blank" rel="noopener noreferrer">The.Hunting.Wives-(Sophie &amp; Margo) 2025</a></li>
+  <li data-number="163"><span class="item-number">163</span><a href="https://pan.baidu.com/s/1RZ0BokHuHrXH-AiM4Ug9ag?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《霓虹塔回响》2026</a></li>
+  <li data-number="164"><span class="item-number">164</span><a href="https://pan.baidu.com/s/1ybLd-Xq16UheTlDfz7KkHQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《主编，轮到你跪下了》2026</a></li>
+  <li data-number="165"><span class="item-number">165</span><a href="https://pan.baidu.com/s/1FGrALF4iPgKI6X5-Ps2-Jw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《六个顶A的魅魔小助理》2026</a></li>
+  <li data-number="166"><span class="item-number">166</span><a href="https://pan.baidu.com/s/1y4bIPNmpSwwG6byGLdfEjg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《他的继母，我的金主》2026</a></li>
+  <li data-number="167"><span class="item-number">167</span><a href="https://pan.baidu.com/s/1fDWmr952q0G6ypwNdnJSqA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿上女仆裙，勾走仇人的女儿》2026</a><a href="https://pan.baidu.com/s/1i6ExV1Um3bGb0fOFWycJsg?pwd=lenb" target="_blank" rel="noopener noreferrer">另一个网盘链接（Gown of Vengeance）</a></li>
+  <li data-number="168"><span class="item-number">168</span><a href="https://pan.baidu.com/s/1Pj0kRsHycim-0eyn6bAyDw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑帮女王偏要宠坏小废兔》2026</a></li>
+  <li data-number="169"><span class="item-number">169</span><a href="https://pan.baidu.com/s/1hnNZjQPn0565P-86hSFx7Q?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《离婚后，成了前夫的嫂子》2026</a></li>
+  <li data-number="170"><span class="item-number">170</span><a href="https://pan.baidu.com/s/1AjglaJruq4tH9NPQbPordg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《血族亲王的逃婚新娘》2026</a></li>
+  <li data-number="171"><span class="item-number">171</span><a href="https://pan.baidu.com/s/1e9Sy6CtGz0HrkpHuqhwsiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《今夜，做我黑狼的新娘》2026</a></li>
+  <li data-number="172"><span class="item-number">172</span><a href="https://pan.baidu.com/s/18K_bMSqAybww5PTazNMo2g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《黑天鹅只为她低头》2026</a></li>
+  <li data-number="173"><span class="item-number">173</span><a href="https://pan.baidu.com/s/1gRHFqdhCO_paZ2nQoBK1ng?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《继母难逃：来自前任的强制爱》2026</a></li>
+  <li data-number="174"><span class="item-number">174</span><a href="https://pan.baidu.com/s/1qCG9KhHqcLX9W3oTBAey3w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《不愿只做你的姐妹》2026</a></li>
+  <li data-number="175"><span class="item-number">175</span><a href="https://pan.baidu.com/s/1O3e5S1OmyBoOCrk2EopYYQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《穿成废柴后，被女将军标记了》2026</a></li>
+  <li data-number="176"><span class="item-number">176</span><a href="https://pan.baidu.com/s/169cNQZKA3YOkW7QgY6rlpw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《影后的秘密编剧女友》2026</a></li>
+  <li data-number="177"><span class="item-number">177</span><a href="https://pan.baidu.com/s/1NfP4Y0xZ0OT0umHaBsDm0w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《三位千金都想独占我》2026</a></li>
+  <li data-number="178"><span class="item-number">178</span><a href="https://pan.baidu.com/s/1sTj4cI5ImFL6ZMkfZWALbg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《婚戒之下，为她指尖越界》2026</a></li>
+  <li data-number="179"><span class="item-number">179</span><a href="https://pan.baidu.com/s/1K6ztFosS1dohZ2oGswxorw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美AI《她的枕边替身》2026</a></li>
+  <li data-number="180"><span class="item-number">180</span><a href="https://pan.baidu.com/s/1c_zxE_k0Ntlr93KXzenXnA?pwd=lenb" target="_blank" rel="noopener noreferrer">标记盛宴</a></li>
+  <li data-number="181"><span class="item-number">181</span><a href="https://pan.baidu.com/s/1lHEI4MFTIem8RTja9cUibw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美《通关后再次重逢》2026</a></li>
+  <li data-number="182"><span class="item-number">182</span><a href="https://pan.baidu.com/s/1_UCZgiB2P6qcCh6yaXzypQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《离婚后，成了前夫的新妈咪》2026</a></li>
+  <li data-number="183"><span class="item-number">183</span><a href="https://pan.baidu.com/s/1j1ChV78XKCfJ5C3E4avd3A?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《一夜误会后的夺爱宣言》2026</a></li>
+  <li data-number="184"><span class="item-number">184</span><a href="https://pan.baidu.com/s/1Fh8_A5d64Mi0nz3IzhoSHg?pwd=lenb" target="_blank" rel="noopener noreferrer">教练</a></li>
+  <li data-number="185"><span class="item-number">185</span><a href="https://pan.baidu.com/s/16zrnZg0HnEkpHrnRORAg_w?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《恶女只肯为我低头》2026</a></li>
+  <li data-number="186"><span class="item-number">186</span><a href="https://pan.baidu.com/s/1wfcayEb3Nib0sebJ0rAtbQ?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《不做她的替身情人》2026</a></li>
+  <li data-number="187"><span class="item-number">187</span><a href="https://pan.baidu.com/s/1yGEvncnpk1gJTVcK0m2Vmw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《为她的欲望量身定制》2026</a></li>
+  <li data-number="188"><span class="item-number">188</span><a href="https://pan.baidu.com/s/1L07coThSO2eFsiLuQgj-8g?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《和假老公组团追妻》2026</a></li>
+  <li data-number="189"><span class="item-number">189</span><a href="https://pan.baidu.com/s/1t0Ax4QIzJ0lsRl1vINECiA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《吸血鬼小姐不谈柏拉图》2026</a></li>
+  <li data-number="190"><span class="item-number">190</span><a href="https://pan.baidu.com/s/1plPyk4x5CHVqeUPy32_RqA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《觉醒双修系统后，五位新娘找上门》2026</a></li>
+  <li data-number="191"><span class="item-number">191</span><a href="https://pan.baidu.com/s/124CkrWoZFikfb2K56dmCZA?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《诱惑蔷薇》2026</a></li>
+  <li data-number="192"><span class="item-number">192</span><a href="https://pan.baidu.com/s/1ySRWbPKS6c4Qb0rbiPFOPg?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《重生后驯服暗黑女王》2026</a></li>
+  <li data-number="193"><span class="item-number">193</span><a href="https://pan.baidu.com/s/1FMGhOBmC33bGsRmK2mcVEw?pwd=lenb" target="_blank" rel="noopener noreferrer">欧美 AI《乖乖女的危险复仇》2026</a></li>
 </ul>
 <p class="foot">老白的小窝 · 所有资源仅供参考 · 仅作私藏 · 请勿传播<br><a href="https://laobaidewwt-stack.github.io/laobai/">回首页</a></p>
 </div>
 <script>
-var q=document.getElementById('q'),count=document.getElementById('count'),rows=document.querySelectorAll('#list li, #list2 li');
+var q=document.getElementById('q'),count=document.getElementById('count'),rows=document.querySelectorAll('#list li, #list2 li, #list3 li');
 q.addEventListener('input',function(){
   var s=q.value.trim().toLowerCase(),n=0;
   for(var i=0;i<rows.length;i++){
-    var hit=!s||rows[i].textContent.toLowerCase().indexOf(s)!==-1||rows[i].dataset.number===s||String(Number(rows[i].dataset.number))===s;
+    var hit=!s||Array.prototype.some.call(rows[i].querySelectorAll('a'),function(a){return a.textContent.toLowerCase().indexOf(s)!==-1})||rows[i].dataset.number===s||String(Number(rows[i].dataset.number))===s;
     rows[i].className=hit?'':'hidden';
     if(hit)n++;
   }
