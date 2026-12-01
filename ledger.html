@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bE50IS4GNZJxAIp2kHWF3BgEKvCQwAaQSH7cX/+PxKQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://tvoynrohczmovuyorplm.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5lk7ZyOYk4wYiy4png+EBYMlIJl02m1RPK2unOGMcAo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://tvoynrohczmovuyorplm.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1803,24 +1803,35 @@ function noteDisplayTitle(title,work,log){
   }
   return '';
 }
+function dailyEnglish(value){
+  return noteTitle(value).replace(/[‘’]/g,"'").toLowerCase();
+}
 function dayNoteItems(date){
-  const items=[],ids=new Map(),names=new Map();
+  const items=[],ids=new Map(),names=new Map(),english=new Map();
   for(const log of logsOn(date)){
     const work=log.workId&&S.works.get(log.workId);
-    const title=noteTitle(work&&work.zh)||noteTitle(log.work)||noteTitle(work&&work.en)||noteTitle(log.en);
+    const zh=noteTitle(work&&work.zh)||noteTitle(log.zh)||noteTitle(log.work);
+    const en=noteTitle(work&&work.en)||noteTitle(log.en);
+    const title=zh||en;
     if(!title)continue;
-    const key=title.toLowerCase(),detail=noteDetail(work);
-    const existing=(log.workId&&ids.get(log.workId))||names.get(key);
-    if(existing){
-      if(!existing.detail&&detail)existing.detail=detail;
-      if(!existing.displayTitle)existing.displayTitle=noteDisplayTitle(title,work,log);
-      if(!existing.en)existing.en=noteTitle(work&&work.en)||noteTitle(log.en);
-      if(log.workId)ids.set(log.workId,existing);
-      names.set(key,existing);
-      continue;
+    const key=title.toLowerCase(),enKey=dailyEnglish(en),detail=noteDetail(work);
+    const compatible=item=>!(log.workId&&item.workId&&log.workId!==item.workId);
+    const sameName=(names.get(key)||[]).find(item=>compatible(item)&&(!enKey||!item.enKey||enKey===item.enKey));
+    const sameEnglish=enKey?(english.get(enKey)||[]).filter(compatible):[];
+    const rank=zh?(work&&work.zh?4:log.type==='文案'&&log.copyStatus==='用户锁定稿'?3:log.type==='交付'?2:1):0;
+    const displayTitle=noteDisplayTitle(title,work,log);
+    let item=(log.workId&&ids.get(log.workId))||sameName||(sameEnglish.length===1?sameEnglish[0]:null);
+    if(!item){item={title,detail,displayTitle,en,enKey,rank,workId:log.workId,chineseMissing:!zh};items.push(item)}
+    else{
+      if(rank>item.rank){item.title=title;item.displayTitle=displayTitle;item.rank=rank;item.chineseMissing=!zh}
+      else if(item.title===title&&!item.displayTitle)item.displayTitle=displayTitle;
+      if(!item.detail&&detail)item.detail=detail;
+      if(!item.en&&en){item.en=en;item.enKey=enKey}
+      if(!item.workId&&log.workId)item.workId=log.workId;
     }
-    const item={title,detail,displayTitle:noteDisplayTitle(title,work,log),en:noteTitle(work&&work.en)||noteTitle(log.en),chineseMissing:!noteTitle(work&&work.zh)&&!noteTitle(log.work)};items.push(item);names.set(key,item);
     if(log.workId)ids.set(log.workId,item);
+    const add=(map,k)=>{if(!k)return;const matches=map.get(k)||[];if(!matches.includes(item))matches.push(item);map.set(k,matches)};
+    add(names,key);add(english,enKey);
   }
   return items;
 }
@@ -2001,11 +2012,8 @@ function renderToday(ws,tot){
   $('#mAllSub').textContent=S.ready<3?'等待云端记录':tot.totalSubtitles.completedLines+' 条完成字幕 · '+subtitleBreakdown(tot.totalSubtitles)+' · '+tot.bestCount+' 条满意';
   $('#cueCount').textContent=L.length?L.length+(L.length>1?' cues':' cue'):'';
   $('#cues').innerHTML=L.length?L.map((l,i)=>'<div class="cue"><div class="ix">'+pad(i+1)+'</div><div class="t"><span class="tag t-'+esc(l.type)+'">'+esc(l.type)+'</span>'+esc(withoutResourceLinks(cueText(l)))+(copySourceUrl(l.link)?'<div class="muted"><a href="'+esc(copySourceUrl(l.link))+'" target="_blank" rel="noopener noreferrer" style="color:inherit">查看来源 ↗</a></div>':'')+'</div><button class="x" data-act="del-log" data-id="'+esc(l.id)+'" aria-label="删除这条">删</button></div>').join(''):'<div class="muted">点下面的星星记一条，这里会按顺序排好。</div>';
-  const cids=new Set(L.map(l=>l.workId).filter(Boolean));
-  for(const w of S.works.values())if(w.updatedAt&&ymd(new Date(w.updatedAt))===S.date)cids.add(w.id);
-  const dailyCopies=L.map(dailyCopyRecord).filter(Boolean);
-  const dailyNames=new Set(dailyCopies.map(w=>normName(w.zh).toLowerCase()));
-  const cws=[...dailyCopies,...[...cids].map(id=>S.works.get(id)).filter(w=>w&&!dailyNames.has(normName(w.zh).toLowerCase())&&(visibleCopyVersions(w).length||(S.copyView!=='weibo'&&(w.hook||w.cp||w.genre))))].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  // Daily copy is independent of edits to historical work cards.
+  const cws=L.filter(l=>l.type==='文案').map(dailyCopyRecord).filter(Boolean).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   $('#copyToday').innerHTML=cws.length?cws.map((w,i)=>{const one=w.hook||w.cp||w.genre,id=esc(w.id);
     return (i?'<hr>':'')+'<div><div class="best" style="font-size:17px">《'+esc(workChineseTitle(w))+'》</div>'+(w.en?'<div class="muted">'+esc(w.en)+'</div>':'')+
       (one?'<div class="fan">'+esc(withoutResourceLinks(fanLine(w)))+'</div>':'')+(w.copy?'<div class="copybox" style="max-height:200px">'+esc(withoutResourceLinks(w.copy))+'</div>':'')+
@@ -2948,7 +2956,7 @@ function supaDb(){
  const COLS=['works','logs','days','subs'],cache={works:new Map(),logs:new Map(),days:new Map(),subs:new Map()},listeners={works:[],logs:[],days:[],subs:[]},batches=[];
  let session=0,tx=null,reader=null,timer=null,loaded=false,connected=false,capable=false,probe=null,inboxRunning=false,subStatus={enabled:false,pending:0,failed:0,missing:0},lastPublished='',reason='正在检查本机保存能力…';
  const call=async(fn,args)=>{
-  const requestKey=CLOUD.key,requestSession=session,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+  const requestKey=CLOUD.key,requestSession=session,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),fn==='ledger_tx_snapshot'&&!loaded?25000:15000);
   try{const r=await guardedLedgerFetch(CLOUD.url+'/rest/v1/rpc/'+fn,{method:'POST',signal:controller.signal,headers:{apikey:CLOUD.anon,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_key:requestKey},args||{}))});
    const text=await r.text();if(requestKey!==CLOUD.key||requestSession!==session)throw Object.assign(new Error('key changed'),{code:'stale_key'});
    if(!r.ok){const e=new Error(text);e.code=/bad key/.test(text)?'bad_key':r.status===413?'quota_exceeded':'http_'+r.status;throw e}return text?JSON.parse(text):null;
@@ -3054,7 +3062,7 @@ async function offerFile(name,data,mime){
   txForms=createTransactionForms({document,getDb:()=>db,S,populateWork,openOv,closeOv,toast,findWork,normName,ymd,legacyLog:saveLegacyLog,writable:()=>writable,posters:POSTERS,onWorkOpen:(id,isNew)=>LINKS.edit('work',id,{isNew}),onWorkSaved:async id=>{const generation=db.authGeneration();try{await db.retry();if(generation===db.authGeneration())await LINKS.saved('work',id)}catch{toast('作品已保存，关联资料暂未同步。稍后可从作品卡片继续。')}}});
   writable=false;setStatus(CLOUD.key?'正在读取云端账本…':'请输入一次钥匙，打开这台设备上的账本。');
   if(!CLOUD.key)showLedgerAccess();
-  const timer=setTimeout(()=>{if(CLOUD.key&&S.ready<3)setStatus('暂时连不上账本，显示的可能不是最新内容。')},10000);
+  const timer=setTimeout(()=>{if(CLOUD.key&&S.ready<3)setStatus('云端记录读取较慢，正在继续加载…')},10000);
   const fail=e=>{if(e?.code==='stale_key')return;clearTimeout(timer);writable=false;if(e&&e.code==='bad_key'){rejectLedgerAccess();setStatus('请输入正确钥匙。记录仍保存在云端。')}else if(e&&e.code==='revoked'){writable=false;setStatus('这个页面的访问权限变了，暂时只能看')}else setStatus(S.ready<3?'云端数据尚未加载成功 正在自动重试 这不代表今天没有记录':'云端连接暂时中断 正在自动重试 当前显示上次读取的记录');render()};
   db.onBatch(snap=>{
     S.works=new Map(snap.works.docs.map(d=>[d.id,Object.assign({id:d.id},d.data())]));
