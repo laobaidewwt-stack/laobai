@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5lk7ZyOYk4wYiy4png+EBYMlIJl02m1RPK2unOGMcAo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://tvoynrohczmovuyorplm.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-A/U9/1i81UpWTi/vYSyNQ8Sm8C/omHRP1c/bGIOSoEs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://tvoynrohczmovuyorplm.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1766,7 +1766,7 @@ function workStats(){
   return m;
 }
 function logsOn(date){return S.logs.filter(l=>l.date===date).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))}
-function wname(l){const w=l.workId&&S.works.get(l.workId);return w?w.zh:(l.work||'')}
+function wname(l){const w=l.workId&&S.works.get(l.workId),locked=lockedCopyForLog(l,w);return noteTitle(locked&&(locked.zh||locked.work))||noteTitle(w&&w.zh)||noteTitle(l.zh)||noteTitle(l.work)}
 function cueText(l,said){
   const w=wname(l),t=(l.text||'').trim();
   const bk=w?((said&&said.has(w)&&l.type!=='交付'&&l.type!=='返修'&&l.type!=='发布')?'':'《'+w+'》'):'';
@@ -1806,11 +1806,29 @@ function noteDisplayTitle(title,work,log){
 function dailyEnglish(value){
   return noteTitle(value).replace(/[‘’]/g,"'").toLowerCase();
 }
+// Locked copy titles are display metadata; historical work cards and counts stay intact.
+function lockedCopyForLog(log,work){
+  const workId=log.workId||work&&work.id||log.sourceWorkId||'',en=dailyEnglish(log.en||work&&work.en);
+  let selected=null,best=0;
+  for(const copy of S.logs){
+    if(copy.type!=='文案'||copy.copyStatus!=='用户锁定稿'||!noteTitle(copy.zh||copy.work))continue;
+    const copyWorkId=copy.workId||copy.sourceWorkId||'';
+    if(workId&&copyWorkId&&workId!==copyWorkId)continue;
+    const sameSource=log.sourceFileId&&copy.sourceFileId&&log.sourceFileId===copy.sourceFileId;
+    const conflictingSources=log.sourceFileId&&copy.sourceFileId&&log.sourceFileId!==copy.sourceFileId;
+    const score=log.copyLogId===copy.id?4:workId&&copyWorkId===workId?3:sameSource?2:copy.id===log.id||en&&!conflictingSources&&dailyEnglish(copy.en)===en?1:0;
+    if(!score)continue;
+    const newer=(Number(copy.updatedAt)||Number(copy.createdAt)||0)>(Number(selected&&selected.updatedAt)||Number(selected&&selected.createdAt)||0);
+    if(score>best||score===best&&newer){selected=copy;best=score}
+  }
+  return selected;
+}
 function dayNoteItems(date){
   const items=[],ids=new Map(),names=new Map(),english=new Map();
   for(const log of logsOn(date)){
     const work=log.workId&&S.works.get(log.workId);
-    const zh=noteTitle(work&&work.zh)||noteTitle(log.zh)||noteTitle(log.work);
+    const locked=lockedCopyForLog(log,work);
+    const zh=noteTitle(locked&&(locked.zh||locked.work))||noteTitle(work&&work.zh)||noteTitle(log.zh)||noteTitle(log.work);
     const en=noteTitle(work&&work.en)||noteTitle(log.en);
     const title=zh||en;
     if(!title)continue;
@@ -1818,8 +1836,8 @@ function dayNoteItems(date){
     const compatible=item=>!(log.workId&&item.workId&&log.workId!==item.workId);
     const sameName=(names.get(key)||[]).find(item=>compatible(item)&&(!enKey||!item.enKey||enKey===item.enKey));
     const sameEnglish=enKey?(english.get(enKey)||[]).filter(compatible):[];
-    const rank=zh?(work&&work.zh?4:log.type==='文案'&&log.copyStatus==='用户锁定稿'?3:log.type==='交付'?2:1):0;
-    const displayTitle=noteDisplayTitle(title,work,log);
+    const rank=zh?(locked?5:work&&work.zh?4:log.type==='文案'&&log.copyStatus==='用户锁定稿'?3:log.type==='交付'?2:1):0;
+    const displayTitle=noteDisplayTitle(title,work,locked||log);
     let item=(log.workId&&ids.get(log.workId))||sameName||(sameEnglish.length===1?sameEnglish[0]:null);
     if(!item){item={title,detail,displayTitle,en,enKey,rank,workId:log.workId,chineseMissing:!zh};items.push(item)}
     else{
@@ -3077,6 +3095,7 @@ async function offerFile(name,data,mime){
 
 </body>
 </html>
+
 
 
 
