@@ -529,7 +529,9 @@ input[type=checkbox]{accent-color:var(--hd-gold)}
 #copyToday .wb-share{margin-top:16px;padding-top:12px;border-top:1px solid var(--p-rule)}
 #copyToday .wb-share summary{cursor:pointer;font-size:14px;color:var(--p-ink2)}
 #copyToday .copy-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#copyToday .copy-actions .btn{min-height:42px;min-width:0;padding:8px 2px;letter-spacing:0;font-size:clamp(12px,3.5vw,14px)}
+#copyToday .copy-actions .btn{min-height:42px;min-width:0;padding:9px 1px}
+@media(max-width:390px){#copyToday .copy-actions .btn::before{display:none}}
+@media(max-width:347px){#copyToday .copy-actions{gap:3px}#copyToday.paper{padding-inline:10px}}
 #copyToday .wb-share .wb-body{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75;color:var(--p-ink2);user-select:text;-webkit-user-select:text}
 
 /* 表盘：改成罗盘刻度盘，和抬头、导航的罗盘是一家 */
