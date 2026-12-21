@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XrLkPM7nLCJj3/bxKd5kvq3jWTFQ3r2hEJV0XP41E34='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://tvoynrohczmovuyorplm.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AGKtyITZxbTbVz9vsVHgiYrtNnmQHXyqCUZsWVcAFYw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://tvoynrohczmovuyorplm.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -528,7 +528,7 @@ input[type=checkbox]{accent-color:var(--hd-gold)}
 #copyToday .copybox{padding-bottom:26px;-webkit-mask:linear-gradient(#000 calc(100% - 30px),transparent);mask:linear-gradient(#000 calc(100% - 30px),transparent)}
 #copyToday .wb-share{margin-top:16px;padding-top:12px;border-top:1px solid var(--p-rule)}
 #copyToday .wb-share summary{cursor:pointer;font-size:14px;color:var(--p-ink2)}
-#copyToday .copy-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(79px,100%),1fr));gap:6px}
+#copyToday .copy-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #copyToday .copy-actions .btn{min-height:42px;min-width:0;padding:8px 2px;letter-spacing:0;font-size:clamp(12px,3.5vw,14px)}
 #copyToday .wb-share .wb-body{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75;color:var(--p-ink2);user-select:text;-webkit-user-select:text}
 
@@ -730,10 +730,6 @@ html:root[data-skin="dream"] .pk-density{background:transparent}
   <!-- 今天 -->
   <section id="v-today">
 
-    <details open id="weiboQuick" class="paper" style="margin:14px 0;padding:14px 16px;scroll-margin-top:80px">
-      <summary style="cursor:pointer;font-weight:700;font-size:17px;color:var(--p-ink)">复制微博版</summary>
-      <div id="weiboTitles" style="display:grid;gap:8px;margin-top:10px">正在加载当日文案…</div>
-    </details>
     <div class="sh"><h2 id="todayH">今日完成</h2><span class="cap">Today · What I Made</span></div>
     <div class="pw"><div class="paper gold">
       <div class="cap" id="noteCap"></div>
@@ -2055,8 +2051,6 @@ function renderToday(ws,tot){
   $('#cues').innerHTML=L.length?L.map((l,i)=>'<div class="cue"><div class="ix">'+pad(i+1)+'</div><div class="t"><span class="tag t-'+esc(l.type)+'">'+esc(l.type)+'</span>'+esc(withoutResourceLinks(cueText(l)))+(copySourceUrl(l.link)?'<div class="muted"><a href="'+esc(copySourceUrl(l.link))+'" target="_blank" rel="noopener noreferrer" style="color:inherit">查看来源 ↗</a></div>':'')+'</div><button class="x" data-act="del-log" data-id="'+esc(l.id)+'" aria-label="删除这条">删</button></div>').join(''):'<div class="muted">点下面的星星记一条，这里会按顺序排好。</div>';
   // Daily copy is independent of edits to historical work cards.
   const cws=L.filter(l=>l.type==='文案').map(dailyCopyRecord).filter(Boolean).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
-  const readyPosts=cws.filter(w=>dailyWeiboText(w));
-  $('#weiboTitles').innerHTML=readyPosts.length?readyPosts.map(w=>'<button type="button" class="btn" style="height:auto;min-height:44px;white-space:normal;overflow-wrap:anywhere" data-act="copy-weibo" data-id="'+esc(w.id)+'">《'+esc(workChineseTitle(w))+'》 · 复制微博版</button>').join(''):(S.ready<3?'打开账本后显示当日文案':'这一天还没有微博文案');
   $('#copyToday').innerHTML=cws.length?cws.map((w,i)=>{const one=w.hook||w.cp||w.genre,id=esc(w.id);
     return (i?'<hr>':'')+'<div><div class="best" style="font-size:17px">《'+esc(workChineseTitle(w))+'》</div>'+(w.en?'<div class="muted">'+esc(w.en)+'</div>':'')+
       (one?'<div class="fan">'+esc(withoutResourceLinks(fanLine(w)))+'</div>':'')+(w.copy?'<div class="copybox" style="max-height:200px">'+esc(withoutResourceLinks(w.copy))+'</div>':'')+
@@ -2147,9 +2141,6 @@ function workRow(w,s,compact){
     if(w.rec)h+='<div class="muted" style="margin-top:4px">'+esc(withoutResourceLinks(w.rec))+'</div>';
     if(S.copyView!=='weibo'&&w.title)h+='<div class="copybox"><b>标题</b>　'+esc(withoutResourceLinks(w.title))+'</div>';
     h+=renderCopyVersions(w);
-    const wbEntry=S.logs.filter(l=>l.type==='文案'&&l.workId===w.id&&l.weiboCopy).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0];
-    const wbRecord=dailyCopyRecord(wbEntry)||w;
-    if(dailyWeiboText(wbRecord))h+='<button type="button" class="btn" style="margin-top:8px" data-act="copy-weibo" data-id="'+esc(wbRecord.id)+'">复制微博版</button>';
     if(w.title||w.copy||w.hook||w.cp)h+='<div class="acts" style="margin-top:6px">'+((w.hook||w.cp||w.genre)?'<button class="chip" data-act="copy-fan" data-id="'+esc(w.id)+'">复制发布文案</button>':'')+(w.title?'<button class="chip" data-act="copy-title" data-id="'+esc(w.id)+'">复制标题</button>':'')+(w.copy?'<button class="chip" data-act="copy-copy" data-id="'+esc(w.id)+'">复制文案</button>':'')+'</div>';
     if(w.notes)h+='<div class="muted" style="margin-top:6px">'+esc(withoutResourceLinks(w.notes))+'</div>';
   }
