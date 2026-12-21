@@ -527,7 +527,9 @@ input[type=checkbox]{accent-color:var(--hd-gold)}
 .copybox{border-left:1px solid var(--seal);padding:4px 0 4px 14px;font-size:13.5px;line-height:1.95;color:var(--p-ink2)}
 #copyToday .copybox{padding-bottom:26px;-webkit-mask:linear-gradient(#000 calc(100% - 30px),transparent);mask:linear-gradient(#000 calc(100% - 30px),transparent)}
 #copyToday .wb-share{margin-top:16px;padding-top:12px;border-top:1px solid var(--p-rule)}
-#copyToday .wb-share .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#copyToday .wb-share summary{cursor:pointer;font-size:14px;color:var(--p-ink2)}
+#copyToday .copy-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(79px,100%),1fr));gap:6px}
+#copyToday .copy-actions .btn{min-height:42px;min-width:0;padding:8px 2px;letter-spacing:0;font-size:clamp(12px,3.5vw,14px)}
 #copyToday .wb-share .wb-body{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75;color:var(--p-ink2);user-select:text;-webkit-user-select:text}
 
 /* 表盘：改成罗盘刻度盘，和抬头、导航的罗盘是一家 */
@@ -1944,13 +1946,13 @@ function dailyWeiboText(w){
   if(saved)return withoutResourceLinks(saved);
   if(!w.zh||!w.hook||!w.cp||!w.copy)return '';
   const ending=(w.publishLine||'').split('｜').pop().trim();
-  const tags=[w.genre, /^(完结\s*(HE|BE|OE)?|待续|连载中)$/i.test(ending)?ending.replace(/\s/g,''):''].filter(Boolean).join('｜').split('｜').filter(Boolean).join('，');
+  const tags=[savedCopyText(w.weiboReview).trim()||w.genre, /^(完结\s*(HE|BE|OE)?|待续|连载中)$/i.test(ending)?ending.replace(/\s/g,''):''].filter(Boolean).join('｜').split('｜').filter(Boolean).join('，');
   return withoutResourceLinks(['今日分享#橘里橘气#',w.hook+'《'+w.zh+'》'+tags,'K：','B：',w.cp].join('\n'));
 }
 function dailyWeiboCard(w){
   const text=dailyWeiboText(w);
   if(!text)return '';
-  return '<section class="wb-share"><div class="row"><strong>微博今日分享版</strong><button type="button" class="btn" data-act="copy-weibo" data-id="'+esc(w.id)+'">复制微博版</button></div><div class="wb-body">'+esc(text)+'</div></section>';
+  return '<details class="wb-share"><summary>预览微博版</summary><div class="wb-body">'+esc(text)+'</div></details>';
 }
 function dailyCopyRecord(log){
   if(!log||(!savedCopyText(log.copy)&&!savedCopyText(log.weiboCopy)))return null;
@@ -2052,7 +2054,7 @@ function renderToday(ws,tot){
   $('#copyToday').innerHTML=cws.length?cws.map((w,i)=>{const one=w.hook||w.cp||w.genre,id=esc(w.id);
     return (i?'<hr>':'')+'<div><div class="best" style="font-size:17px">《'+esc(workChineseTitle(w))+'》</div>'+(w.en?'<div class="muted">'+esc(w.en)+'</div>':'')+
       (one?'<div class="fan">'+esc(withoutResourceLinks(fanLine(w)))+'</div>':'')+(w.copy?'<div class="copybox" style="max-height:200px">'+esc(withoutResourceLinks(w.copy))+'</div>':'')+
-      '<div class="acts" style="margin-top:10px">'+(one?'<button class="btn" data-act="copy-fan" data-id="'+id+'">复制一句话</button>':'')+(w.copy?'<button class="btn ghost" data-act="copy-copy" data-id="'+id+'">复制整篇</button>':'')+'</div>'+dailyWeiboCard(w)+'</div>'}).join('')
+      '<div class="acts copy-actions" style="margin-top:10px">'+(one?'<button class="btn" data-act="copy-fan" data-id="'+id+'">复制一句话</button>':'')+(w.copy?'<button class="btn ghost" data-act="copy-copy" data-id="'+id+'">复制整篇</button>':'')+(dailyWeiboText(w)?'<button type="button" class="btn" data-act="copy-weibo" data-id="'+id+'">复制微博版</button>':'')+'</div>'+dailyWeiboCard(w)+'</div>'}).join('')
     :'<div class="muted">写好的整篇文案，点右上「粘贴新文案」贴进来，会自动存好。换一部手机打开，这里就能一键复制。</div>';
   const day=S.days.get(S.date)||{};
   const fillKey=S.date+':'+(day.updatedAt||0);
