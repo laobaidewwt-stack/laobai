@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《半山3B》双女主短剧工作台</title>
+<style>
+  :root {
+    --bg: #15110F;
+    --card: #201A16;
+    --card-alt: #27201B;
+    --border: #3D3129;
+    --gold: #D6AC73;
+    --gold-light: #F3DEC0;
+    --text: #F0E9E0;
+    --muted: #B9ADA1;
+    --accent-red: #822F23;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    padding: 0 0 72px;
+  }
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(21, 17, 15, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .nav-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+  .nav-inner a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 12.8px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: #261E19;
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .nav-inner a:hover {
+    background: var(--gold);
+    color: #1A120C;
+    border-color: var(--gold);
+    font-weight: 600;
+  }
+  .wrap { max-width: 1040px; margin: 22px auto 0; padding: 0 16px; }
+  .hero {
+    background: linear-gradient(135deg, #2A2019 0%, #17120F 100%);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    padding: 28px 28px 24px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .hero-sub { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+  h1 { margin: 8px 0 10px; font-size: 26px; color: #FFF9F2; line-height: 1.35; }
+  .hero-tags { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+  .hub-box {
+    background: rgba(0,0,0,0.28);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .hub-title { font-size: 13px; font-weight: 700; color: var(--gold-light); margin-bottom: 10px; }
+  .top-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--gold);
+    color: #1B130D;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.15s;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-secondary {
+    background: #2F251E;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 13.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: var(--gold); color: #1B130D; }
+  .hub-note { font-size: 12.5px; color: #DEC39B; margin-top: 10px; }
+
+  h2 {
+    margin: 40px 0 14px;
+    font-size: 20px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 9px;
+    scroll-margin-top: 64px;
+  }
+  h3 {
+    margin: 24px 0 10px;
+    font-size: 16px;
+    color: var(--gold-light);
+    scroll-margin-top: 64px;
+  }
+  p.lead { margin: 8px 0 14px; color: var(--muted); font-size: 14px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 22px;
+    background: var(--card);
+    border-radius: 9px;
+    overflow: hidden;
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+  }
+  th {
+    background: #2F241D;
+    color: var(--gold);
+    text-align: left;
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+  }
+  td {
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    white-space: pre-line;
+  }
+  tr:last-child td { border-bottom: none; }
+  .callout {
+    background: #231C17;
+    border-left: 4px solid var(--gold);
+    padding: 14px 18px;
+    border-radius: 7px;
+    margin: 12px 0 18px;
+    font-size: 13.8px;
+  }
+  .callout-title { font-weight: 700; color: var(--gold-light); margin-bottom: 6px; }
+  .prompt-box {
+    background: #1B1512;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 12px 0 18px;
+  }
+  .prompt-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .prompt-label { font-size: 13px; font-weight: 700; color: var(--gold); }
+  .copy-btn {
+    background: #33271F;
+    color: var(--gold-light);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--gold); background: var(--gold); color: #19120D; }
+  .prompt-code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12.8px;
+    color: #EAE0D5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .img-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 18px 0 24px;
+    page-break-inside: avoid;
+  }
+  .img-card img { width: 100%; display: block; background: #0E0B09; }
+  .img-bar {
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .img-meta { flex: 1; min-width: 240px; }
+  .img-title { font-weight: 700; color: var(--gold-light); font-size: 14.5px; margin-bottom: 4px; }
+  .img-desc { color: var(--muted); font-size: 12.9px; }
+  .fname-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #C7B299;
+    background: #17120F;
+    border: 1px solid var(--border);
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+  }
+  .dl-btn {
+    background: var(--gold);
+    color: #1B140E;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .dl-btn:hover { filter: brightness(1.08); }
+  .audio-card {
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 14px 0 18px;
+    page-break-inside: avoid;
+  }
+  .audio-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+  .audio-meta { flex: 1; min-width: 240px; }
+  .audio-title { font-weight: 700; color: #FFF5E6; font-size: 14.8px; margin-bottom: 4px; }
+  .audio-desc { font-size: 12.9px; color: var(--muted); }
+  audio { width: 100%; margin-top: 10px; height: 38px; }
+  .badge-hot {
+    display: inline-block;
+    background: var(--accent-red);
+    color: #FFE7E0;
+    font-size: 11.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--gold);
+    color: #18110B;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; }
+
+  @media print {
+    body { background: #FFFFFF; color: #111111; padding: 0; font-size: 11.5pt; }
+    .no-print, .sticky-nav, audio { display: none !important; }
+    .wrap { max-width: 100%; margin: 0; padding: 0; }
+    .hero, .card, table, .callout, .prompt-box, .img-card, .audio-card {
+      background: #FFFFFF !important;
+      color: #111111 !important;
+      border-color: #CCCCCC !important;
+      box-shadow: none !important;
+    }
+    h1, h2, h3, .img-title, .audio-title, .callout-title, th, .prompt-label { color: #111111 !important; }
+    th { background: #F2EFEA !important; }
+    .img-desc, .audio-desc, .lead, .hero-tags, .prompt-code { color: #333333 !important; }
+  }
+
+  /* Mobile WeChat & Responsive Enhancements */
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 22px; border-radius: 9px; }
+  .table-wrap table { margin: 0; min-width: 580px; }
+  .sync-banner {
+    background: linear-gradient(90deg, #2D2118, #1E1712);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; margin-right: 7px; box-shadow: 0 0 8px #4ADE80; }
+  .ep-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 16px; }
+  .ep-tab {
+    background: #231B16;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ep-tab.active, .ep-tab:hover {
+    background: var(--gold);
+    color: #1A120C;
+    border-color: var(--gold);
+  }
+  .ep-panel {
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .ep-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px; }
+  .ep-badge { display: inline-block; background: #3A2A1E; color: var(--gold-light); border: 1px solid var(--gold); padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+  .ep-grid > :only-child { grid-column: 1 / -1; }
+  .ep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .ep-meta-box { background: #181310; border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; font-size: 13px; }
+  .ep-meta-label { color: var(--gold); font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+  .modal-mask {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 999;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-mask.open { display: flex; }
+  .modal-box {
+    background: #201A16; border: 1px solid var(--gold); border-radius: 12px; width: 100%; max-width: 720px;
+    max-height: 90vh; overflow-y: auto; padding: 22px; color: var(--text);
+  }
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; font-size: 12.5px; font-weight: 700; color: var(--gold-light); margin-bottom: 5px; }
+  .form-row input, .form-row textarea {
+    width: 100%; background: #14100E; color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 9px 12px; font-size: 13.5px; font-family: inherit;
+  }
+  .form-row textarea { min-height: 110px; line-height: 1.55; }
+  @media (max-width: 680px) {
+    .hero { padding: 18px 16px; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 17.5px; }
+    .ep-grid { grid-template-columns: 1fr; }
+    .ep-panel { padding: 15px; }
+  }
+
+@media screen{
+html{scroll-padding-top:78px;color-scheme:dark}
+body{overflow-wrap:anywhere}
+.sticky-nav{padding:8px 12px}
+.nav-inner{align-items:center;scrollbar-width:none;gap:4px}
+.nav-inner a,#drawer a,#menu,dialog button{font:inherit;font-size:14px;background:none;border:0;text-decoration:none;color:var(--muted);padding:11px 10px;cursor:pointer}
+.nav-inner a.on,#drawer a.on,#menu,dialog button{color:var(--gold-light);background:#35291f}
+#menu{position:sticky;left:0;border-radius:6px;box-shadow:6px 0 6px #15110f}
+dialog{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:18px}
+dialog::backdrop{background:#090705df}
+#drawer{margin:0;width:min(80vw,320px);height:100dvh;max-height:none}
+#drawer a{display:block;border-bottom:1px solid var(--border);font-size:16px}
+dialog button{float:right;border-radius:6px}
+#light{width:min(96vw,1100px);padding:10px}#light img{width:100%;max-height:73dvh;object-fit:contain}#light p{margin:4px 8px}
+
+.cover{padding:42px 4%}.hero-sub{letter-spacing:3px}
+h1{font:500 clamp(52px,7vw,82px)/1.22 'Songti SC',STSong,serif;color:#fff0d8;margin:16px 0 4px;letter-spacing:.05em}h1 span{color:var(--gold);margin-left:.12em}
+.subtitle{letter-spacing:.28em;color:#f0d8b5}
+.quick{display:flex;gap:8px;margin-top:30px}.quick a{padding:10px 14px;background:#241b15db;color:var(--gold-light);border:1px solid #75593a;border-radius:6px;text-decoration:none;font-size:14px}
+.quick a:first-child{background:var(--gold);color:#21140b;font-weight:bold}
+details{margin-bottom:20px;border-bottom:1px solid var(--border);padding:5px 0 14px}summary{color:var(--gold);cursor:pointer;font-size:14px}
+details .top-actions{margin:12px 0}
+.img-card img{cursor:zoom-in} .lead,.prompt-code,td,.form-row input,.form-row textarea,#ep-script-txt,.ep-meta-box{font-size:16px!important;line-height:1.8!important}
+.prompt-code{white-space:pre-wrap;overflow-wrap:anywhere;max-height:none}
+button,.copy-btn,.ep-tab{min-height:44px;font-size:14px}.prompt-bar{gap:10px;flex-wrap:wrap}.copy-btn{flex-shrink:0}
+.img-desc,.audio-desc,.prompt-label,th{font-size:14px}.img-meta,.audio-meta,.form-row{min-width:0}
+.toast{z-index:1200;pointer-events:none}
+@media(max-width:720px){
+.wrap{margin-top:10px;padding:0 12px}
+
+.cover{padding:51% 18px 20px}.quick{margin-top:18px;gap:6px}.quick a{padding:10px 5px;text-align:center;flex:1}
+h1{margin-top:4px}h2{font-size:20px;line-height:1.55}h3{font-size:17px}
+.table-wrap table,table,tbody,tr,td{display:block;min-width:0;width:100%!important;max-width:100%}
+.table-wrap table{min-width:0}tr:has(th){display:none}tr{border:1px solid var(--border);margin:0 0 12px;border-radius:8px;overflow:hidden}
+td{padding:12px;border:0;background:var(--card)}td:first-child{background:#35291e;color:var(--gold-light);font-weight:bold}
+td:not(:first-child):before{display:block;content:attr(data-label);color:var(--gold);font-size:14px;font-weight:bold}
+.modal-mask{padding:6px}.modal-box{padding:14px;max-height:94dvh}.prompt-code{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+}
+
+.quick{flex-wrap:wrap}.quick a{white-space:nowrap}
+#sec-zhongyi,#sec-wenjing{scroll-margin-top:85px;margin:36px 0;border:1px solid #795b3c;border-radius:14px;background:var(--card);overflow:hidden;font-size:16px;line-height:1.85}
+.wj-top{display:grid;grid-template-columns:38% 1fr;align-items:center;background:linear-gradient(115deg,#15110f,#35261c)}
+.wj-top img{width:100%;display:block}
+.wj-intro{padding:24px 7%}
+.wj-intro small,.wj-label{letter-spacing:.13em;color:var(--gold);font-size:13px}
+.wj-intro b{display:block;font:normal 38px/1.5 Georgia,"Songti SC",serif;color:var(--gold-light);letter-spacing:.12em}
+.wj-intro em{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-bottom:10px}
+.wj-body{padding:0 clamp(16px,3vw,32px) 20px}
+.wj-label{display:flex;align-items:center;justify-content:space-between;padding:18px 0 10px;gap:8px}
+.wj-label button{border:1px solid #896944;background:transparent;color:var(--gold-light);border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit;letter-spacing:normal}
+.wj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px}
+.wj-grid>div{border-top:1px solid var(--border);padding-top:12px;break-inside:avoid}
+.wj-grid b{display:block;color:var(--gold-light);font-size:17px;margin-bottom:4px}
+.wj-scene{background:var(--card-alt);border-left:2px solid var(--gold);padding:14px 18px;margin-top:20px}
+.wj-scene b{color:var(--gold);display:block}
+@media(max-width:680px){.wj-top,.wj-grid{grid-template-columns:1fr}.wj-intro{padding:16px}.wj-intro b{font-size:31px}.quick a{flex:1 1 40%}}
+
+.hero{display:grid;grid-template-columns:1fr 45%;background:#211913;padding:0;overflow:hidden;align-items:center}
+.hero .cover{padding:26px 7%;min-width:0}
+.cast-pair{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;gap:2px;align-self:center}
+.cast-face{width:100%;min-width:0;display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#f9f6ef}
+.cast-face img,.wj-top .cast-face img{width:254%;max-width:none;height:auto;display:block;position:absolute;left:0;top:0}
+.cast-face span{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#170e09db);color:#fff3df;font-size:14px;letter-spacing:.1em;padding:25% 8% 6%}
+.cast-face:hover span{text-decoration:underline}
+.wj-top{grid-template-columns:min(34%,280px) 1fr}
+.cast-ref summary{padding:10px 0;font-size:15px}
+.cast-ref{margin:12px 0}
+#gallery,.img-card{scroll-margin-top:80px}
+@media(max-width:790px){.hero{grid-template-columns:1fr}.cast-pair{grid-column:1;grid-row:1}.hero .cover{padding:18px}.hero .quick{margin-top:12px}.hero .quick a{flex:1 1 28%}}
+@media(max-width:680px){.wj-top{grid-template-columns:1fr}.wj-top .cast-face{width:min(100%,300px);margin:auto}}
+#sec-voices{scroll-margin-top:80px;margin:28px 0}
+.vbox{min-width:0;line-height:1.75}
+.vbox input,.vbox button{background:#30241b;color:var(--gold-light);font:inherit;border:1px solid #825f3d;border-radius:7px;padding:8px;max-width:100%}
+.vbox button{cursor:pointer}.vbox button:disabled{opacity:.5}
+.vbox label,.vbox [role=status]{display:block;margin:12px 0;color:var(--muted);font-size:14px}.vbox input{display:block;width:100%}
+.vtime{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style>
+<style>
+</style><style>
+#ep-tabs-bar{scroll-margin-top:100px}
+.refs-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px;color:var(--gold-light)}
+.refs-top button,.ref-foot button{background:none;font:inherit;color:var(--gold-light);cursor:pointer;border:0;padding:6px}
+.refs-top button{margin-left:auto;border:1px solid var(--border);border-radius:6px;padding:6px 12px}
+.ref-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.ref-tile{background:#100d0b;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.ref-open{cursor:zoom-in;display:block;width:100%;padding:0;border:0;background:none}
+.ref-open img{width:100%;display:block;aspect-ratio:4/3;object-fit:contain}
+.ref-foot{display:flex;justify-content:space-between;padding:0 8px;align-items:center;background:#2b211b;color:#fff2dc;font-size:14px}
+@media(max-width:850px){.ref-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+</style><style>
+#new-scenes{scroll-margin-top:88px;margin:20px 0 32px}
+#new-scenes .scene-heading{font:600 clamp(21px,3vw,29px)/1.4 serif;color:#ffe8c6;margin:0 0 14px}
+.scene-heading small{font:500 14px/1.6 sans-serif;display:block;color:#dfb67e;letter-spacing:.08em;margin-bottom:5px}
+#scene-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scene-copy{padding:10px 12px;font-size:15px;color:#ead8c1;line-height:1.6}
+.scene-copy strong{display:block;color:#ffdda8;font-size:17px;margin-bottom:4px}
+.scene-copy small{display:block;color:#a9d9c7;margin-top:6px;font-size:14px}
+#sceneJump,#serial .sceneJump,.sceneJump{font:600 15px/1.4 sans-serif;display:inline-block;white-space:nowrap;color:#291d14;background:#edc181;border-radius:6px;padding:8px 12px;text-decoration:none;border:0;cursor:pointer;float:none}
+#sceneJump{flex:none}
+#serial .sceneJump{margin-top:10px}
+#new-scenes .ref-open:hover img{filter:brightness(1.13)}
+@media(max-width:900px){#scene-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:560px){#scene-cards{grid-template-columns:1fr}.ref-grid .scene-copy{padding:7px;font-size:14px}.ref-grid .scene-copy strong{font-size:14px}}
+
+#scene-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#scene-cards .ref-tile{display:flex;flex-direction:column}
+#scene-cards .scene-copy{display:flex;flex-direction:column;flex:1}
+@media(max-width:560px){#scene-cards{grid-template-columns:1fr}}
+</style><style>
+.ref-grid .group-caption{grid-column:1/-1;color:#ffdcad;font-size:17px;font-weight:600;margin:8px 0 0}
+.ref-grid.grouped{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ref-grid.grouped .ref-open img{aspect-ratio:4/3}
+.ref-grid .cast-name{padding:8px;color:#9dd1b3;font-size:15px}
+@media(max-width:680px){.ref-grid.grouped{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-grid.grouped .featured{grid-column:1/-1}}
+</style><style>
+@media screen{
+.wrap>[data-off]{display:none!important}
+.nav-inner{justify-content:space-between;gap:6px;overflow:visible}
+.nav-inner a,.nav-inner button,.quick a,#syncNow,#draftMode{font-size:15px!important;font-weight:500;cursor:pointer;line-height:1.6;padding:8px 11px!important;white-space:nowrap}
+.nav-inner a.active,.quick a:first-child{color:#211911;background:#e1bc86}
+#syncNow,#draftMode,.nav-inner button{background:none;border:1px solid var(--border);color:var(--gold-light);border-radius:7px}
+#syncNow[data-new]{background:#f5cc8b;color:#211911}
+.wrap>[id]{scroll-margin-top:82px}
+#draftMode{margin:10px 0}
+#sec-0 .quick{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#sec-0 .quick a{text-align:center;justify-content:center}
+#sec-0 .quick a:nth-child(2){background:#254639;color:#f6dfbe}
+#sec-0 .subtitle{letter-spacing:.14em}
+#sec-9~.lead{font-size:16px}
+@media(max-width:690px){
+nav.sticky-nav{padding:7px 8px!important}
+.nav-inner{gap:2px;display:flex;flex-wrap:nowrap}
+.nav-inner a,.nav-inner button{font-size:14px!important;padding:7px 6px!important;min-width:0}
+.nav-inner .wide{display:none}
+#sec-0 .quick a{font-size:14px!important;padding:8px 4px!important}
+}
+@media(max-width:370px){.nav-inner a,.nav-inner button{padding:7px 3px!important;font-size:13px!important}}
+}
+</style><meta name="desk-version" content="24"></head>
+<body>
+
+
+<nav class="sticky-nav no-print"><div class="nav-inner"><button id="menu">目录</button><a href="#sec-0">首页</a><a href="#sec-9">剧本</a><a class="wide" href="#sec-wenjing">人物</a><a class="wide" href="#new-scenes">场景</a><a href="https://banshan-3b-reading.laobaidewwt.chatgpt.site" target="_blank" rel="noopener noreferrer">小说原著 ↗</a><button id="progressOpen">进度</button><button id="syncNow">刷新</button></div></nav>
+<dialog id="drawer" class="no-print"><button onclick="this.parentElement.close()">关闭</button><h3>半山3B · 工作台</h3><a href="https://banshan-3b-reading.laobaidewwt.chatgpt.site" target="_blank" rel="noopener noreferrer">小说原著 ↗</a><a href="#new-scenes">场景与道具图</a><a href="#production">制作总览</a><a href="#sec-0">总览</a><a href="#sec-wenjing">闻静人物卡</a><a href="#sec-zhongyi">钟意人物卡</a><a href="#sec-voices">角色试音</a><a href="#sec-1">人物设定</a><a href="#sec-2">场景机位</a><a href="#sec-3">道具库</a><a href="#sec-4">Soul 口播</a><a href="#sec-5">首集原版</a><a href="#sec-6">拍摄排期</a><a href="#sec-7">强钩子版</a><a href="#sec-8">配乐音效</a><a href="#sec-9">分集剧本</a></dialog>
+<dialog id="light" class="no-print"><button onclick="this.parentElement.close()">关闭</button><img alt=""><p></p></dialog>
+<div class="wrap">
+<div class="hero" id="sec-0"><div class="cast-pair"><a class="cast-face" href="#sec-wenjing"><img data-cast="02" alt="闻静定妆照"><span>闻静　·　图02</span></a><a class="cast-face" href="#sec-zhongyi"><img data-cast="04" alt="钟意定妆照"><span>钟意　·　图04</span></a></div>
+<div class="cover"><div class="hero-sub">HONG KONG　 /　 2026</div><h1>半山<span>3B</span></h1>
+<div class="subtitle">创作工作台</div>
+<div class="quick no-print"><a href="#sec-9">分集剧本</a><a href="https://banshan-3b-reading.laobaidewwt.chatgpt.site" target="_blank" rel="noopener noreferrer">小说原著 ↗</a><a href="#sec-wenjing">闻静人物卡</a><a href="#sec-zhongyi">钟意人物卡</a><a href="#new-scenes">场景与道具</a><a href="#gallery">定妆图库</a><a href="#sec-voices">角色试音</a><a href="#sec-8">配乐音效</a></div></div></div>
+<div id="new-scenes"><div class="scene-heading"><small>半山 3B　/　图21–26　·　点图放大</small>新增场景与道具</div><div id="scene-cards"></div></div>
+<details class="no-print"><summary>素材下载与导出　·　20 张设定图 / 4 条音轨</summary>
+<div class="top-actions"><button class="btn-primary" onclick="downloadAllImages()">全部设定图 · JPG 压缩包</button><button class="btn-primary" onclick="downloadAllAudio()">全部音轨 · WAV 压缩包</button><button class="btn-secondary" onclick="downloadMarkdown()">文字总册 · MD</button><button class="btn-secondary" onclick="window.print()">打印 / 存为 PDF</button></div></details>
+<div class="table-wrap" id="production"><table>
+    <tr><th style="width:18%">核心控制维度</th><th style="width:38%">最终锁定工业化标准</th><th>防翻车与商业变现直接收益</th></tr>
+    <tr><td>时代与空间底盘</td><td>2026年当代香港半山3B室 · 方正单间（无走廊、无门洞、无凹凸拐角）</td><td>左百叶窗修表桌 + 右平墙亚麻沙发同处一室，封死AI在12-15秒长镜里脑补多余房间的穿帮率</td></tr>
+    <tr><td>画幅与光线配方</td><td>4:3复古电影画幅（或9:16竖屏居中遮幅）｜2700K黄铜暖光70% + 6500K中环雨夜冷蓝光30%</td><td>暗部压黑负空间，强聚焦人物眼神、锁骨与手腕微动作，现代数码/护肤品摆上桌均零违和</td></tr>
+    <tr><td>人物与配音路线</td><td>零外景、零第三人出镜｜闻静（清冽北方普通话）× 钟意（娇嗔港普路线+港味尾音）</td><td>省去纯粤语九声六调AI误读风险，泛流量池听懂率高，切入Soul普通话口播时声线连贯不断裂</td></tr>
+    <tr><td>商单合规模型</td><td>单集总长 96 秒（1分36秒）｜第 32 秒准时出 Soul 口播+官方贴图（稳卡48秒1/2线前）</td><td>画面零AI生成手机界面（杜绝乱码拒审），28秒抛悬念卡半路插20秒贴图口播，保过审同时锁完播</td></tr>
+    <tr><td>豆包低损耗量产</td><td>先囤3条全季通用空镜｜单集仅需新跑 6 条豆包视频额度（12-15秒单状态+剪映拆刀）</td><td>砍掉脱手套、拧瓶盖等易崩手物理过程改用状态硬切，单日免费额度即可稳出1集高清成片</td></tr>
+  </table></div>
+
+<article id="sec-wenjing" aria-label="闻静人物卡">
+<div class="wj-top">
+<a class="cast-face" href="#fig-02"><img data-cast="02" alt="闻静定妆照"><span>闻静　·　图02</span></a>
+<div class="wj-intro"><small>半山 3B　／　人物卡 01</small>
+<b>闻静</b>
+<em>33 岁　·　北京鼓楼　·　170 cm　·　52 kg<br>独立古钟表与精密器物修复师　／　3B 租客</em>
+钟意晚归了半小时。听见钥匙响，她低头在维修单上填时间，才发现这一格已经写过两遍了。</div>
+</div>
+<div class="wj-body">
+<div class="wj-label">原设速查<button class="no-print" onclick="copyCharacterCard('sec-wenjing')">复制人物卡</button></div>
+<div class="wj-grid">
+<div><b>家传的手艺</b>北京鼓楼钟表世家，外公曾是故宫钟表室的老技师。她挽发那支十八厘米的银簪，是外公用旧游丝挑针改的，簪身还留着毫米刻度。受邀来港后，她住进钟意的半山 3B。</div>
+<div><b>靠手艺挣钱</b>一块机芯大修收三万至十万港币工费。平日物欲很低，碰到难得一见的瑞士孤品零件，才肯花大钱。给钟意备胃药也从来不看价签。</div>
+<div><b>手、眼神和声音</b>右手拇指和食指内侧有薄茧，右肩略低。北方普通话清冽，语速 0.9 倍，越动情越说得平。耳根一热就低头擦寸镜，哪怕镜片刚擦过。</div>
+<div><b>回家才有的胃口</b>酒会滴酒不沾，半小时便想走。胃怕冰。深夜最惦记上环那碗净牛腩清汤伊面，走葱，多姜丝。钟意煎的半熟太阳蛋，边儿糊了也爱吃。</div>
+</div>
+<div class="wj-label">补充设定　／　她自己的生活</div>
+<div class="wj-grid">
+<div><b>家里人怎么疼她</b>家境宽裕，父亲做精密仪器检修，母亲做古籍装帧。小时候跟父亲吵完架，第二天自行车的刹车就修好了，昨晚的事谁也没再提。她也学会了这一招。后来才知道，钟意宁愿听她把那场架吵完。</div>
+<div><b>经济水平与花钱的底气</b>收入高，按项目结算，等零件时可能几个月收不到尾款。她把工作周转金和个人存款分开，手里常留一年的生活费。独自在港租房绰绰有余。续租时钟意说可以再便宜点，她只问：“明年你还住这儿吗？”</div>
+<div><b>闲下来，爱干点什么</b>爱听老相声，最熟那几段，包袱还没抖出来自己先乐了。钟意听不懂北京话里的双关，她倒肯耐心来回说，学起捧哏还挺像。唯独不肯在人前表演。</div>
+<div><b>讨厌什么，怎么发火</b>最烦别人好心替她收拾工作台，也受不了有人拿“开个价”催她给没查清的东西作保。真动气时会把镊子放稳，叫对方全称，连平时肯给的那句解释都省了。</div>
+<div><b>她自己想做成的事</b>想把外公留下的维修笔记补成一本能给学徒用的图册。遇到费了几天才弄明白的故障，她会把自己走过的弯路也画进去。迟迟没交稿，因为她一直舍不得改掉外公画错的一张图。</div>
+<div><b>有点可爱，也有点难相处</b>挑裙子能盯着歪了两毫米的拉链看半天，错过钟意等她夸漂亮的眼神。可一旦认准自己有理，就爱从第一步讲起。钟意最气她一句“你先听完”，因为往往得听上十分钟。</div>
+</div>
+<div class="wj-label">补充设定　／　和钟意在一起</div>
+<div class="wj-grid">
+<div><b>她知道自己在撩人</b>钟意凑过来逗她，她偶尔故意把话听得很实在，等对方没了兴致要走，才叫住她。“今天的口红好看。”停一下，抬眼。“昨天的也好看。”等钟意转过身，她才低头笑。</div>
+<div><b>吃醋会慢半拍</b>听说钟意晚上有约，第一反应是把两副碗筷收掉一副。饭吃到一半才想起问：“明天呢？”她不干涉钟意去见谁，倒是第一次提前约了人，连餐厅都订好了。</div>
+<div><b>最容易伤到人的好意</b>她习惯替钟意挡下麻烦，事情办完了才通知一声。钟意真问她“你凭什么替我答应”，她会愣住。她得慢慢学会在拨出电话前，先把自己的打算讲给钟意听。</div>
+<div><b>从照顾人到开口留人</b>起初只会把台灯压低两寸，怕光照醒钟意。后来自己困极了，也肯拉一下钟意的衣角。平时叫“房东小姐”，这时才轻轻叫一声“阿意”。声音里带点刚睡醒的鼻音。</div>
+</div>
+<div class="wj-label">衣橱　／　十二套造型</div><div class="wj-grid"><div><b>01　职业</b>象牙白立领真丝衬衫，炭灰阔腿裤，复古方表</div><div><b>02　春日</b>月白衬衫，浅灰开衫，烟灰西裤</div><div><b>03　盛夏</b>米白无袖立领上衣，亚麻阔腿裤</div><div><b>04　秋天</b>燕麦薄羊绒衫，深灰长裤，卡其风衣</div><div><b>05　冬日</b>藏蓝薄针织，寒潮回京再穿炭灰高领和驼色大衣</div><div><b>06　晚宴</b>黑色露背长裙，低盘发，极简耳钉</div><div><b>07　休闲</b>白T恤，直筒牛仔裤，白帆布鞋，软皮托特</div><div><b>08　运动</b>雾灰运动背心，黑色运动长裤</div><div><b>09　家居·春夏</b>洗旧的北京校服T恤，浅灰棉短裤</div><div><b>10　家居·秋冬</b>奶白针织衫，宽松长裤，亚麻拖鞋</div><div><b>11　睡衣</b>雾蓝翻领睡衣套装，周末披发戴细框眼镜</div><div><b>12　沐浴后</b>白浴袍，湿发披肩，发簪搁在皂碟旁</div></div>
+<div class="wj-label">口味　／　私人物件与生活习惯</div><div class="wj-grid"><div><b>三餐与偏爱</b>豆浆、烧饼配煎蛋。番茄炒蛋、红烧带鱼、清蒸石斑。天冷想吃铜锅涮肉蘸麻酱，想家就自己做炸酱面。吃面先喝汤，不要葱花。</div><div><b>茶点与冰箱</b>茉莉花茶、白茶，热杏仁茶配桂花糕。抽屉里放山楂片、坚果和海盐苏打饼。爱梨、冬枣、白桃，偏偏总挑到酸的。嫌奶油甜，倒肯吃掉钟意剩的半块。</div><div><b>气味与细节</b>白茶、鸢尾根，靠近才闻到雪松皂味。指甲剪短，常用无香护手霜。只在出门见客时补一点干枯玫瑰色。手机壳用到边缘发白也懒得换。</div><div><b>休息日</b>逛旧书摊，收邮票和书签，带胶片机拍窗影。爱游泳、拼机械模型，见到街猫会蹲下说话。方向感差，散步走远了常要钟意来接。</div><div><b>睡与醒</b>浅眠，侧睡攥着被角，到了点自然醒。随身带一条洗得发白的灰毯。手凉，久坐肩颈酸，发烧了也总说睡一觉就好。</div><div><b>同住以后</b>原先连工具盘都不让碰，慢慢习惯钟意递来的镊子。自己滴酒不沾，回家路上却记得绕去茶餐厅带一杯少冰奶茶。她怕人失约，等急了会反复看钟。</div></div>
+<div class="wj-scene"><b>试戏片段　／　煎蛋</b>
+钟意把煎得最漂亮的那只蛋放到闻静碟子里。闻静看了一眼，伸筷子去夹她碟里那只焦的。<br>
+钟意：“闻老师，你不用每次都让着我。”<br>
+闻静夹到一半，停住了。“我喜欢吃脆边儿。”<br>
+钟意：“那你怎么从来不说？”<br>
+闻静抬起眼，真有点纳闷。“我以为你每次都特意给我煎的。”<br>
+钟意低头忍笑。第二天，两只蛋都煎出了脆边。</div>
+</div></article>
+<article id="sec-zhongyi" aria-label="钟意人物卡">
+<div class="wj-top">
+<a class="cast-face" href="#fig-04"><img data-cast="04" alt="钟意定妆照"><span>钟意　·　图04</span></a>
+<div class="wj-intro"><small>半山 3B　／　人物卡 02</small>
+<b>钟意</b>
+<em>Joy Chung　·　29 岁　·　165 cm　·　49 kg<br>中环高奢拍卖行器物部主理人　／　3B 业主</em>
+预展上，隔着半个展厅，她都认得出谁在虚张声势。回到家，闻静把手一伸，她先把划破的那只藏到了身后。</div>
+</div>
+<div class="wj-body">
+<div class="wj-label">原设速查<button class="no-print" onclick="copyCharacterCard('sec-zhongyi')">复制人物卡</button></div>
+<div class="wj-grid">
+<div><b>荷里活道的旧物</b>父亲早年在荷里活道做古董生意，家里有过起落。留给她的半山 3B 老公寓里，桌角那只黄铜机械座钟也是父亲的旧物。后来，她亲手把它拨慢了两分钟。</div>
+<div><b>中环的 Joy 姐</b>谈估值挑剔，饭局上人情算得清。预展后台第一眼就看中了闻静，嘴上说方便盯工期，开给人家的租金比市价低了三成。她喜欢漂亮衣服、好酒，也真心喜欢赢。</div>
+<div><b>走路带风，开口带笑</b>侧分大波浪，左耳银色耳骨夹，深咖西装配黑色真丝吊带。踩七厘米细高跟能跑一整天预展，回家一脱鞋，跟闻静说话就得微微仰脸。微醺质感的港普，语速 0.95 倍，尾音随情绪轻轻带过。</div>
+<div><b>关门后的胃口</b>赤脚盘在亚麻沙发上，捧一杯热阿华田，吃湾仔咖喱鱼蛋。第一颗总递到闻静嘴边，说怕烫，要她先试。秋拍季连喝三杯冰美式准胃痛，偏偏还要瞒着闻静。</div>
+</div>
+<div class="wj-label">补充设定　／　她自己的生活</div>
+<div class="wj-grid">
+<div><b>家里教她的两笔账</b>小时候最爱趴在父亲柜台边猜客人最后会买哪一件。生意最难那年，母亲每晚摊开账本，照旧留出星期日一家人饮茶的钱。钟意至今舍得请客，也一定赶在月底前把欠款追回来。</div>
+<div><b>有房，有收入，也有淡季</b>在港有自住房，靠固定薪酬和拍季奖金过得宽裕。日常开销用底薪，奖金到账先拨一笔给老屋维修，再去买橱窗里惦记了两个月的西装。她有底气拒绝难缠的客户，也清楚一单撤拍会让团队白忙多久。</div>
+<div><b>她有一盒没人要的小东西</b>逛旧货摊爱挑单颗纽扣，尤其爱贝母的。回家按颜色排在饼干铁盒里。闻静替她找到一对一模一样的，她反而嫌没意思，转头把那一对缝在两人的睡衣袖口。</div>
+<div><b>她最厌烦的场面</b>有人在饭桌上越过她，问旁边的男同事谁能拍板。她会把报价单抽回来，笑着请对方慢慢找。私下最受不了吵架吵到一半，对方关上门，连句几时再谈都不肯给。</div>
+<div><b>想凭自己办成的专场</b>她想办一场香港老店的旧物拍卖。第一件想征的是父亲当年卖出去的一只铺头挂钟。她还记得收铺前的最后一声报时，却一直没敢问父亲，愿不愿意把那段日子写进图录。</div>
+<div><b>她也会看走眼</b>太习惯顺着别人的表情接话，常在人家把话说完前就替人圆场。她以为自己解了围，闻静却会说：“钟意，我刚才想拒绝。”她得忍住替人打点的冲动，给对方一点沉默的时间。</div>
+</div>
+<div class="wj-label">补充设定　／　和闻静在一起</div>
+<div class="wj-grid">
+<div><b>娇憨，藏在得逞之后</b>磨了半晚，终于约到闻静喝早茶。她矜持地点头说“那我迁就你啦”，一转身就笑弯了眼。走到门口又折回来，装作随口问：“那下个礼拜呢？”</div>
+<div><b>灵动，看她怎么接招</b>她拿浆果红的指甲勾着闻静的袖扣，等一句正经答复。闻静忽然凑近，她先眨两下眼，耳根发热，视线落到那颗扣子上。再开口已换了话题：“这颗有点松喔。”手还勾着。</div>
+<div><b>吃醋要记账，冷战熬不住</b>闻静跟女藏家多聊了几句，她就在台历角上添一笔。真闹别扭了，十分钟后又拎着两杯热饮回来。把其中一杯往闻静跟前推推：“你先喝，我还在生气。”</div>
+<div><b>什么时候才肯说疼</b>闯祸了会拖长声音叫“闻姐姐”，平日逗人叫“闻老师”。最初受伤只会藏手，怕挨训。等她真的安心了，会自己把手摊到闻静面前，轻声说：“你慢一点，我怕疼。”让这句落稳，别急着笑。</div>
+</div>
+<div class="wj-label">衣橱　／　十二套造型</div><div class="wj-grid"><div><b>01　职业</b>深咖廓形西装，黑色斜裁吊带，细金项链</div><div><b>02　春日</b>香槟缎面衬衫，收腰短西装，包臀裙</div><div><b>03　盛夏</b>挂脖连衣裙，或真丝吊带配高腰裤</div><div><b>04　秋天</b>酒红衬衫，巧克力西装，皮裙</div><div><b>05　冬日</b>黑针织裙，短靴，寒潮加深咖大衣</div><div><b>06　晚宴</b>酒红丝绒长裙，大波浪，钻石耳坠</div><div><b>07　休闲</b>修身短上衣，阔腿牛仔裤，墨镜</div><div><b>08　运动</b>深莓色运动套装，短款外套</div><div><b>09　家居·春夏</b>细肩带家居裙，沙发边搭一件针织开衫</div><div><b>10　家居·秋冬</b>珊瑚绒套装，厚袜子，奶白绒拖鞋</div><div><b>11　睡衣</b>香槟或酒红真丝睡衣，周末偏爱小熊睡衣</div><div><b>12　沐浴后</b>豆沙浴袍，鲨鱼夹松松夹发</div></div>
+<div class="wj-label">口味　／　私人物件与生活习惯</div><div class="wj-grid"><div><b>三餐与偏爱</b>菠萝油配炒蛋、港式奶茶，休假爱吃西多士。常点干炒牛河、叉烧饭、煲仔饭，喜欢豉油鸡、豉汁排骨、避风塘炒蟹和沙嗲打边炉。怕苦瓜，不吃香菜。</div><div><b>茶点与冰箱</b>冻柠茶，喝奶茶咬吸管。喜欢芒果、荔枝、车厘子，心情不好就点杨枝甘露或双皮奶。看电影配芥末薯片、话梅、黑巧克力。酒会喝香槟，休假偶尔点威士忌酸。</div><div><b>气味与细节</b>无花果、玫瑰、琥珀麝香，洗完澡爱抹香氛身体乳。复古耳饰按颜色收，砖红唇配浆果甲，手机也套酒红皮壳。喜欢给家里换鲜花，最烦洗花瓶。</div><div><b>休息日</b>淘旧时装，洗澡哼粤语老歌，偶尔跑调。麻将、桌游输了非要再来。看爱情片一路挑剧情的毛病，片尾悄悄抽纸巾。相册里藏着闻静打盹的照片。</div><div><b>睡与醒</b>五个闹钟才肯起，睡着了抢被子，怕冷爱把脚往闻静腿下塞。跑完预展常磨破脚跟，包里有防磨贴。怕打针、怕蟑螂，也怕争执之后没人理她。</div><div><b>同住以后</b>点餐说吃不下，筷子却伸进闻静碗里。总把好吃的第一口留给她。起先嫌炸酱面太咸，后来加班会先发一句“给我留点面”。亲近后，衣柜里渐渐多了闻静的白衬衫。</div></div>
+<div class="wj-scene"><b>试戏片段　／　正字</b>
+闻静把台历转过来。角上一个“正”字，差最后一横。<br>
+闻静：“还差一次。明天陈小姐来取表，我替你凑齐？”<br>
+钟意瞪她。闻静已经伸手拿笔。<br>
+钟意：“喂，哪有人自己给自己记过的？”<br>
+闻静在旁边另起一行，认认真真写了个“一”。<br>
+闻静：“你今天夸陈小姐漂亮。三次。算一笔。”<br>
+钟意怔了怔，把椅子往她身边挪了半尺。<br>
+钟意：“闻老师，你从哪一句开始听的呀？”</div>
+</div></article>
+<section id="sec-voices"><h2>角色试音　／　半山 3B</h2>
+<p class="lead">先录一段自然对白，或选择已有单人干声。按秒选取干净的片段，试听后保存为 WAV。素材只在本机处理，刷新即清空。这里不会合成、克隆或自动分离人声。</p>
+<div class="wj-grid"><div class="vbox" data-name="音01_闻静"><b>音01　闻静　·　图02</b>
+<p id="voice01">本镜由闻静说话。以图02为人物基准，音01为该角色的音色参考。33岁，清冽温润的中低音，自然北方普通话，语速约0.9倍。句子短，气息稳，句尾轻落。心动时降低音量，咬字依旧清楚。避免播音腔、刻意压嗓。沿用同一说话人的音域、共鸣、口音及气息，只读本镜台词，不复述样音。单人镜头其余人静默。</p>
+<button onclick="copyText('voice01')">复制声线提示词</button>
+<p id="read01">先把表放这儿吧。你看，秒针走得很稳。是这只钟慢了两分钟。房东小姐，明天的早茶，还算数吗？</p><button onclick="copyText('read01')">复制试音台词</button>
+<label>选择本地录音或带声视频<input type="file" accept="audio/*,video/*"></label>
+<div class="vtime"><label>起点（秒）<input type="number" min="0" step="0.01" value="0"></label><label>终点（秒）<input type="number" min="0" step="0.01" value="12"></label></div>
+<button class="listen" disabled>试听选段</button> <button class="wave" disabled>导出 WAV</button>
+<div role="status">尚未载入样音</div></div><div class="vbox" data-name="音02_钟意"><b>音02　钟意　·　图04</b>
+<p id="voice02">本镜由钟意说话。以图04为人物基准，音02为该角色的音色参考。29岁，中音稍低，微哑带笑，自然香港普通话，语速约0.95倍。公事咬字利落，私下尾音有弹性。害羞时先停半拍，别抬高音区，避免夹嗓或刻意拖腔。沿用同一说话人的音域、共鸣、口音及气息，只读本镜台词，不复述样音。单人镜头其余人静默。</p>
+<button onclick="copyText('voice02')">复制声线提示词</button>
+<p id="read02">闻老师，你慢慢看，我又不催你。面我给你带回来了，走葱，多姜。你先吃一口嘛，凉了就不好吃了。</p><button onclick="copyText('read02')">复制试音台词</button>
+<label>选择本地录音或带声视频<input type="file" accept="audio/*,video/*"></label>
+<div class="vtime"><label>起点（秒）<input type="number" min="0" step="0.01" value="0"></label><label>终点（秒）<input type="number" min="0" step="0.01" value="12"></label></div>
+<button class="listen" disabled>试听选段</button> <button class="wave" disabled>导出 WAV</button>
+<div role="status">尚未载入样音</div></div></div><div class="wj-scene"><b>试音对照　／　同一句话，换情绪不换人</b>先平静说一遍“你今天回来得有点晚”，再带笑、带气各说一遍。对比句尾和口音。生成镜头时，按实际上传顺序对应音频编号。若入口不支持参考音频，可保留干声做后期配音。</div></section>
+  <!-- 第一篇 -->
+  <h2 id="sec-1">第一篇｜双女主核心人设、声口对位与视觉锁脸母本（图02、图04、图07）</h2>
+  <p class="lead">全剧严守“双人封顶、零第三人出镜”铁律：所有豪门阔太、难缠卖家、前任纠葛一律通过送进 3B 室的“委托古董表、律师函、退修单、免提语音、手腕刮痕”折射。镜头全部留给两位女主的智性交锋与呼吸拉扯。</p>
+
+  <h3>▎ 1.1 双女主人设与港普声口对位总表</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:16%">设定维度</th><th style="width:42%">女主：闻静（Wen Jing，33岁）</th><th>女二：钟意（Joy，29岁）</th></tr>
+    <tr><td>职业与身份</td><td>北京受邀来港的顶尖古钟表与精密器物独立修复师（3B租客）</td><td>中环高奢拍卖行器物部主理人兼半山3B公寓女房东</td></tr>
+    <tr><td>骨相与妆造</td><td>170cm，冷白清瘦骨相；乌黑直发用极简拉丝银簪低挽，碎发垂颈；淡蔷薇茶色唇，近乎素颜清透感</td><td>165cm，暖白丰盈浓颜港女；蓬松侧分大波浪，左耳银色耳骨夹，锁骨下小痣，丝绒砖红唇，浆果红美甲</td></tr>
+    <tr><td>2026常驻穿搭</td><td>静奢风（Quiet Luxury）小立领象牙白重磅真丝衬衫（袖口规整挽至小臂）、深炭灰高腰阔腿西裤、左腕复古方皮表</td><td>中环精英风深咖色廓形西装外套，内搭黑色斜裁不对称真丝吊带，金色细锁骨链，手持黑色钛金属手机</td></tr>
+    <tr><td>性格与攻守</td><td>底色是“静”不是“冷”；情绪越重语调越平，擅长用物理事实拆穿谎言，暗地里替对方多算两度温差</td><td>在外谈估值锋利挑剔，关起门护食、记仇、直球撩人；爱得寸进尺试探，被闻静认真盯住又会耳根先红嘴硬</td></tr>
+    <tr><td>配音与声口</td><td>清冽北方普通话（语速0.9x），句子短、匀、平，日常应答不用“嗯”字垫话</td><td>微醺港普御姐音（语速0.95x），普通话底子配“啦、嘛、喔、吖”港式尾音，无缝衔接Soul普通话广告词</td></tr>
+  </table></div>
+
+  
+  <h3>▎ 1.1B 双女主「去标签化·血肉实感」五维深度人设档案（防扁平化写戏标尺）</h3>
+  <div class="callout" style="margin-bottom:14px;">
+    <div class="callout-title">人物塑造铁律：拒绝“冰山御姐 / 表面风光内心孤独”网文套话</div>
+    所有性格底色全部落到<strong>职业肌肉记忆、原生旧物、算得清的钱与人情账、应酬胃与私下真胃口、以及不那么体面的活人毛边</strong>上。
+  </div>
+  <div class="table-wrap"><table>
+    <tr>
+      <th style="width:16%">血肉维度</th>
+      <th style="width:42%">女主：闻静（Wen Jing，33岁｜3B室租客 · 独立古钟表修复师）</th>
+      <th>女二：钟意（Joy Chung，29岁｜3B室业主 · 拍卖行器物主理人）</th>
+    </tr>
+    <tr>
+      <td><strong>① 外界误读<br>vs 真实底色</strong></td>
+      <td><strong>外界误读：</strong>中环藏家私下叫她“北京来的活标尺”，觉得她冷冰冰不近人情、连豪门阔太面子都不给。<br><strong>真实底色（静，不是冷）：</strong>听人撒谎从不抢白，等对方编完才把寸镜推过去；深夜钟意靠在桌沿打盹，她会把一字黄铜台灯往下压低两寸挡光，烧水壶嘴永远朝外摆。</td>
+      <td><strong>外界误读：</strong>中环出名的笑面狐狸“Joy姐”，八面玲珑、算盘精明。<br><strong>真实底色（热闹里有真爽利）：</strong>不是强颜欢笑掩饰孤独，是真的爱靓衫、好酒和赢的滋味；天天逗闻静单纯是觉得闻老师一本正经接招的样子好玩得要命。</td>
+    </tr>
+    <tr>
+      <td><strong>② 活人毛边<br>与性格软肋</strong></td>
+      <td><strong>算账式护短 + 把隐瞒当体面：</strong>嘴上嫌钟意闹腾，实则钟意晚归半小时她手里的摆轮就调不下去；替钟意挡了麻烦习惯瞒着不说，被抓包也不辩解，耳根先微热，靠低头擦寸镜掩饰。</td>
+      <td><strong>极度护食记仇 + 冷战成本付不起：</strong>闻静跟女藏家多讲三句话，她回来就在台历角画“正”字记账；平时直球挑衅步步紧逼，一旦闻静真摘下白手套扣住她手腕盯紧她，她反倒呼吸先乱、耳根红透还要嘴硬讨债。受了小伤第一时间往身后藏，怕痛又怕闻静冷脸训她。</td>
+    </tr>
+    <tr>
+      <td><strong>③ 身体细节与<br>职业肌肉记忆</strong></td>
+      <td>170cm / 52kg，冷白清瘦骨相。右手拇指与食指内侧有常年捏黄铜镊子、拧发条柄轴磨出的极薄硬茧；长期伏案右肩比左肩微沉半分；指尖常年偏凉，带极淡的洗油后雪松肥皂味。熬夜盯微距超四小时眉心发紧，胃怕冰饮。</td>
+      <td>165cm / 49kg，暖白丰盈浓颜，左锁骨下方半寸有一颗淡褐小痣。常年踩7cm细高跟跑预展，脱了鞋比闻静矮小半个头；深浆果红美甲偏爱勾闻静白衬衫袖扣；秋拍季连喝三杯冰美式必胃痛。</td>
+    </tr>
+    <tr>
+      <td><strong>④ 家世旧物与<br>钱/人脉账本</strong></td>
+      <td>北京鼓楼钟表世家出身，外公是故宫钟表室老技师，随身旧物是外公用废旧纯银游丝挑针锻改的<strong>18cm带毫米刻度哑光拉丝银簪</strong>。单块机芯大修工费三至十万港币，物欲极低，唯独买瑞士孤品零件和给钟意备胃药从不看价签。</td>
+      <td>父亲早年在荷里活道做古董行起落过一回，留给她半山3B老单位与桌角那只<strong>黄铜机械老座钟</strong>。中环饭局人情笔笔算清；唯独对闻静是一笔烂账——第一眼在预展后台看上了人，借口“方便盯工期”低于市价三成把人圈进自己屋里。</td>
+    </tr>
+    <tr>
+      <td><strong>⑤ 场面习惯<br>vs 私下真胃口</strong></td>
+      <td><strong>场面：</strong>中环酒会滴酒不沾，借口手不能抖半小时必退场。<br><strong>真胃口：</strong>深夜十一点半饿了，只认上环街角潮州粉面档的净牛腩清汤伊面（走葱多姜丝），或钟意煎糊了边的半熟太阳蛋。</td>
+      <td><strong>场面：</strong>置地文华开香槟英文粤语无缝切换。<br><strong>真胃口：</strong>关门脱掉高跟鞋，赤脚盘在3B亚麻沙发上吃湾仔咖喱鱼蛋配热阿华田，还要逼闻静尝第一颗试烫。</td>
+    </tr>
+    <tr>
+      <td><strong>⑥ 声口与称呼<br>演化阶梯</strong></td>
+      <td><strong>清冽北方普通话（短、匀、平，零“嗯”垫话）：</strong><br>公事有外人：<code>钟主理人 / 钟小姐</code> → 日常同屋：<code>房东小姐</code> → 警告别闹：<code>钟意</code> → 摘手套心软破防：<code>你过来 / 阿意</code></td>
+      <td><strong>微醺港普底子（配 啦/嘛/喔/吖 尾音）：</strong><br>公事阴阳怪气：<code>闻大修复师</code> → 日常撩人：<code>闻老师</code> → 闯祸心虚讨便宜：<code>闻姐姐</code> → 吃醋护食直呼全名：<code>闻静！</code></td>
+    </tr>
+  </table></div>
+
+  <h3>▎ 1.2 贯穿百集的三大动作与道具暗号</h3>
+  <div class="callout">
+    <div class="callout-title">百集连载锁死 CP 记忆点的三个固定暗号</div>
+    1. <strong>白手套法则：</strong>闻静戴纯棉白手套时是公事公办的“闻老师”；一旦白手套摘下叠放在一字黄铜台灯底座旁（为防AI脱手套穿模，一律用镜头硬切呈现摘后状态），代表公事结束、私事算账或家法开始。<br>
+    2. <strong>慢两分钟座钟与台历正字：</strong>桌角黄铜老座钟在 EP.01 被钟意逆时针拨慢两分钟（定格 11:58）作为同屋起点；钟意每次吃亏或讨人情就在台历角画一笔“正”字，攒够五笔讨一次大的。<br>
+    3. <strong>握腕脉搏暗号：</strong>闻静裸手扣住钟意手腕不动 ＝“停、别闹”；拇指指腹在她腕内脉搏或手背上稳稳按两下 ＝“准了、依你”。
+  </div>
+
+  <h3>▎ 1.3 AI剧本连载系统指令（System Prompt）与视觉防崩负向词</h3>
+  <div class="prompt-box">
+    <div class="prompt-bar">
+      <span class="prompt-label">直接复制到剧本 AI 项目顶部的常驻指令（2026港普 + Soul合规版）</span>
+      <button class="copy-btn no-print" onclick="copyText('p-sys')">📋 一键复制指令</button>
+    </div>
+    <pre class="prompt-code" id="p-sys">你是2026当代港风双女主连续微短剧《半山3B》的专属编剧。时空锁死在2026年香港半山3B方正单间（左百叶窗胡桃木修表桌+右平墙亚麻双人沙发，无走廊拐角），画幅4:3，全剧零外景、零第三人出镜。闻静讲清冽简短北方普通话，钟意讲灵动带尾音的港普。单集总长96秒：00:00-00:06双女贴框冷开场抛反常定论；00:06-00:28借单元古董器物抛出悬念并在半路卡住；00:28-00:48由钟意(A)与闻静(B)零手机画面自然对谈读完Soul官方必审词，00:32准时弹出Soul宣传贴图（稳卡1/2时长前）；00:48-00:56钟意一句话护食吃味拉回悬案；00:56-01:36揭晓器物背后的人心真相并以高张力肢体拉扯切黑。全文禁用破折号，拒绝土味情话，坚持平调说重话、借物言情。</pre>
+  </div>
+  <div class="prompt-box">
+    <div class="prompt-bar">
+      <span class="prompt-label">AI 生图 / 生视频通用负向词（Negative Prompt）</span>
+      <button class="copy-btn no-print" onclick="copyText('p-neg')">📋 一键复制负向词</button>
+    </div>
+    <pre class="prompt-code" id="p-neg">corridor corner, doorway, hallway alcove, third person, extra fingers, deformed hands, taking off gloves motion, unscrewing bottle cap, readable garbled text on phone screen, bright ceiling white light, plastic influencer face, cartoon, 3D CGI.</pre>
+  </div>
+
+  <h3 id="gallery">▎ 1.4 双女主定妆与分镜参考</h3><p class="lead">闻静以图02、钟意以图04为准。点击人物卡照片可直达对应三视图。人物只用这两张白底三视图。</p>
+  
+    
+    <div class="img-card" id="fig-02">
+      <img id="img-1" style="aspect-ratio:1536/1024" src="still-2.webp?v=189dc05e8df68e0d" loading="lazy" alt="图02｜闻静·2026静奢穿搭全身三视图锁脸设定卡" data-filename="02_人物_闻静_2026静奢穿搭三视图锁脸卡.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图02｜闻静·2026静奢穿搭全身三视图锁脸设定卡 <span class="fname-tag">02_人物_闻静_2026静奢穿搭三视图锁脸卡.jpg</span></div>
+          <div class="img-desc">正视、3/4侧视、正侧视三角度五官与身形锁定，供豆包/即梦/可灵角色参考垫图，严防侧脸五官漂移。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(1)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    
+    <div class="img-card" id="fig-04">
+      <img id="img-3" style="aspect-ratio:1536/1024" src="still-4.webp?v=f22bfd5f3c67c560" loading="lazy" alt="图04｜钟意·2026港岛精英穿搭三视图锁脸设定卡" data-filename="04_人物_钟意_2026港岛精英穿搭三视图锁脸卡.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图04｜钟意·2026港岛精英穿搭三视图锁脸设定卡 <span class="fname-tag">04_人物_钟意_2026港岛精英穿搭三视图锁脸卡.jpg</span></div>
+          <div class="img-desc">正视、3/4侧视、正侧视三角度浓颜骨相、卷发层次与深咖西装廓形统一锁定。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(3)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    
+    
+    <div class="img-card" id="fig-07">
+      <img id="img-6" style="aspect-ratio:960/720" src="still-7.webp" loading="lazy" alt="图07｜实体护肤商单备选微距帧：冷白指腹推开乳霜（零拧盖防穿模构图）" data-filename="07_软植备选帧_桌面微距涂抹护手霜特写.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图07｜实体护肤商单备选微距帧：冷白指腹推开乳霜（零拧盖防穿模构图） <span class="fname-tag">07_软植备选帧_桌面微距涂抹护手霜特写.jpg</span></div>
+          <div class="img-desc">后续拓展护手霜/香氛/护肤品商单时直接垫图，膏体已点在手背，仅拍指腹慢速推开，规避拧盖变形。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(6)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+
+  
+  <h3>▎ 1.5 专属发型结构与 18cm 古法刻度拉丝银簪定妆图谱 + 锁死提示词（图18）</h3>
+  <p class="lead">拒绝古偶步摇流苏与死板发廊卷：闻静锁死「外公游丝挑针改制的18cm毫米刻度哑光拉丝银簪 + 枕骨下方松挽低圆髻」；钟意锁死「三七大侧分高颅顶空气大波浪 + 左耳极简银色耳骨夹」，一冷一热银饰呼应。</p>
+
+    <div class="img-card" id="fig-18">
+      <img id="img-17" style="aspect-ratio:1152/864" src="still-8.webp" loading="lazy" alt="图18｜闻静专属信物：18cm外公游丝挑针改制·毫米刻度哑光拉丝银簪微距" data-filename="18_道具07_闻静18cm刻度哑光拉丝纯银发簪微距.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图18｜闻静专属信物：18cm外公游丝挑针改制·毫米刻度哑光拉丝银簪 <span class="fname-tag">18_道具07_闻静18cm刻度哑光拉丝纯银发簪微距.jpg</span></div>
+          <div class="img-desc">通体笔直纤细无雕花无吊坠，微扁簪尾刻有精密毫米刻度暗纹，圆润钝尖不反刺眼白光，旁配黄铜修表寸镜与折叠纯棉白手套。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(17)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-bar">
+        <span class="prompt-label">银簪单独道具微距生图提示词（豆包 / 即梦 / MJ 通用）</span>
+        <button class="copy-btn no-print" onclick="copyText('p-hairpin')">📋 一键复制提示词</button>
+      </div>
+      <pre class="prompt-code" id="p-hairpin">4:3电影微距摄影，一支18厘米长的现代极简手工哑光拉丝纯银发簪，平放在深胡桃木修表桌上。簪身笔直纤细，无任何弯曲雕花、无流苏吊坠、无宝石；簪尾微扁，刻有极细微的精密毫米刻度暗纹，簪尖圆润微收，呈现温润低调的古法拉丝银质感。旁边放着一枚复古黄铜修表寸镜与折叠整齐的纯棉白手套，2700K黄铜台灯暖琥珀光斜照，浅景深，35mm胶片颗粒感，画面无文字。</pre>
+    </div>
+
+    
+
+    <div class="prompt-box">
+      <div class="prompt-bar">
+        <span class="prompt-label">闻静「枕骨低圆髻 + 哑光细银簪横穿」中英锁脸词块</span>
+        <button class="copy-btn no-print" onclick="copyText('p-wj-hair')">📋 一键复制提示词</button>
+      </div>
+      <pre class="prompt-code" id="p-wj-hair">【中文】4:3港风电影剧照，背侧三分之四近景，33岁清冷骨相中国女性（闻静），冷白皮，修长白皙脖颈。乌黑顺直长发在后脑枕骨下方松挽成一个利落克制的低圆髻（松弛自然，不紧绷不老气），仅用一支极简笔直的哑光拉丝细银簪自左向右水平横穿发髻固定（无流苏无雕花无吊坠），耳后与颈侧自然垂落两缕碎发。穿象牙白小立领重磅水洗真丝衬衫，2700K台灯暖光与雨夜深色木百叶窗虚化背景，35mm胶片质感。
+
+【英文词块】straight jet-black hair gathered loosely at the lower occipital bone into an effortless minimalist low rounded chignon bun, secured horizontally from left to right by a single plain straight matte-brushed sterling silver hairpin stick (no tassels, no floral carvings, no dangles), two soft wispy strands falling naturally behind her ears beside her slender pale neck --ar 4:3 --style raw</pre>
+    </div>
+
+    
+
+    <div class="prompt-box">
+      <div class="prompt-bar">
+        <span class="prompt-label">钟意「三七大侧分高颅顶大波浪 + 左耳银骨夹」中英锁脸词块</span>
+        <button class="copy-btn no-print" onclick="copyText('p-zy-hair')">📋 一键复制提示词</button>
+      </div>
+      <pre class="prompt-code" id="p-zy-hair">【中文】4:3现代港风电影剧照，侧三分之四近景，29岁浓颜明艳香港女性（钟意Joy），暖白莹润肌肤，锁骨下方一颗极小淡褐小痣，丝绒砖红唇。深黑茶色长发做三七大侧分高颅顶蓬松空气感大波浪卷发（弧度自然慵懒有呼吸感），卷发拨向一侧肩头，露出左耳耳廓中上部佩戴的一枚极简银色耳骨夹。穿深咖色廓形西装外套内搭黑色斜裁真丝吊带，2700K室内暖光对比窗外中环雨夜冷蓝玻璃雨珠，35mm胶片质感。
+
+【英文词块】3:7 deep side-parted high-crown voluminous airy dark espresso-black large S-wave curls cascading loosely over one shoulder, exposing a minimalist silver ear cuff clipped on her left mid-ear cartilage, subtle tiny beauty mole below her collarbone, velvet brick-red lips --ar 4:3 --style raw</pre>
+    </div>
+
+
+  <!-- 第二篇 -->
+  <h2 id="sec-2">第二篇｜方正单间无拐角重构、冷暖双色温光线与四大机位（图08—图11）</h2><p><a href="#new-scenes" class="sceneJump">新增机位与道具 · 图21–26</a></p>
+  <p class="lead">针对 AI 图生视频（12—15秒档）在走廊折角、门洞凹龛处极易“凭空脑补陌生房间或导致人物空间站位错乱”的痛点，正式将 3B 室物理结构简化为「L型两面平整直墙的方正单间」——左墙一整扇深色横百叶窗紧贴三尺修表桌，右墙一整面平整深胡桃木墙紧贴亚麻双人沙发，两区相距仅两步，无任何多余梁柱和拐角。</p>
+
+  <h3>▎ 2.1 全剧锁死「内暖外冷、暗部压黑」光线配方</h3>
+  <div class="callout">
+    <div class="callout-title">冷暖双色温布光参数（全季 100 集保持统一）</div>
+    • <strong>主光源（2700K 暖琥珀光，占受光面约70%）：</strong>修表桌区由极简一字拉丝黄铜长条台灯向下聚光，只照亮双女面部、锁骨、手腕与桌面器物；沙发区由平墙上方方形黄铜壁灯 + 细杆落地阅读灯提供暖光，衬出闻静冷白皮与钟意暖白皮的细腻反差。<br>
+    • <strong>环境辅光（6500K 冷蓝霓虹雨夜光，占约30%）：</strong>从左侧百叶窗挂雨玻璃透入，带出 2026 中银大厦与中环摩天楼虚化冷蓝光斑，在发丝与肩头勾出冷色轮廓光。<br>
+    • <strong>暗部负空间（防 AI 闪屏关键）：</strong>坚决不开吸顶大白灯，胡桃木墙暗部自然压黑。背景越简洁低照度，豆包跑 15 秒长镜头越稳。
+  </div>
+
+  <h3>▎ 2.2 全剧 4 大固定机位调度表与豆包锁景提示词</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:20%">机位代号</th><th style="width:25%">景别与角度</th><th style="width:25%">光线落点</th><th>核心用途与豆包稳定性</th></tr>
+    <tr><td>机位 A-1<br>修表桌双女贴框主镜</td><td>中近景（胸口以上），斜侧35°贴桌沿平视微仰</td><td>一字台灯暖光锁住两人面中与手腕，左后百叶窗冷蓝雨夜</td><td>每集00:00第0帧黄金冷开场、终局隔桌倾身逼近鼻尖切黑</td></tr>
+    <tr><td>机位 A-2<br>单人近景正反打</td><td>近景（锁骨以上），平视微侧，暗胡桃木浅景深背景</td><td>6:4明暗交界顺侧光，眼神高光锐利</td><td>讲单元器物悬案、00:28-00:48读Soul口播挂贴图主力镜头（支持声画错位对口型）</td></tr>
+    <tr><td>机位 A-3<br>桌面45°俯拍微距</td><td>特写/大特写，斜上方45°聚焦桌面暖光圈</td><td>台灯强聚光打亮木纹中央，四周渐暗</td><td>验表冠磨损、白手套叠放、拨慢座钟、扣手腕按脉搏；不露正脸，生成良品率极高</td></tr>
+    <tr><td>机位 B-1<br>平墙亚麻沙发中近景</td><td>腰部以上中近景，正对右墙亚麻双人沙发平视</td><td>方形壁灯洗墙暖光+细杆落地灯侧光</td><td>深夜卸防备、微醺靠肩、吃醋算账、并排陷坐拉扯（无拐角平墙背景，避免穿帮）</td></tr>
+  </table></div>
+
+  <div class="prompt-box">
+    <div class="prompt-bar">
+      <span class="prompt-label">豆包 / 即梦直出「方正单间无拐角」无人场景中文锁景词</span>
+      <button class="copy-btn no-print" onclick="copyText('p-room')">📋 一键复制锁景词</button>
+    </div>
+    <pre class="prompt-code" id="p-room">4:3画幅，方正单间室内无走廊无门洞无凹凸拐角，仅由左侧一整面带横百叶窗的直墙与右侧一整面平整深胡桃木直墙组成，无人物。左窗外为2026香港中银大厦冷蓝雨夜霓虹，窗前放深胡桃木修表桌与一字黄铜台灯、复古黄铜小座钟、叠好的白手套与iPad机芯蓝图；右侧平整胡桃木墙下放深灰褐亚麻双人沙发，上方一盏方形黄铜壁灯与细杆黄铜落地灯，冷暖光影对比强烈，暗调电影质感，无文字。</pre>
+  </div>
+
+  <h3>▎ 2.3 方正单间主母本与分机位无人空镜原图（图08—图11）</h3>
+  
+    <div class="img-card" id="fig-08">
+      <img id="img-7" style="aspect-ratio:960/720" src="still-11.webp" loading="lazy" alt="图08｜【最终锁定主场景】半山3B方正单间无拐角一室全貌（4:3母本）" data-filename="08_场景主母本_方正单间无拐角一室全貌_4比3.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图08｜【最终锁定主场景】半山3B方正单间无拐角一室全貌（4:3母本） <span class="fname-tag">08_场景主母本_方正单间无拐角一室全貌_4比3.jpg</span></div>
+          <div class="img-desc">砍掉所有走廊、门洞与凹凸折角：仅由左墙一整扇百叶窗（贴修表桌）与右墙一整面平整胡桃木直墙（贴亚麻沙发）组成，彻底封死AI脑补其他空间的穿帮隐患。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(7)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-09">
+      <img id="img-8" style="aspect-ratio:1152/864" src="still-12.webp?v=7653d60c8472e2bb" loading="lazy" alt="图09｜机位A-1无人空镜底图：靠窗三尺胡桃木修表桌与对坐双椅" data-filename="09_场景机位A1_靠窗修表桌双椅标准空镜_4比3.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图09｜机位A-1无人空镜底图：靠窗三尺胡桃木修表桌与对坐双椅 <span class="fname-tag">09_场景机位A1_靠窗修表桌双椅标准空镜_4比3.jpg</span></div>
+          <div class="img-desc">2700K一字黄铜台灯聚焦桌面中央，窗外6500K中环摩天楼冷蓝雨夜虚化，可作局部重绘或通用转场空镜。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(8)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-10">
+      <img id="img-9" style="aspect-ratio:960/720" src="still-13.webp" loading="lazy" alt="图10｜机位A-2联动近景空镜：修表桌、11:58座钟、iPad蓝图与后景沙发同室关系" data-filename="10_场景机位A2_修表桌台灯座钟与沙发联动近景_4比3.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图10｜机位A-2联动近景空镜：修表桌、11:58座钟、iPad蓝图与后景沙发同室关系 <span class="fname-tag">10_场景机位A2_修表桌台灯座钟与沙发联动近景_4比3.jpg</span></div>
+          <div class="img-desc">清晰交代修表桌与亚麻沙发同处一室、仅相距两步的空间动线，冷暖光区过渡自然。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(9)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-11">
+      <img id="img-10" style="aspect-ratio:960/720" src="still-14.webp" loading="lazy" alt="图11｜机位B-1无人空镜底图：平墙亚麻双人沙发区（方形壁灯+细杆落地灯）" data-filename="11_场景机位B1_胡桃木平墙亚麻沙发暖光空镜_4比3.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图11｜机位B-1无人空镜底图：平墙亚麻双人沙发区（方形壁灯+细杆落地灯） <span class="fname-tag">11_场景机位B1_胡桃木平墙亚麻沙发暖光空镜_4比3.jpg</span></div>
+          <div class="img-desc">用于深夜归家卸防备、微醺、吃味算账、并排陷坐等破防戏份（占全季约30%—40%镜头）。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(10)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+
+  <!-- 第三篇 -->
+  <h2 id="sec-3">第三篇｜全剧常驻信物与单元核心道具单独设定图库（图12—图17）</h2>
+  <p class="lead">以下 6 张单独道具微距母本既可作为豆包首帧垫图生成单集特写，也可直接导入剪映做缓慢推拉（Ken Burns 动态缩放 2—3 秒）充当台词切点垫片，零额度消耗即可显著提升成片精致度。</p>
+  
+    <div class="img-card" id="fig-12">
+      <img id="img-11" style="aspect-ratio:960/720" src="still-15.webp" loading="lazy" alt="图12｜常驻核心信物01：被拨慢两分钟的黄铜机械老座钟（定格11:58）" data-filename="12_道具01_慢两分钟的11点58分黄铜老座钟.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图12｜常驻核心信物01：被拨慢两分钟的黄铜机械老座钟（定格11:58） <span class="fname-tag">12_道具01_慢两分钟的11点58分黄铜老座钟.jpg</span></div>
+          <div class="img-desc">EP.01定锚信物兼全季通用转场空镜B，象征同屋偏爱与私人时间规矩。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(11)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-13">
+      <img id="img-12" style="aspect-ratio:960/720" src="still-16.webp" loading="lazy" alt="图13｜常驻核心信物02：折叠整齐的纯棉白手套、修表寸镜、镊子与黄铜齿轮盘" data-filename="13_道具02_折叠纯棉白手套与寸镜镊子齿轮盘.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图13｜常驻核心信物02：折叠整齐的纯棉白手套、修表寸镜、镊子与黄铜齿轮盘 <span class="fname-tag">13_道具02_折叠纯棉白手套与寸镜镊子齿轮盘.jpg</span></div>
+          <div class="img-desc">白手套法则视觉锚点兼全季通用空镜C：戴上即公事公办，摘下叠放灯旁即私事家法。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(12)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-14">
+      <img id="img-13" style="aspect-ratio:960/720" src="still-17.webp" loading="lazy" alt="图14｜常驻核心道具03：iPad Pro机械机芯3D校准蓝图与零误差波形线" data-filename="14_道具03_iPad机芯3D蓝图与零误差走时线.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图14｜常驻核心道具03：iPad Pro机械机芯3D校准蓝图与零误差波形线 <span class="fname-tag">14_道具03_iPad机芯3D蓝图与零误差走时线.jpg</span></div>
+          <div class="img-desc">2026现代科技与百年古董钟表碰撞的智性符号，用于直观呈现“日差零秒、表没坏”。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(13)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-15">
+      <img id="img-14" style="aspect-ratio:960/720" src="still-18.webp" loading="lazy" alt="图15｜单元委托器物01（EP.01《慢两分钟》）：表冠单边磨损的女式古董金表" data-filename="15_道具04_EP01陈太单边磨损女式古董金表.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图15｜单元委托器物01（EP.01《慢两分钟》）：表冠单边磨损的女式古董金表 <span class="fname-tag">15_道具04_EP01陈太单边磨损女式古董金表.jpg</span></div>
+          <div class="img-desc">开盖展示精密雕花金机芯与右侧表冠竖纹磨损，作为拆穿“每晚逆时针手拨两分钟”的物证特写。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(14)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-16">
+      <img id="img-15" style="aspect-ratio:960/720" src="still-19.webp" loading="lazy" alt="图16｜单元委托器物02（EP.05《白手套》）：双层底盖暗格夹着泛黄旧船票的1950年代金怀表" data-filename="16_道具05_EP05西环截回暗格夹层旧船票怀表.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图16｜单元委托器物02（EP.05《白手套》）：双层底盖暗格夹着泛黄旧船票的1950年代金怀表 <span class="fname-tag">16_道具05_EP05西环截回暗格夹层旧船票怀表.jpg</span></div>
+          <div class="img-desc">钟意冒雨去西环截回的孤品怀表，底盖弹开露出旧船票一角，触发闻静首次当面摘手套上药。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(15)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-17">
+      <img id="img-16" style="aspect-ratio:960/720" src="still-20.webp" loading="lazy" alt="图17｜常驻核心信物03：画满“正”字笔划的极简台历、黑色钛金属手机与黄铜铅笔" data-filename="17_道具06_钟意正字记账台历与钛金属手机黄铜笔.jpg" />
+      <div class="img-bar">
+        <div class="img-meta">
+          <div class="img-title">图17｜常驻核心信物03：画满“正”字笔划的极简台历、黑色钛金属手机与黄铜铅笔 <span class="fname-tag">17_道具06_钟意正字记账台历与钛金属手机黄铜笔.jpg</span></div>
+          <div class="img-desc">钟意记仇与讨债暗号道具：每次吃亏画一笔，攒够一个“正”字讨一次大的。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadImg(16)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+
+    <div class="img-card" id="fig-21">
+      <img id="img-20" style="aspect-ratio:1152/864" src="still-21.webp?v=98583d2f2007b7ec" loading="lazy" alt="图21" data-filename="21_图21.jpg" />
+      <div class="img-bar">
+        <div class="img-meta"><div class="img-title">图21 <span class="fname-tag">21_图21.jpg</span></div></div>
+        <button class="dl-btn no-print" onclick="downloadImg(20)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-22">
+      <img id="img-21" style="aspect-ratio:1152/864" src="still-22.webp?v=c50e587d29befc9c" loading="lazy" alt="图22" data-filename="22_图22.jpg" />
+      <div class="img-bar">
+        <div class="img-meta"><div class="img-title">图22 <span class="fname-tag">22_图22.jpg</span></div></div>
+        <button class="dl-btn no-print" onclick="downloadImg(21)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-23">
+      <img id="img-22" style="aspect-ratio:1152/864" src="still-23.webp?v=31b28a581992ff97" loading="lazy" alt="图23" data-filename="23_图23.jpg" />
+      <div class="img-bar">
+        <div class="img-meta"><div class="img-title">图23 <span class="fname-tag">23_图23.jpg</span></div></div>
+        <button class="dl-btn no-print" onclick="downloadImg(22)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-24">
+      <img id="img-23" style="aspect-ratio:1152/864" src="still-24.webp?v=80f9236540d65134" loading="lazy" alt="图24" data-filename="24_图24.jpg" />
+      <div class="img-bar">
+        <div class="img-meta"><div class="img-title">图24 <span class="fname-tag">24_图24.jpg</span></div></div>
+        <button class="dl-btn no-print" onclick="downloadImg(23)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-25">
+      <img id="img-24" style="aspect-ratio:1152/864" src="still-25.webp?v=4b422a711bdce27f" loading="lazy" alt="图25" data-filename="25_图25.jpg" />
+      <div class="img-bar">
+        <div class="img-meta"><div class="img-title">图25 <span class="fname-tag">25_图25.jpg</span></div></div>
+        <button class="dl-btn no-print" onclick="downloadImg(24)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+    <div class="img-card" id="fig-26">
+      <img id="img-25" style="aspect-ratio:1152/864" src="still-26.webp?v=ca9037a726541c2c" loading="lazy" alt="图26" data-filename="26_图26.jpg" />
+      <div class="img-bar">
+        <div class="img-meta"><div class="img-title">图26 <span class="fname-tag">26_图26.jpg</span></div></div>
+        <button class="dl-btn no-print" onclick="downloadImg(25)">⬇ 下载高清原图 (.jpg)</button>
+      </div>
+    </div>
+  <!-- 第四篇 -->
+  <h2 id="sec-4">第四篇｜96秒商单防违规模型：1/2前出Soul + 零手机纯贴图</h2>
+
+  <h3>▎ 4.1 为什么此前容易违规及三条保过审硬规则</h3>
+  <div class="callout">
+    <div class="callout-title">星图 / 商单审核与完播留存双达标铁律</div>
+    1. <strong>严守「1/2进度前出品牌」时间红线：</strong>96秒（1分36秒）视频的 1/2 半程线为 00:48。本模板固定在 00:28 切入关心问答、<strong>00:32 准时喊出“Soul”并弹出官方宣传贴图</strong>，比半程红线提前 16 秒，稳稳过审。<br>
+    2. <strong>画面零手机、纯靠后期贴图：</strong>不要让 AI 视频模型生成手机屏幕或 App 界面（AI 生成的假 UI 或乱码字极易被判虚假功能演示拒审，且浪费豆包额度）。人物只需保持隔桌聊天状态读台词，剪映在 00:32—00:48 于画面侧上方叠加甲方提供的 Soul 官方贴图 + 花字「Soul搜【新人礼】」即可，发布时通过星图任务组件挂载。<br>
+    3. <strong>悬念卡在 00:28 半路防划走：</strong>前 28 秒抛出“表没坏，是戴表的人每晚自己往回拨两分钟”的反常悬念，在揭晓“为什么往回拨”之前插进 20 秒口播贴图，00:48 撤贴图后由钟意吃醋护食一句话拉回悬案底牌，观众为了听结局会顺着把口播听完。
+  </div>
+
+  <h3>▎ 4.2 Soul 官方三套必审口播词（一字不改）× CP护食反转对照表</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:16%">场景版本</th><th style="width:19%">前戏切入口（00:25）</th><th style="width:42%">00:28-00:48 必审口播原词（钟意读A / 闻静读B，00:32弹贴图）</th><th>00:48撤贴图后CP护食拉回话术</th></tr>
+    <tr>
+      <td><strong>一、无聊场景</strong><br>（萌面匹配版）</td>
+      <td>八号风球休市，待修表提前封箱，闻静摘手套托腮看雨发呆</td>
+      <td>钟意(A)：怎么了？
+闻静(B)：最近无聊死了。
+钟意(A)[00:32弹Soul贴图]：那你就Soul啊，Soul萌面匹配，不用一上来就露脸，各种头套随便挑，今天想走忧郁风，明天走抽象风。安全又自在，社恐也能放飞自我！
+闻静(B)：可是我嘴巴笨。
+钟意(A)：怕什么，大家都戴着头套。聊得来还能邀请摘面具，体验一下“开盲盒”的心动。注册搜【新人礼】，超多匹配次数直接送！限量头像炫酷装扮都配齐，给你安排VVVIP式待遇！Soul总有人懂你，灵魂有趣，自在相遇。</td>
+      <td>闻静淡声说那我选个忧郁风头套去开盲盒；钟意瞬间敛笑按住她手背：“喂，我随口讲下咋！戴咩头套都好，不准跟外人摘面具！”</td>
+    </tr>
+    <tr>
+      <td><strong>二、不开心场景</strong><br>（瞬间广场版）</td>
+      <td>异乡夜雨，闻静只身从北京来港半年，看着窗外雨雾眉眼冷清</td>
+      <td>钟意(A)：怎么看你最近不太开心？
+闻静(B)：哎！社交圈小认识不到新朋友呀，一个人刷手机也没意思。
+钟意(A)[00:32弹Soul贴图]：那你就Soul呀，上面大伙都愿意分享自己的故事，不用端着，做回最真实的自己就好。心里什么烦心事直接往瞬间广场一抛，就能遇见懂你的人。
+闻静(B)：那可以啊！我现在就想玩。
+钟意(A)：Soul新人入场搜【新人礼】，直接享受新人专属匹配通道！看更好玩的内容，交有趣的朋友，灵魂有趣自在相遇呀，来体验一下年轻人的社交吧。</td>
+      <td>钟意倾身盯紧她：“不过先讲好喔，你在广场抛烦心事我排第一号接，谁敢乱搭讪我顺着网线去扣他分！”</td>
+    </tr>
+    <tr>
+      <td><strong>三、压力大场景</strong><br>（AI大模型版·EP01首选）</td>
+      <td>深夜连轴验表，闻静放下寸镜摘了手套，疲惫按了按眉心</td>
+      <td>钟意(A)：你咋了？
+闻静(B)：生活压力大，翻遍通讯录也没人能说。
+钟意(A)[00:32弹Soul贴图]：那你Soul灵魂匹配一下啊，AI情绪大模型根据兴趣、性格，帮你匹配同频朋友，比你还了解自己。烦心事不一定能解决，但遇到一个聊得来的人，心情真的会好很多！
+闻静(B)：是啊，得给自己换个好心情。
+钟意(A)：现在注册搜【新人礼】，直接开启VVVIP式交友体验！超多匹配次数直接送，限量款头像、高价值装扮也给你配齐！Soul总有人懂你，灵魂有趣，自在相遇。</td>
+      <td>钟意顺着桌沿凑近吃味：“不过上去聊归聊，有烦心事我排第一号听，不准便宜外人……快讲完啦，陈太干嘛每晚往回拨两分钟？”</td>
+    </tr>
+  </table></div>
+
+  <!-- 第五篇 -->
+  <h2 id="sec-5">第五篇｜豆包单集 6 条额度实拍表与 EP.01 旧版台词备查</h2>
+
+  <h3>▎ 5.1 豆包 12—15 秒档低损耗拍片清单（EP.01 仅需 6 条新额度）</h3>
+  <p class="lead">前置准备：趁空闲额度先用【图09、图12、图13】跑好 3 条 10 秒全季通用空镜（A 雨夜中银窗景、B 11:58 座钟秒针走动、C 折叠白手套与齿轮微光），存进固定夹反复复用 20 集。正片按下方 6 条直喂（注：原版 5.2 与高冲突升级版 7.2 均通用这同一套 6 条画面）：</p>
+  <div class="table-wrap"><table>
+    <tr><th style="width:17%">额度序号与时长</th><th style="width:22%">首帧垫图选择</th><th style="width:37%">豆包图生视频精简驱动词（不重复写衣服词防串色）</th><th>剪映拆刀位置</th></tr>
+    <tr><td>第1条（12秒）<br>双女贴框主镜</td><td>垫【图02、图04】双人锁脸</td><td>固定中近景。左侧卷发女人挑眉轻启红唇说话，手指轻点桌面；右侧白衣挽发女人放下镊子，缓缓抬眼直视左侧女人，眼神冷静克制。</td><td>切2段：00:00-00:06冷开场 + 00:48撤贴图后双人倾身护食互动</td></tr>
+    <tr><td>第2条（12秒）<br>古董金表微距</td><td>垫【图15】陈太单边磨损女式金表</td><td>桌面微距固定镜头。光线温暖稳定，镜头极其缓慢地向古董金表表冠与精密金色机芯推进，展现金属纹理质感。</td><td>切2段：00:07验表冠单边磨损 + 00:57展示送修单与机芯</td></tr>
+    <tr><td>第3条（15秒）<br>闻静单人正打</td><td>垫【图02】闻静锁定三视图</td><td>单人近景固定机位。白衣挽发女人起初垂眼平静说话，随后抬手轻轻按了按眉心显出些许疲惫，接着抬眼平视左前方温和回应，最后低头在平板上落笔。</td><td>切4段：拆出闻静00:16定论、00:28压力大接话、00:40回应及01:08免收工费</td></tr>
+    <tr><td>第4条（15秒）<br>钟意单人反打</td><td>垫【图04】钟意锁定三视图</td><td>单人近景固定机位。深咖西装卷发女人支着下巴面带灵动笑意热情开口介绍，随后散漫笑意渐渐收起露出唏嘘神情，最后重新勾起唇角眼神直球盯住右前方。</td><td>切4段：拆出00:32-00:48读Soul口播主画面（上盖贴图）、01:00记起陈生往事唏嘘及后段直球</td></tr>
+    <tr><td>第5条（12秒）<br>拨慢座钟触手</td><td>首帧用【图12】座钟旁红甲手捏旋钮、冷白食指虚抵手背</td><td>桌面双人手部特写。左侧红美甲手指轻轻捏住黄铜座钟旋钮微转一下，右侧白皙修长的食指伸过来轻轻抵在红美甲手背上向外推开半寸，一触即停。</td><td>用于01:16-01:25钟意拨慢3B座钟两分钟（配两声清脆齿轮咔哒音效）</td></tr>
+    <tr><td>第6条（12秒）<br>终局呼吸切黑</td><td>建议首尾帧双锁：隔桌对视→钟意压近鼻尖前三寸</td><td>双人极近特写。左侧卷发女人顺着桌沿缓慢向前倾身逼近，眼神勾人低语；右侧白衣女人没有后退，视线从对方眼底极快滑过唇角又抬起直视。</td><td>用于01:25-01:36终局掉糖与呼吸相撞瞬间干脆切黑（0.8x补帧拉丝）</td></tr>
+  </table></div>
+
+  <h3>▎ 5.2 EP.01《慢两分钟》96秒港普配音+Soul纯贴图逐轨台词本（温和原版备查）</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:18%">时间轴分段</th><th style="width:27%">画面轨道与贴图操作</th><th>港普+北方普通话原版配音台词（冲首集爆款建议优先采用第七篇 7.2 强冲突版）</th></tr>
+    <tr><td>00:00 - 00:07<br>第0帧冷开场</td><td>【额度1前段】双女贴框。左上角常驻细字：《半山3B》EP.01｜修表师×女房东</td><td>钟意（港普挑眉）：陈太第三次叫闪送退回来啦，说每天准时慢两分钟喔。闻老师，中环那些阔太很难伺候的，…你到底修不修得好嘛？
+闻静（清冽平直）：表没坏，日差零秒。是戴表的人在撒谎。</td></tr>
+    <tr><td>00:07 - 00:28<br>抛悬案卡半路</td><td>【额度2前段】金表表冠微距 → 切【图14】iPad零误差波形 → 切【额度3段1】闻静摘手套按眉心</td><td>钟意（凑近轻咦）：表冠单边磨得这么深……有人每晚逆时针往回拨？
+闻静：擒纵轮一秒不差。她每晚睡前自己往回拨两分钟，第二天再送过来怪我走不准。
+钟意（见她按眉心，话锋一转）：没坏干嘛往回拨吖？……先别管表啦，看你按着眉心，你咋了？</td></tr>
+    <tr><td>00:28 - 00:48<br>Soul保审贴图段<br>(00:32准时出品牌)</td><td>【额度3+额度4正反打】零手机画面！00:32念出Soul瞬间，右上/侧方弹出【Soul官方贴图+花字：Soul搜〖新人礼〗】</td><td>闻静：生活压力大，翻遍通讯录也没人能说。
+钟意（00:32弹贴图）：那你Soul灵魂匹配一下啊，AI情绪大模型根据兴趣、性格，帮你匹配同频朋友，比你还了解自己。烦心事不一定能解决，但遇到一个聊得来的人，心情真的会好很多！
+闻静：是啊，得给自己换个好心情。
+钟意：现在注册搜【新人礼】，直接开启VVVIP式交友体验！超多匹配次数直接送，限量款头像、高价值装扮也给你配齐！Soul总有人懂你，灵魂有趣，自在相遇。</td></tr>
+    <tr><td>00:48 - 00:56<br>撤贴图护食拉回</td><td>00:48准时撤掉贴图，切【额度1后段】钟意顺桌沿倾身护食</td><td>钟意（港普吃味）：不过先讲好喔，上去聊归聊，有烦心事我排第一号听，不准便宜外人。……快讲完啦，陈太干嘛每晚往回拨两分钟？</td></tr>
+    <tr><td>00:56 - 01:16<br>揭晓23:58底牌</td><td>切【通用空镜A】雨夜中银2s →【额度4段3】钟意敛笑唏嘘 →【额度3段4】闻静在iPad写免收工费</td><td>闻静：送修单背面有她留的日期，十月十四号。
+钟意（笑意收起，轻叹）：我记起来啦……去年十月十四号陈先生走的那晚，发给她最后一条语音，时间就是十一点五十八分。差两分钟过十二点。
+闻静：所以别拆穿她。她不是来修表的，是想找个人告诉她，那两分钟还能留住。</td></tr>
+    <tr><td>01:16 - 01:36<br>拨钟定锚切黑</td><td>【额度5】钟意把桌角座钟拨慢两格，闻静食指抵住她手背推开半寸 →【额度6】极近压迫对视切黑</td><td>钟意（盯她两秒，伸手拨座钟，压近鼻尖前三寸低语）：原来闻老师心软起来，三万块手工费都免喔。那我也拨慢两分钟啦……明早陪我下中环吃早茶，迟了两分钟下楼，闻老师是不是也不跟我计较吖？
+闻静（视线滑过她唇角又抬起）：陈太免工费。房东小姐的钟，另算账。
+【01:36 呼吸相撞瞬间干脆切黑，留一声清脆座钟滴答声】</td></tr>
+  </table></div>
+
+  <!-- 第六篇 -->
+  <h2 id="sec-6">第六篇｜第一季前五集单元器物 × 情感推进 × Soul 三场景排期表</h2>
+  <div class="table-wrap"><table>
+    <tr><th style="width:17%">集数与标题</th><th style="width:31%">当集单元委托器物与28秒悬念</th><th style="width:23%">00:32适配Soul口播场景</th><th>下半场真相与双女主关系拉扯升级</th></tr>
+    <tr><td><strong>EP.01《慢两分钟》</strong></td><td>陈太多付三万，只求把金表调慢两分钟。</td><td>纯剧情</td><td>十一点五十八分的最后一条语音。钟意把座钟拨慢，约闻静八点饮早茶。</td></tr>
+    <tr><td><strong>EP.02《掉包计》</strong></td><td>周老板追讨八十万，交收视频却拍下了开门前的旧裂。</td><td>纯剧情</td><td>两张机芯照揭开发条盒桥板被换的秘密。闻静说出早茶那天她比钟意更早等在窗前。</td></tr>
+    <tr><td><strong>EP.03《磨字》</strong></td><td>神秘委托人高价要求磨平铂金怀表底盖内侧刻了十年的名字缩写</td><td>场景二：不开心场景（瞬间广场版）</td><td>闻静看出缩写是委托人自己却留了半毫米余量；抓包钟意广场树洞小号</td></tr>
+    <tr><td><strong>EP.04《八音停摆》</strong></td><td>八号风球停电夜，一只只在凌晨两点卡壳半拍的古董八音报时座钟</td><td>场景一：无聊场景（台风休市封箱）</td><td>移到平墙亚麻沙发区（机位B-1），借烛光与体温校音簧，距离破冰</td></tr>
+    <tr><td><strong>EP.05《白手套》</strong></td><td>钟意冒大雨去西环截回双层夹层旧船票怀表，右手虎口被铁盒划伤藏背后</td><td>场景三：压力大（秋拍截标夜）</td><td>闻静首次当面摘白手套立家法，扣住手腕吹气上药，拇指按两下脉搏准了</td></tr>
+  </table></div>
+
+  <!-- 第七篇 -->
+  <h2 id="sec-7">第七篇｜EP.01 旧稿备查 · 律师函版</h2>
+  <p class="lead">针对“1平米零走位对话剧容易显得温吞平淡、前5秒留不住泛流量”的核心痛点：静态画面不能靠“文艺慢热”开场。人物不动，台词的筹码和肢体越界感就得见血。把前 28 秒从“温和退修”升级为“真金白银诬告 + 专家一剑封喉”，把温情底牌压到 00:58 才翻开，零额外豆包额度即可做出“前刀后糖”的强反差爽感。</p>
+
+  <h3>▎ 7.1 零走位短剧「反平淡三刀」升级法则（不加1条豆包额度）</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:26%">容易平淡的隐患点</th><th style="width:48%">反平淡强钩子改法</th><th>直接拉升的数据指标</th></tr>
+    <tr><td>隐患1：前5秒只聊“表慢了两分钟”，赌注太轻，路人无痛感</td><td>加【真金白银/砸招牌生死筹码】：开场直接抛“陈太发律师函索赔三十万，说你修坏古董表，明早中环秋拍闹场” vs 闻静冷淡一句：“让她告。表没坏，是戴表的人每晚自己作假。”</td><td>前3秒完播率与停留率（豪门讹诈+大神反杀爽点）</td></tr>
+    <tr><td>隐患2：中段纯坐着念台词，视觉缺乏侵略性</td><td>加【桌面三寸越界微动作】：剪映在台词气口切入勾袖扣、裸手扣手腕或红美甲点住退修单，配合呼吸声与布料摩挲音，把“说话”变成“试探与护食”。</td><td>中段互动率与CP弹幕讨论度</td></tr>
+    <tr><td>隐患3：连载前3集全走温情怀旧风，账号标签偏慢</td><td>排播采用【爽剧+刀糖交替法】：EP.01用下方“30万索赔强钩子版”立人设；EP.02立刻上《掉包计》免提电话当场打脸讹诈富商（纯强冲突爽集），冷热交替不犯困。</td><td>主页连刷率与转粉率</td></tr>
+  </table></div>
+
+  <h3>▎ 7.2 EP.01《慢两分钟》高冲突强钩子修订版（历史稿，现行台词见分集剧本5.1六条素材）</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:18%">时间轴分段</th><th style="width:26%">复用画面与音效配合</th><th>强冲突升级版配音台词（前刀后糖高张力定稿）</th></tr>
+    <tr>
+      <td>00:00 - 00:07<br><span class="badge-hot">生死筹码冷开场</span></td>
+      <td>【额度1前段】双女贴框冷开场 + 低音脉冲重击一下</td>
+      <td><strong>钟意（港普急促带压迫感）：</strong>陈太刚甩了封律师函过来，索赔三十万，说你修坏了她那只古董金表，明早还要去中环秋拍闹场喔！闻老师，这次招牌真要被你砸啦？
+<strong>闻静（眼皮都没抬，清冽一刀）：</strong>让她告。表没坏，日差零秒，是戴表的人每晚自己作假。</td>
+    </tr>
+    <tr>
+      <td>00:07 - 00:28<br>专业打脸+卡半路</td>
+      <td>【额度2前段】表冠磨损微距 → 【图14】零误差波形 → 【额度3段1】闻静摘手套按眉心</td>
+      <td><strong>钟意（愣住凑近）：</strong>作假？她身家几亿，讹你三万块手工费干嘛？
+<strong>闻静：</strong>看表冠内侧那道新磨痕。擒纵轮一秒不差，是她每晚睡前亲手逆时针往回拧两格，天亮再押回来怪我修不好。
+<strong>钟意（刚想追问，见她指尖发凉按着眉心，眼神一软）：</strong>神经病啊每晚自己拧表……先别管她啦，你手这么凉还按着眉心，你咋了？</td>
+    </tr>
+    <tr>
+      <td>00:28 - 00:56<br>00:32弹Soul贴图<br>+ 霸道护食拉回</td>
+      <td>00:32准时弹Soul贴图（压力大场景原词一字不改）；00:48撤贴图切【额度1后段】钟意倾身压桌沿</td>
+      <td><strong>【00:28-00:48 照读 4.2 场景三 Soul 必审原词，一字不改稳过审】</strong>
+<strong>00:48 钟意（港普霸道护食）：</strong>不过先讲好喔，上去匹配归匹配，谁敢半夜找你聊心事我就扣你下月房租！……快讲完啦，陈太干嘛放着几亿生意不管，每晚往回拧两分钟？</td>
+    </tr>
+    <tr>
+      <td>00:56 - 01:36<br><span class="badge-hot">刀里藏糖暴击</span><br>+ 抽空BGM切黑</td>
+      <td>00:56冷调BGM转【音轨03暖琥珀BGM】；01:18配【音轨04咔哒两声】；01:34台词前抽空BGM静音留白切黑</td>
+      <td><strong>闻静：</strong>律师函附件有她第一次送修的日期，十月十四号。
+<strong>钟意（瞳孔微缩，火气瞬间消散）：</strong>十月十四……去年那晚陈先生突发心梗走之前，发给她最后一条微信语音，就是十一点五十八分。
+<strong>闻静（低头在iPad签字）：</strong>她不是想告我。她是怕连我都把表修准了，就没人替她留住那两分钟了。（顿半拍）退回给她吧，免收工费。
+<strong>钟意（盯她两秒，伸红甲手指把3B座钟也逆拨两格，压近鼻尖三寸低哑笑）：</strong>被人发律师函还免三万块工费喔？那我也拧慢两分钟……明早陪我吃早茶迟到两分钟，闻老师是不是也免罚吖？
+<strong>闻静（视线扫过她红唇又抬起）：</strong>陈太免工费。房东小姐的钟，另算账。（BGM骤停，啪一声座钟定音切黑）</td>
+    </tr>
+  </table></div>
+
+  <!-- 第八篇 -->
+  <h2 id="sec-8">第八篇｜全剧配乐 BGM、可试听/直下 WAV 母带库与 Suno 提示词</h2>
+  <p class="lead">零走位心理剧“一半的戏在耳朵里”。切忌从头到尾铺同一首网红钢琴曲或在 Soul 口播段突然换欢快广告歌。下方 4 条单声道 WAV 音轨按需加载，<strong>点击播放键即可试听</strong>，点击右侧按钮即可保存独立 <code>.wav</code> 原件拖进剪映分轨对齐。</p>
+
+  
+    <div class="audio-card" id="track-01">
+      <div class="audio-head">
+        <div class="audio-meta">
+          <div class="audio-title">音轨 01｜常驻ASMR空间底噪：半山窗外夜雨 + 18,000振频古董机械表双响滴答（24秒无缝循环） <span class="fname-tag">01_环境底噪_半山雨夜与古董机械表滴答_24s可循环.wav</span></div>
+          <div class="audio-desc">剪映用法：铺满全片底层，00:00-00:28设为 -18dB，00:28-00:48口播段压至 -24dB，直接赋予静态画面呼吸与精密手艺质感。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadAudio(0)">⬇ 下载 WAV 进剪映</button>
+      </div>
+      <audio id="aud-0" data-filename="01_环境底噪_半山雨夜与古董机械表滴答_24s可循环.wav" controls preload="none" src="track-1.wav"></audio>
+    </div>
+    <div class="audio-card" id="track-02">
+      <div class="audio-head">
+        <div class="audio-meta">
+          <div class="audio-title">音轨 02｜前半场悬案冷调 BGM：Neo-Noir 低音大提琴脉冲 + 冷感 Rhodes 电钢琴小九和弦（28秒） <span class="fname-tag">02_前半场悬案冷调BGM_暗涌大提琴与冷电钢_28s.wav</span></div>
+          <div class="audio-desc">剪映用法：对齐 00:00-00:28 前半段“30万律师函/撒谎拨表”交锋段（音量 -15dB），托住智性冷感与悬疑钩子。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadAudio(1)">⬇ 下载 WAV 进剪映</button>
+      </div>
+      <audio id="aud-1" data-filename="02_前半场悬案冷调BGM_暗涌大提琴与冷电钢_28s.wav" controls preload="none" src="track-2.wav"></audio>
+    </div>
+    <div class="audio-card" id="track-03">
+      <div class="audio-head">
+        <div class="audio-meta">
+          <div class="audio-title">音轨 03｜下半场刀糖与极近拉扯 BGM：港夜暖琥珀电钢琴 + 独奏大提琴揉弦（38秒，已预置尾帧静音留白） <span class="fname-tag">03_下半场暖琥珀拉扯BGM_港夜电钢与大提琴_38s含尾帧留白.wav</span></div>
+          <div class="audio-desc">剪映用法：00:56 揭晓“23:58最后一条语音”时切入（音量 -13dB），第36秒处已做干脆抽空静音，正好留给“房东小姐的钟，另算账”纯呼吸切黑！</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadAudio(2)">⬇ 下载 WAV 进剪映</button>
+      </div>
+      <audio id="aud-2" data-filename="03_下半场暖琥珀拉扯BGM_港夜电钢与大提琴_38s含尾帧留白.wav" controls preload="none" src="track-3.wav"></audio>
+    </div>
+    <div class="audio-card" id="track-04">
+      <div class="audio-head">
+        <div class="audio-meta">
+          <div class="audio-title">音轨 04｜关键道具卡点音效：黄铜老座钟逆时针拨慢两格“咔哒”声 + 终局切黑金属定音单响（4.5秒） <span class="fname-tag">04_卡点音效_黄铜座钟逆拨两格咔哒与切黑定音_4.5s.wav</span></div>
+          <div class="audio-desc">剪映用法：前两声咔哒（0.4s与0.95s）对齐 01:18 钟意拨座钟手指动作；第2.8s清脆定音单响对齐 01:36 画面切黑瞬间。</div>
+        </div>
+        <button class="dl-btn no-print" onclick="downloadAudio(3)">⬇ 下载 WAV 进剪映</button>
+      </div>
+      <audio id="aud-3" data-filename="04_卡点音效_黄铜座钟逆拨两格咔哒与切黑定音_4.5s.wav" controls preload="none" src="track-4.wav"></audio>
+    </div>
+
+  <h3>▎ 8.1 96秒单集剪映三轨混音时间轴与分贝（dB）标准表</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:18%">时间区间</th><th style="width:27%">轨道1：环境与道具音效（Foley）</th><th style="width:27%">轨道2：情绪配乐（BGM）</th><th>剪映音量配比与情绪作用</th></tr>
+    <tr><td>00:00 - 00:28<br>抛悬案与专业交锋</td><td>【音轨01】窗外细雨白噪音 + 18,000振频古董机械表清脆双响滴答声（开场前2秒微露头）</td><td>【音轨02】Neo-Noir暗涌低音大提琴脉冲 + 稀疏冷感Fender Rhodes电钢琴小九和弦</td><td>人声 0dB｜滴答雨声 -18dB｜冷调BGM -15dB
+作用：瞬间建立港岛半山雨夜私密悬疑感，托住前3秒冲突钩子</td></tr>
+    <tr><td>00:28 - 00:48<br>Soul口播纯贴图段</td><td>雨夜底噪持续，隐去过响的表声防干扰口播字眼</td><td>原冷调BGM开启【自动闪避/压低音量】平滑降至极低铺底，不换欢快广告歌防割裂</td><td>人声 +1dB｜底噪 -24dB｜BGM压低至 -24dB
+作用：确保甲方必审词字字清晰过机审，同时不断掉剧集夜色氛围</td></tr>
+    <tr><td>00:48 - 00:56<br>撤贴图护食过渡</td><td>桌面衣袖摩挲声 / 指尖轻叩胡桃木桌面一声</td><td>冷调BGM淡出收尾，留2秒极轻雨声呼吸过渡口</td><td>人声 0dB｜底噪 -18dB
+作用：把观众注意力从广告贴图瞬间抓回双女主暧昧拉扯</td></tr>
+    <tr><td>00:56 - 01:34<br>揭晓底牌与极近推拉</td><td>01:18 精准卡入【音轨04】前两声清脆黄铜座钟齿轮逆拨“咔哒、咔哒”声</td><td>【音轨03】王家卫式港夜暖琥珀电钢琴琶音 + 独奏大提琴揉弦长音缓缓推起</td><td>人声 0dB｜咔哒音效 -6dB｜暖调BGM -13dB
+作用：23:58真相揭晓时击中泪点，并在拨钟逼近时把暧昧拉满</td></tr>
+    <tr><td>01:34 - 01:36<br>终局台词留白切黑</td><td>闻静念出“另算账”瞬间，只留极轻交错呼吸声 + 切黑刹那【音轨04】尾段座钟定音单响</td><td><strong>【关键】在01:34闻静开口前0.3秒将BGM果断淡出抽空（静音留白）！</strong></td><td>BGM 静音（-∞dB）｜定音单响 -4dB
+作用：音乐突然抽空让观众心跳漏半拍，提升完播后重播率</td></tr>
+  </table></div>
+
+  <h3>▎ 8.2 Suno / Udio 无版权专属配乐直出英文提示词（跑一次管全季20集）</h3>
+  <div class="table-wrap"><table>
+    <tr><th style="width:22%">配乐母带用途</th><th style="width:52%">Suno / Udio 直接复制的 Style &amp; Prompt（勾选 Instrumental 纯音乐）</th><th>剪映 / 汽水曲库平替搜索关键词</th></tr>
+    <tr>
+      <td><strong>母带A（前半场悬案暗涌）</strong><br>68 BPM · 冷冽智性</td>
+      <td><code id="suno-a">Instrumental, Neo-noir Hong Kong cinema score, 68 BPM, D minor, minimalist dark ambient jazz, deep bowed cello drone, sparse cool Fender Rhodes electric piano minor 9th chords, subtle muted heartbeat bass pulse, rainy midnight tension, intimate, no drums, no vocals</code><br><button class="copy-btn no-print" style="margin-top:6px;" onclick="copyText('suno-a')">📋 复制母带A提示词</button></td>
+      <td>剪映搜：「暗涌大提琴」「悬疑极简钢琴」「Neo Noir Jazz」「雨夜低音环境」</td>
+    </tr>
+    <tr>
+      <td><strong>母带B（下半场刀糖拉扯）</strong><br>64 BPM · 王家卫暖琥珀</td>
+      <td><code id="suno-b">Instrumental, Wong Kar-wai 2046 &amp; In the Mood for Love inspired nocturnal romance, 64 BPM, warm vintage Fender Rhodes electric piano, melancholic solo cello glides, velvet late night Hong Kong apartment mood, sensual restraint, bittersweet warmth, intimate breathing space, no percussion, no vocals</code><br><button class="copy-btn no-print" style="margin-top:6px;" onclick="copyText('suno-b')">📋 复制母带B提示词</button></td>
+      <td>剪映搜：「王家卫风大提琴」「微醺电钢琴」「Late Night Rhodes」「港风复古慢爵士」</td>
+    </tr>
+    <tr>
+      <td><strong>母带C（EP04/05台风夜破防）</strong><br>60 BPM · 烛光贴肤感</td>
+      <td><code id="suno-c">Instrumental, intimate chamber soundtrack, 60 BPM, warm felt piano close-mic with pedal mechanics sound, tender viola and cello duet, slow emotional swell, rainy night indoor warmth, subtle vinyl warmth, deeply romantic and restrained, no vocals</code><br><button class="copy-btn no-print" style="margin-top:6px;" onclick="copyText('suno-c')">📋 复制母带C提示词</button></td>
+      <td>剪映搜：「毛毡钢琴大提琴」「Felt Piano Cello」「深夜独白纯音乐」</td>
+    </tr>
+  </table></div>
+
+  <h2 id="sec-9">分集剧本</h2>
+  <p class="lead">默认显示线上发布稿。编辑只保存在本机，可随时切换版本。</p><button id="draftMode" class="no-print" hidden>查看本机稿</button>
+
+  <div class="sync-banner no-print">
+    <div><span class="sync-dot"></span><strong>分集进度</strong>　<button class="btn-secondary" id="serialCount">查看进度表</button></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn-secondary" onclick="openEpEditor(false)">✍️ 编辑当前集</button>
+      <button class="btn-primary" onclick="openEpEditor(true)">➕ 新增下一集剧本</button>
+    </div>
+  </div>
+
+  <div class="ep-tabs no-print" id="ep-tabs-bar"></div>
+  <div id="ep-active-view"></div>
+
+  <!-- Visual Episode Editor Modal (Zero-Code Update) -->
+  <div class="modal-mask no-print" id="ep-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div style="font-size:17px; font-weight:700; color:var(--gold);" id="modal-heading">✍️ 编辑 / 新增分集剧本</div>
+        <button class="copy-btn" onclick="closeEpEditor()">✕ 关闭</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
+        <div class="form-row"><label>集数编号（如 EP.06）</label><input id="f-code" placeholder="EP.06" /></div>
+        <div class="form-row"><label>单集标题（如 《停摆》）</label><input id="f-title" placeholder="《标题》" /></div>
+      </div>
+      <div class="form-row"><label>当前状态标签</label><input id="f-status" placeholder="已定稿 · 待豆包出片" /></div>
+      <div class="form-row"><label>当集核心道具与机位母本</label><input id="f-prop" placeholder="图XX｜委托古董表特写 + 机位A-1" /></div>
+      <div class="form-row"><label>00:32 适配 Soul 口播场景</label><input id="f-soul" placeholder="场景一 / 场景二 / 场景三（00:32准时弹贴图）" /></div>
+      <div class="form-row"><label>豆包提示词（可选）</label><textarea id="f-doubao"></textarea></div>
+      <div class="form-row"><label>96 秒港普+Soul纯贴图完整台词本</label><textarea id="f-script" style="min-height:180px;"></textarea></div>
+      <div style="background:#16110E; border:1px solid var(--border); border-radius:8px; padding:12px; margin-top:10px;">
+        <div style="font-size:12.5px; color:#DEC39B; margin-bottom:10px;">分集修改保存在当前浏览器。可导出分集数据备份，其他设备不会自动同步。</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="saveEpInMemory();closeEpEditor()">✓ 保存并应用到页面</button>
+          <button class="btn-secondary" onclick="exportSyncJs()">💾 导出最新 episodes_sync.js</button>
+          <button class="btn-secondary" onclick="exportUpdatedSingleHtml()">📦 生成含新剧集的单文件 HTML</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div id="toast" class="toast no-print">已复制到剪贴板</div>
+
+<style>
+#releaseNotice{width:min(90vw,430px);box-sizing:border-box;max-height:82dvh;overflow:auto;border-radius:16px;padding:24px;background:linear-gradient(145deg,#32251b,#171310 70%);color:var(--text)}
+#releaseNotice::backdrop{background:#0b0806ad}
+#releaseNotice small{letter-spacing:.08em;color:var(--gold-light)}
+#releaseNotice h3{font:500 23px/1.5 serif;margin:8px 0 16px;color:#fff0d8}
+#releaseList{white-space:pre-line;font:normal 15px/1.65 sans-serif;max-height:40vh;overflow:auto;border-block:1px solid var(--border);padding:14px 0}
+#releaseNotice footer{display:flex;gap:12px;justify-content:end;margin-top:20px}
+#releaseNotice button{border-radius:8px;padding:11px 16px;cursor:pointer;font-size:16px;border:1px solid var(--border);background:transparent;color:var(--text)}
+#releaseNotice #releaseAccept{background:#f5cc8b;color:#211911}
+#releaseNotice button[hidden]{display:none}
+</style>
+<dialog id="releaseNotice" aria-labelledby="releaseTitle" class="no-print"><small id="releaseInfo"></small><h3 id="releaseTitle"></h3><div id="releaseList"></div><footer><button id="releaseLater">稍后</button><button id="releaseAccept">知道了</button></footer></dialog>
+<script id="inline-episodes-data">
+window.BANSHAN_EPISODES = [
+  {
+    "id": "ep01",
+    "code": "EP.01",
+    "title": "《慢两分钟》",
+    "status": "已定稿 · v2.0无口播纯剧情22镜版（109秒卡秒配音版）",
+    "prop": "【人物锁脸硬前提】图02（闻静三视图）+ 图04（钟意三视图）｜【空间与道具母本】图10（平直胡桃木右墙修表桌准星）+ 图21（左席钟意正打）+ 图22（右席闻静反打）+ 图15（表冠单边磨损女式古董金表）+ 图14（平板零误差平直线）+ 图13（灯旁折叠白手套）+ 图12（11:58黄铜老座钟）｜【路由汇总】24fps共22镜（109秒）：Seedance 2.0单人/微距11镜（59.5s）+ Seedance 2.5双人双手互动5镜（23.5s）+ 防崩静帧5镜（23.0s）+ 后期黑场1镜（3.0s）",
+    "soul": "无（v2.0纯剧情正式版，已移除口播与贴图）",
+    "doubao": "【全局总设】4:3复古电影画幅，2026香港半山室内深夜，主光2700K长条黄铜台灯暖琥珀光占70%，辅光左后百叶窗外6500K中环冷蓝雨夜虚化光斑占30%，轻微35mm胶片颗粒。人物仅绑[图02]+[图04]，正反打绑[图21/22]，全程禁走廊拐角、门洞、内凹边柜、第三人、手机亮屏界面、画面文字乱码、脱手套过程。\n■ 镜01｜00:00:00:00｜4.0s(96f)｜2.5｜参:图02,图04,图10｜A-1双人隔桌中近景，左席深咖西装大波浪女人红甲食指重叩桌面索赔函并开口；右席象牙白立领衬衫细银簪低髻女人戴纯棉白手套搁下寸镜稳坐。\n■ 镜02｜00:00:04:00｜5.0s(120f)｜2.0｜参:图04,图21｜A-2L左席正打近景，钟意微倾挑眉急促说话逼视右前方。\n■ 镜03｜00:00:09:00｜5.0s(120f)｜2.0｜参:图02,图22｜A-2R右席反打近景，闻静垂眼一拍后平稳抬眼直视左前方，清冷笃定说话。\n■ 镜04｜00:00:14:00｜4.5s(108f)｜2.0｜参:图04,图21｜A-2L左席近景，钟意微怔挑眉追问。\n■ 镜05｜00:00:18:12｜5.5s(132f)｜2.0｜参:图15,图13｜A-3桌面45度微距，白手套稳托开盖女式雕花金表慢转小半圈，展示表冠内侧单边新鲜亮银磨痕。\n■ 镜06｜00:00:24:00｜5.5s(132f)｜静帧｜参:图14,图15｜1.04x慢推，开盖女式金表静置暖光圈，后方平板仅显蓝色齿轮线框与平直零误差水平线（无文字）。\n■ 镜07｜00:00:29:12｜2.0s(48f)｜2.0｜参:图02,图22｜A-2R近景（硬切已摘手套），闻静垂睫抬裸右手食指按眉心停一秒，无台词。\n■ 镜08｜00:00:31:12｜5.0s(120f)｜2.5｜参:图13,图10｜A-3桌面微距，折叠白手套置台灯旁，左侧红甲指尖在闻静裸右手背轻碰一下即收。\n■ 镜09｜00:00:36:12｜4.5s(108f)｜2.0｜参:图02,图22｜A-2R近景，闻静收回右手，目光落向纸函平淡开口。\n■ 镜10｜00:00:41:00｜5.0s(120f)｜静帧｜参:图13｜灯旁折叠白手套静帧微推垫钟意追问画外音。\n■ 镜11｜00:00:46:00｜5.5s(132f)｜静帧｜参:图15｜女式古董金表暖光静帧1.03x慢推垫闻静画外音。\n■ 镜12｜00:00:51:12｜6.5s(156f)｜2.0｜参:图04,图21｜A-2L近景，钟意微怔敛笑，垂睫低声回忆。\n■ 镜13｜00:00:58:00｜6.0s(144f)｜静帧｜参:雨夜窗景｜半开深木百叶窗雨珠与中环冷蓝光斑虚化静帧慢推垫画外音。\n■ 镜14｜00:01:04:00｜6.5s(156f)｜2.0｜参:图04,图21｜A-2L近景，钟意低垂目光落木纹，唏嘘克制说完后沉默。\n■ 镜15｜00:01:10:12｜6.5s(156f)｜2.0｜参:图02,图22｜A-2R近景，闻静眼神温和沉静，平视左前方清晰开口。\n■ 镜16｜00:01:17:00｜6.0s(144f)｜2.0｜参:图14,图15｜A-3手部特写，闻静裸右手不去拨表冠，握白色电容笔在平板签完最后一笔放下。\n■ 镜17｜00:01:23:00｜3.5s(84f)｜2.5｜参:图02,图04,图10｜A-1双人中景（无台词）：听完免收工费，钟意看闻静一眼，右手按桌沿从左席原地站起看向窗边座钟；闻静稳坐右席。\n■ 镜18｜00:01:26:12｜5.0s(120f)｜2.5｜参:图12｜A-3座钟微距，红甲左手捏黄铜座钟侧旋钮咔哒咔哒逆拧两格停在11:58。\n■ 镜19｜00:01:31:12｜6.0s(144f)｜2.5｜参:图02,图04,图10｜A-1双人近景，钟意双手撑左席桌沿隔窄桌俯身逼近闻静鼻尖前三寸；闻静端坐未退迎视。\n■ 镜20｜00:01:37:12｜5.0s(120f)｜2.0｜参:图02,图22｜A-2R闻静极近特写，目光掠过唇峰重新抬眼稳稳锁住她开口。\n■ 镜21｜00:01:42:12｜3.5s(84f)｜静帧｜参:图02,图04,图12｜双人三寸凝视静帧慢推，前景11:58座钟虚化。\n■ 镜22｜00:01:46:00｜3.0s(72f)｜后期黑场｜硬切纯黑屏，机械齿轮咔哒单响定音。",
+    "script": "【EP.01《慢两分钟》v2.0纯剧情卡秒台词与单行≤14字字幕表（共109秒）】\n镜01(00:00-00:04) 钟意：陈太甩来律师函，索赔三十万。[陈太甩来律师函 / 索赔三十万]\n镜02(00:04-00:09) 钟意：告你修坏金表听朝闹场，招牌真要砸啦？[告你修坏金表听朝闹场 / 招牌真要砸啦？]\n镜03(00:09-00:14) 闻静：表没坏。那两分钟，是有人往回拧的。[表没坏 / 那两分钟 是有人往回拧的]\n镜04(00:14-00:18.5) 钟意：身家几亿，动只旧表讹你三万工费？[身家几亿 / 动只旧表讹你三万工费？]\n镜05(00:18.5-00:24) 闻静(VO)：看表冠内侧新磨痕。每次校准，都被逆拧两格。[看表冠内侧新磨痕 / 每次校准 都被逆拧两格]\n镜06(00:24-00:29.5) 闻静(VO)：机芯零误差。慢的两分钟，不是走出来的。[机芯零误差 / 慢的两分钟 不是走出来的]\n镜07(00:29.5-00:31.5) （无台词：摘手套后裸手按眉心）\n镜08(00:31.5-00:36.5) 钟意(VO)：手这么凉……盯了一下午，晚饭又没食啊？[手这么凉…… / 盯了一下午 晚饭又没食啊？]\n镜09(00:36.5-00:41) 闻静：不饿。你先看附件里那三张旧单。[不饿 / 你先看附件里那三张旧单]\n镜10(00:41-00:46) 钟意(VO)：表还在走，慢两分有咩用？停住唔好咩？[表还在走 慢两分有咩用？ / 停住唔好咩？]\n镜11(00:46-00:51.5) 闻静(VO)：三家都判准拨回了。最早报修，是十月十六号。[三家都判准拨回了 / 最早报修 是十月十六号]\n镜12(00:51.5-00:58) 钟意：陈生刚走两日……他生前怕她等，三十年都调慢两分。[陈生刚走两日…… / 他生前怕她等 / 三十年都调慢两分]\n镜13(00:58-01:04) 钟意(VO)：哄她戴他校的表一世唔使等，永远系他早到两分。[哄她戴他校的表一世唔使等 / 永远系他早到两分]\n镜14(01:04-01:10.5) 钟意：守灵表停，儿女送原厂校准。她要面子唔认拧，硬咬表坏。[守灵表停 儿女送原厂校准 / 她要面子唔认拧 硬咬表坏]\n镜15(01:10.5-01:17) 闻静：停表是认命，慢两分像他还在。她只求张认慢的单子。[停表是认命 / 慢两分像他还在 / 她只求张认慢的单子]\n镜16(01:17-01:23) 闻静(VO)：不拨回准点了。写旧表常态慢两分，免收工费。[不拨回准点了 / 写旧表常态慢两分 / 免收工费]\n镜17(01:23-01:26.5) （无台词：听完免收工费，钟意看她一眼，按桌沿从左席原地起身望向座钟）\n镜18(01:26.5-01:31.5) 钟意(VO)：三万块工费都免喔？那我也拧慢两分钟。[三万块工费都免喔？ / 那我也拧慢两分钟]\n镜19(01:31.5-01:37.5) 钟意：明早陪我饮早茶迟到两分钟，闻老师免唔免罚吖？[明早陪我饮早茶迟到两分钟 / 闻老师免唔免罚吖？]\n镜20(01:37.5-01:42.5) 闻静：陈太免工费。房东小姐的钟，另算账。[陈太免工费 / 房东小姐的钟 另算账]\n镜21(01:42.5-01:46) （双人三寸呼吸凝视静帧）\n镜22(01:46-01:49) （黑场齿轮咔哒定音）"
+  },
+  {
+    "id": "ep02",
+    "code": "EP.02",
+    "title": "《掉包计》",
+    "status": "已定稿 · v2.0无口播纯剧情22镜版（110秒卡秒配音版）",
+    "prop": "【人物锁脸硬前提】图02（闻静三视图）+ 图04（钟意三视图）｜【空间与道具母本】图10（平直胡桃木右墙修表桌准星）+ 图21（左席钟意正打）+ 图22（右席闻静反打）+ 图26（1948镶翡翠金怀表内盖陈年铜绿旧裂与副厂发条盒新油微距）+ 图13（灯旁折叠白手套）｜【路由汇总】24fps共22镜（110秒）：Seedance 2.0单人/特写12镜（63.0s）+ Seedance 2.5双人双手互动4镜（20.5s）+ 防崩静帧5镜（23.5s）+ 后期黑场1镜（3.0s）",
+    "soul": "无（v2.0纯剧情正式版，已移除口播与贴图）",
+    "doubao": "【全局总设】4:3复古电影画幅，2026香港半山室内雨夜，2700K黄铜台灯暖琥珀光占70%+窗外6500K中环冷蓝光斑占30%。人物仅绑[图02]+[图04]，正反打绑[图21/22]，手机全程背扣暗屏禁亮屏UI。\n■ 镜01｜00:00:00:00｜5.0s(120f)｜2.5｜参:图02,图04,图10｜A-1双人中近景，桌左前角黑色手机背扣暗屏传咆哮，钟意红甲食指句末切静音；右席闻静戴纯棉白手套稳坐。\n■ 镜02｜00:00:05:00｜4.0s(96f)｜2.0｜参:图04,图21｜A-2L左席近景，钟意挑眉似笑非笑看向闻静。\n■ 镜03｜00:00:09:00｜6.0s(144f)｜2.0｜参:图02,图22｜A-2R右席近景，闻静放下黄杨木薄签，平直笃定开口。\n■ 镜04｜00:00:15:00｜3.5s(84f)｜2.0｜参:图04,图21｜A-2L左席近景，钟意敛笑微倾追问。\n■ 镜05｜00:00:18:12｜6.0s(144f)｜静帧｜参:图26｜图26局部慢推，翡翠金怀表防尘内盖铰链旁陈年发黑墨绿铜绿裂口微距。\n■ 镜06｜00:00:24:12｜6.0s(144f)｜静帧｜参:图26｜图26机芯区慢推，1948原厂老油夹板与现代铣床倒角副厂发条盒清亮新油对比微距。\n■ 镜07｜00:00:30:12｜6.0s(144f)｜2.0｜参:图02,图22｜A-2R近景（已摘手套），闻静坦然平视左前方认下门口漏拍开盖照。\n■ 镜08｜00:00:36:12｜4.5s(108f)｜2.0｜参:图04,图21｜A-2L近景，钟意愣了半拍，靠椅背低笑摇头。\n■ 镜09｜00:00:41:00｜6.0s(144f)｜2.0｜参:图04,图21｜A-2L近景，钟意眸光转冷，红甲手指叩桌沿点穿礼拜二全原装保单底牌。\n■ 镜10｜00:00:47:00｜6.0s(144f)｜2.0｜参:图04,图21｜A-2L近景，钟意下巴朝桌角暗屏手机一扬，锋利拍板分工。\n■ 镜11｜00:00:53:00｜2.0s(48f)｜2.0｜参:图10｜A-3桌面特写，红甲食指在背扣手机侧键一按，“滴”声解除静音。\n■ 镜12｜00:00:55:00｜6.5s(156f)｜2.0｜参:图02,图22｜A-2R近景，闻静垂眸看着桌角暗屏手机，声线清冽平稳报铁证。\n■ 镜13｜00:01:01:12｜6.0s(144f)｜静帧｜参:图26,图13｜翡翠怀表与灯旁折叠白手套静帧慢推垫闻静画外音。\n■ 镜14｜00:01:07:12｜7.0s(168f)｜2.0｜参:图04,图21｜A-2L近景，钟意主理人气场全开凌厉收网，尾音落传出对方秒挂忙音。\n■ 镜15｜00:01:14:12｜4.5s(108f)｜2.0｜参:图04,图21｜A-2L近景，钟意收敛锋芒，双手托腮眼含欣赏笑看闻静。\n■ 镜16｜00:01:19:00｜4.0s(96f)｜2.0｜参:图02,图22｜A-2R近景，闻静眉眼放松平实回应。\n■ 镜17｜00:01:23:00｜5.0s(120f)｜2.5｜参:图10,图13｜A-3桌面微距，红甲手指将冒白雾的切面玻璃热茶杯推抵闻静裸右手边，指腹碰了一下闻静指背。\n■ 镜18｜00:01:28:00｜5.0s(120f)｜2.0｜参:图02,图22｜A-2R近景，闻静收拢五指握住温热玻璃杯壁，垂眼平调护短。\n■ 镜19｜00:01:33:00｜6.5s(156f)｜2.5｜参:图02,图04,图10｜A-1双人近景，钟意隔桌倾身，左手温热掌心覆住闻静握杯的右手背立规矩。\n■ 镜20｜00:01:39:12｜4.0s(96f)｜2.5｜参:图10｜A-3手部特写（BGM抽空），闻静握杯的冷白右手大拇指翻起，在钟意手背稳稳按两下。\n■ 镜21｜00:01:43:12｜3.5s(84f)｜静帧｜参:图02,图04,图10｜双人隔茶雾凝视静帧慢推，钟意耳廓薄红笑意盛满。\n■ 镜22｜00:01:47:00｜3.0s(72f)｜后期黑场｜硬切纯黑屏，玻璃茶杯底叩击木桌单响定音。",
+    "script": "【EP.02《掉包计》v2.0纯剧情卡秒台词与单行≤14字字幕表（共110秒）】\n镜01(00:00-00:05) 周老板(电话)：内盖裂了赔八十万，少一分听朝报警封铺！[内盖裂了赔八十万 / 少一分听朝报警封铺！]\n镜02(00:05-00:09) 钟意：讹八十万喔，真失手撬裂啦？[讹八十万喔 / 真失手撬裂啦？]\n镜03(00:09-00:15) 闻静：没动钢刀，裂纹是旧伤。他急讹钱，是刚换过零件。[没动钢刀 裂纹是旧伤 / 他急讹钱 是刚换过零件]\n镜04(00:15-00:18.5) 钟意：他自己的表，换零件干嘛？[他自己的表 / 换零件干嘛？]\n镜05(00:18.5-00:24.5) 闻静(VO)：看内盖铰链旁裂口，断茬长满陈年发黑的铜绿。[看内盖铰链旁裂口 / 断茬长满陈年发黑的铜绿]\n镜06(00:24.5-00:30.5) 闻静(VO)：主夹板是老油，副厂发条盒却点着全合成新油。[主夹板是老油 / 副厂发条盒却点着全合成新油]\n镜07(00:30.5-00:36.5) 闻静：昨日门口他催挪车，我只拍外壳，漏拍开盖照。[昨日门口他催挪车 / 我只拍外壳 漏拍开盖照]\n镜08(00:36.5-00:41) 钟意：同无赖讲程序，闻老师真系老实。[同无赖讲程序 / 闻老师真系老实]\n镜09(00:41-00:47) 钟意：他拆走原装件套现，礼拜二刚签全原装保单声明。[他拆走原装件套现 / 礼拜二刚签全原装保单声明]\n镜10(00:47-00:53) 钟意：入库被你拦下才反咬。你报铁证，落刀收账交俾我。[入库被你拦下才反咬 / 你报铁证 落刀收账交俾我]\n镜11(00:53-00:55) （无台词：按背扣手机键解除静音）\n镜12(00:55-01:01.5) 闻静：周先生，原厂夹板有鹰盾暗记，副厂件点着合成新油。[周先生 原厂夹板有鹰盾暗记 / 副厂件点着合成新油]\n镜13(01:01.5-01:07.5) 闻静(VO)：断口全是陈年铜绿。现在报警，正好一并验骗保。[断口全是陈年铜绿 / 现在报警 正好一并验骗保]\n镜14(01:07.5-01:14.5) 钟意：全原装声明有监控见证！撤回索赔，补三万验表费，否则全行封杀！[全原装声明有监控见证！ / 撤回索赔 补三万验表费 / 否则全行封杀！]\n镜15(01:14.5-01:19) 钟意：平时斯斯文文，落刀比我还狠喔。[平时斯斯文文 / 落刀比我还狠喔]\n镜16(01:19-01:23) 闻静：没你那份保单把柄，我也没辙。[没你那份保单把柄 / 我也没辙]\n镜17(01:23-01:28) 钟意(VO)：房东亲手煮的第一杯茶，赏面饮啖啦。[房东亲手煮的第一杯茶 / 赏面饮啖啦]\n镜18(01:28-01:33) 闻静：讹我可以。拿假货砸3B的招牌，不行。[讹我可以 / 拿假货砸3B的招牌 不行]\n镜19(01:33-01:39.5) 钟意：护我招牌吖？那立个规矩，往后未经批准唔准乱接私活。[护我招牌吖？那立个规矩 / 往后未经批准唔准乱接私活]\n镜20(01:39.5-01:43.5) 闻静(VO)：茶喝了。听房东小姐的。[茶喝了 / 听房东小姐的]\n镜21(01:43.5-01:47) （双人隔茶雾凝视静帧）\n镜22(01:47-01:50) （黑场茶杯叩木桌定音）"
+  },
+  {
+    "id": "ep03",
+    "code": "EP.03",
+    "title": "《磨字》",
+    "status": "排期就绪 · 点击右上角可随时填入定稿",
+    "prop": "单元器物：底盖内壁已被磨薄过一次的铂金怀表",
+    "soul": "场景二：不开心场景（瞬间广场版 · 00:32准时弹贴图）",
+    "doubao": "待拍片时一键复制EP.01/02六条标准机位模板修改微距道具词即可。",
+    "script": "【故事核与钩子备忘】委托人出三倍工费要求磨平表盖内侧刻了十年的名字缩写；闻静拒接点破表壁已被磨薄过一次，再磨一刀表壳即穿。中段嵌场景二瞬间广场口播，结尾闻静点破广场树洞里吐槽高冷租客的小号正是钟意本人。"
+  },
+  {
+    "id": "ep04",
+    "code": "EP.04",
+    "title": "《八音停摆》",
+    "status": "排期就绪 · 沙发区烛光破冰集",
+    "prop": "图11｜平墙亚麻沙发区 + 凌晨两点卡半拍的古董八音报时座钟",
+    "soul": "场景一：无聊场景（八号风球休市封箱）",
+    "doubao": "启用【机位B-1】平墙亚麻双人沙发区暖光母本，零走廊拐角防穿帮。",
+    "script": "【故事核与钩子备忘】八号风球半山停电，闻静闭眼盲听齿轮卡顿，钟意举烛挡风；闻静怕蜡油烫着她，第一次隔着白手套稳稳握住钟意手腕，呼吸贴近至两寸以内。"
+  },
+  {
+    "id": "ep05",
+    "code": "EP.05",
+    "title": "《白手套》",
+    "status": "排期就绪 · 首次当面摘手套名场面",
+    "prop": "图16｜双层底盖暗格夹旧船票的1950年代金怀表 + 图06｜摘手套扣腕验伤帧",
+    "soul": "场景三：压力大场景（秋拍截标夜）",
+    "doubao": "直接垫【图06】与【图16】现成高清母本出片。",
+    "script": "【故事核与钩子备忘】钟意冒大雨去西环货仓截回孤品怀表，右手虎口被铁盒刮伤藏在西装兜里邀功；闻静首次为私事当面摘下白手套扣住她手腕上药吹气，拇指按两下脉搏立下家法。"
+  }
+];
+</script>
+<script>
+
+// ================= Episode Interactive Switcher & Zero-Code Sync =================
+var currentEpIdx = 0;
+const requestedEp=new URLSearchParams(location.search).get('episode');
+if(requestedEp)document.addEventListener('DOMContentLoaded',()=>{
+ const i=BANSHAN_EPISODES.findIndex(ep=>ep.id===requestedEp)
+ if(i>=0){selectEp(i);document.getElementById('ep-tabs-bar').scrollIntoView()}
+});
+var isAddingNewEp = false;
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+const sceneInfo={
+ 21:['修表桌 · 钟意正打','A-2L　左席，背后是雨夜窗景。'],
+ 22:['修表桌 · 闻静反打','A-2R　右席，背后是胡桃木墙和壁灯。'],
+ 23:['沙发 · 钟意正打','B-2L　左座，远处可见修表桌和窗景。'],
+ 24:['沙发 · 闻静反打','B-2R　右座，木墙和落地灯入画。'],
+ 25:['门边矮柜 · 雨夜归家','C-1L　进门放伞、钥匙和随身物品。'],
+ 26:['翡翠怀表 · 微距','内盖旧裂与新表油，揭穿掉包的线索。']
+}
+function goScenes(){
+ location.hash='new-scenes';routeDesk()
+ document.getElementById('new-scenes').scrollIntoView({behavior:'instant'})
+}
+function sceneCaption(tile,n,episodes,brief){
+ if(!sceneInfo[n])return
+ const box=document.createElement('div');box.className='scene-copy'
+ const title=document.createElement('strong');title.textContent=sceneInfo[n][0];box.append(title)
+ if(!brief)box.append(sceneInfo[n][1])
+ tile.append(box)
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const grid=document.getElementById('scene-cards')
+ for(const n of Object.keys(sceneInfo)){
+  const source=document.querySelector('#fig-'+n+' img[data-filename]')
+  if(!source)continue
+  const tile=document.createElement('div');tile.className='ref-tile'
+  const open=document.createElement('button');open.className='ref-open'
+  const im=new Image();im.src=source.src;im.alt='图'+n+' '+sceneInfo[n][0];open.append(im)
+  open.onclick=()=>source.click()
+  const foot=document.createElement('div');foot.className='ref-foot'
+  foot.append('图'+n)
+  const dl=document.createElement('button');dl.textContent='下载';dl.onclick=()=>downloadImg(Number(source.id.slice(4)))
+  foot.append(dl);tile.append(open,foot);sceneCaption(tile,n,publicEpisodes,false);grid.append(tile)
+ }
+ if(location.hash==='#new-scenes')goScenes()
+})
+function episodePictures(ep,host){
+ const sources=new Map()
+ for(const im of document.querySelectorAll('.img-card img[data-filename]')){
+  const n=im.alt.match(/^图(\d+)/)?.[1]
+  if(n && !['01','03','05','06','19','20'].includes(n) && im.dataset.filename.startsWith(n+'_'))sources.set(n,im)
+ }
+ const refs=new Set()
+ for(const m of [ep.prop,ep.doubao,ep.script,ep.soul].join('\n').matchAll(/图\s*(\d{2,}(?:\s*[/／、]\s*\d{2,})*)/g)){
+  for(const n of m[1].match(/\d+/g))if(sources.has(n))refs.add(n)
+ }
+ const make=(parent,tag,cls,label)=>{
+  const el=document.createElement(tag);el.className=cls
+  if(label)el.textContent=label
+  parent.append(el);return el
+ }
+ if(/图(?:01|03|05|06|19|20)/.test([ep.prop,ep.doubao].join(' '))){
+  for(const id of ['02','04'])if(sources.has(id))refs.add(id)
+ }
+ const top=make(host,'div','refs-top')
+ const heading=make(top,'strong','')
+ const latest=make(top,'button','no-print','新图 21–26')
+ latest.onclick=()=>{host.closest('dialog')?.close();goScenes()}
+ const toggle=make(top,'button','no-print')
+ const grid=make(host,'div','ref-grid')
+ let full=false
+ function draw(){
+  const numbers=full?[...sources.keys()].sort((a,b)=>a-b):[...refs].sort((a,b)=>Number(!!sceneInfo[b])-Number(!!sceneInfo[a]))
+  heading.textContent=full?'全部母本 · '+numbers.length+' 张':refs.size?'本集参考图 · '+refs.size+' 张':'本集暂未标注图号'
+  toggle.textContent=full?'返回本集':'全部母本（'+sources.size+'）'
+  grid.replaceChildren()
+  const grouped=!full && ['ep01','ep02'].includes(ep.id)
+  grid.classList.toggle('grouped',grouped)
+  const groups=grouped?[
+   [ep.id==='ep01'?'修表桌 · 正反打':'本集新增 · 修表桌正反打与怀表特写',numbers.filter(n=>sceneInfo[n])],
+   ['人物锁定 · 仅用白底三视图',numbers.filter(n=>['02','04'].includes(n))],
+   ['本集其他参考',numbers.filter(n=>!sceneInfo[n]&&!['02','04'].includes(n))],
+   ['备用场景 · 本集未使用',Object.keys(sceneInfo).filter(n=>!refs.has(n)&&sources.has(n))]
+  ]:[['',numbers]]
+  if(grouped)heading.textContent='本集 '+refs.size+' 张 · 备用 '+groups[3][1].length+' 张'
+  for(const [label,items] of groups){
+   if(label&&items.length)make(grid,'div','group-caption',label)
+   for(const n of items){
+   const source=sources.get(n)
+   const tile=make(grid,'div','ref-tile')
+   const open=make(tile,'button','ref-open')
+   open.title=source.alt
+   const im=make(open,'img','')
+   im.alt=source.alt;im.src=source.src
+   open.onclick=()=>source.click()
+   const foot=make(tile,'div','ref-foot')
+   make(foot,'b','','图'+n)
+   sceneCaption(tile,n,[ep],true)
+   if(n==='02'||n==='04')make(tile,'div','cast-name',(n==='02'?'闻静':'钟意')+' · 锁定三视图')
+   if(grouped&&sceneInfo[n]&&refs.has(n))tile.classList.add('featured')
+   const dl=make(foot,'button','no-print','下载')
+   dl.setAttribute('aria-label','下载图'+n)
+   dl.onclick=()=>downloadImg(Number(source.id.slice(4)))
+   }
+  }
+ }
+ toggle.onclick=()=>{full=!full;draw()}
+ draw()
+}
+function lockedRefs(value){
+ return String(value||'').replaceAll('图06/07','图07').replace(/图(?:01|19)(?!\d)/g,'图02').replace(/图(?:03|20)(?!\d)/g,'图04').replace(/图(?:05|06)(?!\d)/g,'图02与图04（动作按文字描述）')
+}
+function renderEpisodes() {
+  var list = window.BANSHAN_EPISODES || [];
+  var bar = document.getElementById('ep-tabs-bar');
+  var view = document.getElementById('ep-active-view');
+  if (!bar || !view || !list.length) return;
+  if (currentEpIdx >= list.length) currentEpIdx = 0;
+
+  bar.innerHTML = list.map(function(ep, idx) {
+    var cls = idx === currentEpIdx ? 'ep-tab active' : 'ep-tab';
+    return '<button class="' + cls + '" onclick="selectEp(' + idx + ')">' + escapeHtml(ep.code + ' ' + ep.title) + '</button>';
+  }).join('');
+
+  var cur = list[currentEpIdx];
+  view.innerHTML =
+    '<div class="ep-panel">' +
+      '<div class="ep-header">' +
+        '<div>' +
+          '<div style="font-size:19px; font-weight:700; color:#FFF8F0;">' + escapeHtml(cur.code + ' ' + cur.title) + '</div>' +
+        '</div>' +
+        '<span class="ep-badge">' + escapeHtml(cur.status) + '</span>' +
+      '</div>' +
+      '<div class="ep-pictures"></div>' +
+      '<div class="ep-grid">' +
+        '<div class="ep-meta-box"><div class="ep-meta-label">⌚ 单元委托器物与母本图号</div><div>' + escapeHtml(lockedRefs(cur.prop)) + '</div></div>' +
+        (cur.soul ? '<div class="ep-meta-box"><div class="ep-meta-label">📢 00:32 商单合规对位</div><div>' + escapeHtml(cur.soul) + '</div></div>' : '') +
+      '</div>' +
+      (cur.doubao ?       '<div class="prompt-box">' +
+        '<div class="prompt-bar"><span class="prompt-label">🎬 豆包提示词</span><button class="copy-btn" onclick="copyText(\'ep-doubao-txt\')">一键复制</button></div>' +
+        '<pre class="prompt-code" id="ep-doubao-txt">' + escapeHtml(lockedRefs(cur.doubao)) + '</pre>' +
+      '</div>'  : '') +
+      '<div class="prompt-box" style="margin-bottom:0;">' +
+        '<div class="prompt-bar"><span class="prompt-label">🎙 分场剧本</span><button class="copy-btn" onclick="copyText(\'ep-script-txt\')">一键复制剧本</button></div>' +
+        '<pre class="prompt-code" id="ep-script-txt" style="font-family:inherit; font-size:13.8px; line-height:1.72;">' + escapeHtml(cur.script) + '</pre>' +
+      '</div>' +
+    '</div>';
+  episodePictures(cur,view.querySelector('.ep-pictures'));
+}
+
+function selectEp(idx) {
+  currentEpIdx = idx;
+  renderEpisodes();
+}
+
+function openEpEditor(isNew) {
+  isAddingNewEp = !!isNew;
+  var list = window.BANSHAN_EPISODES || [];
+  var item = isNew ? {
+    code: 'EP.' + String(list.length + 1).padStart(2,'0'),
+    title: '《新分集标题》',
+    status: '创作中 · 待定稿',
+    prop: '待指定委托古董器物微距图',
+    soul: '场景一 / 二 / 三（00:32准时弹Soul贴图）',
+    doubao: '【额度1(12s)】机位A-1双女贴框冷开场\n【额度2(12s)】桌面器物微距缓推\n【额度3(15s)】闻静单人正打\n【额度4(15s)】钟意单人反打读Soul口播\n【额度5(12s)】手部越界微动作特写\n【额度6(12s)】终局压近呼吸切黑',
+    script: '【00:00-00:07 强钩子冷开场】\n\n【00:07-00:28 悬案卡半路】\n\n【00:28-00:48 00:32弹Soul贴图】\n\n【00:48-00:56 护食拉回】\n\n【00:56-01:36 底牌揭晓+切黑】'
+  } : list[currentEpIdx];
+
+  document.getElementById('modal-heading').textContent = isNew ? '➕ 新增下一集剧本' : ('✍️ 编辑 ' + item.code + ' ' + item.title);
+  document.getElementById('f-code').value = item.code || '';
+  document.getElementById('f-title').value = item.title || '';
+  document.getElementById('f-status').value = item.status || '';
+  document.getElementById('f-prop').value = item.prop || '';
+  document.getElementById('f-soul').value = item.soul || '';
+  document.getElementById('f-doubao').value = item.doubao || '';
+  document.getElementById('f-script').value = item.script || '';
+  document.getElementById('ep-modal').classList.add('open');
+}
+
+function closeEpEditor() {
+  document.getElementById('ep-modal').classList.remove('open');
+}
+
+function collectModalEp() {
+  return {
+    id: (!isAddingNewEp && window.BANSHAN_EPISODES[currentEpIdx]?.id) || 'ep_' + Date.now(),
+    code: document.getElementById('f-code').value.trim() || 'EP.X',
+    title: document.getElementById('f-title').value.trim() || '《未命名》',
+    status: document.getElementById('f-status').value.trim() || '已更新',
+    prop: document.getElementById('f-prop').value.trim(),
+    soul: document.getElementById('f-soul').value.trim(),
+    doubao: document.getElementById('f-doubao').value,
+    script: document.getElementById('f-script').value
+  };
+}
+
+function saveEpInMemory() {
+  var ep = collectModalEp();
+  if (!window.BANSHAN_EPISODES) window.BANSHAN_EPISODES = [];
+  if (isAddingNewEp) {
+    window.BANSHAN_EPISODES.push(ep);
+    currentEpIdx = window.BANSHAN_EPISODES.length - 1;
+    isAddingNewEp = false;
+  } else {
+    window.BANSHAN_EPISODES[currentEpIdx] = ep;
+  }
+  renderEpisodes();
+  try{const saved=drafts()||[];let rows=BANSHAN_EPISODES.slice()
+ if(!localMode&&saved.length){rows=saved.slice();const pos=rows.findIndex(x=>x.id===ep.id||x.code===ep.code);if(pos<0)rows.push(ep);else rows[pos]=ep}
+ localStorage.setItem('b3b-v1',JSON.stringify(rows));localMode=true;window.BANSHAN_EPISODES=rows;selectEp(rows.indexOf(ep));showMode();showToast('已保存到当前浏览器')}catch{showToast('仅在本页生效，请导出备份')}
+}
+
+function exportSyncJs() {
+  saveEpInMemory();
+  var jsStr = 'window.BANSHAN_EPISODES = ' + JSON.stringify(window.BANSHAN_EPISODES, null, 2) + ';\n';
+  var blob = new Blob([jsStr], { type: 'application/javascript;charset=utf-8' });
+  triggerBlobDownload(blob, 'episodes_sync.js');
+  showToast('💾 episodes_sync.js 已导出，请妥善保存');
+}
+
+document.addEventListener('DOMContentLoaded', renderEpisodes);
+
+
+const FULL_MARKDOWN = "# 《半山3B》2026现代港风双女主微短剧 · 纯文字剧本与豆包/Suno提示词速查总档\n\n> 说明：本文件为纯文字轻量速查版，包含全剧人设、无拐角机位锁景词、Soul三套必审词、豆包6条额度拍片清单、EP.01原版与「30万律师函反平淡强钩子版」双剧本，以及全剧BGM分轨表与Suno提示词，方便在手机微信或新AI窗口直接复制使用。\n\n\n> 2026 CONTEMPORARY HK SAPPHIC MICRO-DRAMA PLAYBOOK · 高清原图直嵌工业化定稿版<br>《半山3B》双女主商业微短剧总执行手册<br>2026现代摩登港风 ｜ 方正单间零拐角防穿帮 ｜ 4:3电影画幅 ｜ 港普路线 ｜ 96秒含1/2前Soul纯贴图商单 ｜ 单集6条豆包额度量产<br>★ 本纯文字速查档由《半山3B_全套图文音一体总册_唯一完整版.html》一键离线导出，完整收录全八篇设定、机位词、Soul三套必审词、豆包6条额度表、EP.01双版本剧本、前五集排期与BGM混音/Suno提示词。\n\n\n| 核心控制维度 | 最终锁定工业化标准 | 防翻车与商业变现直接收益 |\n| --- | --- | --- |\n| 时代与空间底盘 | 2026年当代香港半山3B室 · 方正单间（无走廊、无门洞、无凹凸拐角） | 左百叶窗修表桌 + 右平墙亚麻沙发同处一室，封死AI在12-15秒长镜里脑补多余房间的穿帮率 |\n| 画幅与光线配方 | 4:3复古电影画幅（或9:16竖屏居中遮幅）｜2700K黄铜暖光70% + 6500K中环雨夜冷蓝光30% | 暗部压黑负空间，强聚焦人物眼神、锁骨与手腕微动作，现代数码/护肤品摆上桌均零违和 |\n| 人物与配音路线 | 零外景、零第三人出镜｜闻静（清冽北方普通话）× 钟意（娇嗔港普路线+港味尾音） | 省去纯粤语九声六调AI误读风险，泛流量池听懂率高，切入Soul普通话口播时声线连贯不断裂 |\n| 商单合规模型 | 单集总长 96 秒（1分36秒）｜第 32 秒准时出 Soul 口播+官方贴图（稳卡48秒1/2线前） | 画面零AI生成手机界面（杜绝乱码拒审），28秒抛悬念卡半路插20秒贴图口播，保过审同时锁完播 |\n| 豆包低损耗量产 | 先囤3条全季通用空镜｜单集仅需新跑 6 条豆包视频额度（12-15秒单状态+剪映拆刀） | 砍掉脱手套、拧瓶盖等易崩手物理过程改用状态硬切，单日免费额度即可稳出1集高清成片 |\n\n\n## 第一篇｜双女主核心人设、声口对位与视觉锁脸母本（图02、图04、图07）\n\n全剧严守“双人封顶、零第三人出镜”铁律：所有豪门阔太、难缠卖家、前任纠葛一律通过送进3B室的“委托古董表、退修单、免提语音、手腕刮痕”折射。镜头100%留给两位女主的智性交锋与呼吸拉扯。\n\n\n### ▎ 1.1 双女主人设与港普声口对位总表\n\n\n| 设定维度 | 女主：闻静（Wen Jing，33岁） | 女二：钟意（Joy，29岁） |\n| --- | --- | --- |\n| 职业与身份 | 北京受邀来港的顶尖古钟表与精密器物独立修复师（3B租客） | 中环高奢拍卖行器物部主理人兼半山3B公寓女房东 |\n| 骨相与妆造 | 170cm，冷白清瘦骨相；乌黑直发用极简拉丝银簪低挽，碎发垂颈；淡蔷薇茶色唇，近乎素颜清透感 | 165cm，暖白丰盈浓颜港女；蓬松侧分大波浪，左耳银色耳骨夹，锁骨下小痣，丝绒砖红唇，浆果红美甲 |\n| 2026常驻穿搭 | 静奢风（Quiet Luxury）小立领象牙白重磅真丝衬衫（袖口规整挽至小臂）、深炭灰高腰阔腿西裤、左腕复古方皮表 | 中环精英风深咖色廓形西装外套，内搭黑色斜裁不对称真丝吊带，金色细锁骨链，手持黑色钛金属手机 |\n| 性格与攻守 | 底色是“静”不是“冷”；情绪越重语调越平，擅长用物理事实拆穿谎言，暗地里替对方多算两度温差 | 在外谈估值锋利挑剔，关起门护食、记仇、直球撩人；爱得寸进尺试探，被闻静认真盯住又会耳根先红嘴硬 |\n| 配音与声口 | 清冽北方普通话（语速0.9x），句子短、匀、平，日常应答不用“嗯”字垫话 | 微醺港普御姐音（语速0.95x），普通话底子配“啦、嘛、喔、吖”港式尾音，无缝衔接Soul普通话广告词 |\n\n\n### ▎ 1.2 贯穿百集的三大动作与道具暗号\n\n\n> 百集连载锁死CP记忆点的三个固定暗号<br>1. 白手套法则：闻静戴纯棉白手套时是公事公办的“闻老师”；一旦白手套摘下叠放在一字黄铜台灯底座旁（为防AI脱手套穿模，一律用镜头硬切呈现摘后状态），代表公事结束、私事算账或家法开始。<br>2. 慢两分钟座钟与台历正字：桌角黄铜老座钟在EP.01被钟意逆时针拨慢两分钟（定格11:58）作为同屋起点；钟意每次吃亏或讨人情就在台历角画一笔“正”字，攒够五笔讨一次大的。<br>3. 握腕脉搏暗号：闻静裸手扣住钟意手腕不动＝“停、别闹”；拇指指腹在她腕内脉搏或手背上稳稳按两下＝“准了、依你”。\n\n\n### ▎ 1.3 AI剧本连载系统指令（System Prompt）与视觉防崩负向词\n\n\n> 直接复制到剧本AI项目顶部的常驻指令（2026港普+Soul合规版）<br>你是2026当代港风双女主连续微短剧《半山3B》的专属编剧。时空锁死在2026年香港半山3B方正单间（左百叶窗胡桃木修表桌+右平墙亚麻双人沙发，无走廊拐角），画幅4:3，全剧零外景、零第三人出镜。闻静讲清冽简短北方普通话，钟意讲灵动带尾音的港普。单集总长96秒：00:00-00:06双女贴框冷开场抛反常定论；00:06-00:28借单元古董器物抛出悬念并在半路卡住；00:28-00:48由钟意(A)与闻静(B)零手机画面自然对谈读完Soul官方必审词，00:32准时弹出Soul宣传贴图（稳卡1/2时长前）；00:48-00:56钟意一句话护食吃味拉回悬案；00:56-01:36揭晓器物背后的人心真相并以高张力肢体拉扯切黑。全文禁用破折号，拒绝土味情话，坚持平调说重话、借物言情。<br>【AI生图/生视频通用负向词 Negative Prompt】：corridor corner, doorway, hallway alcove, third person, extra fingers, deformed hands, taking off gloves motion, unscrewing bottle cap, readable garbled text on phone screen, bright ceiling white light, plastic influencer face, cartoon, 3D CGI.\n\n\n### ▎ 1.4 双女主单人定妆、三视图与双人对手戏高清原图（图02、图04、图07）\n\n\n> 图01｜女主·闻静（33岁，古钟表修复师）2026现代单人半身定妆母本  （内嵌原图文件名：01_人物_闻静_2026现代单人半身定妆.jpg）<br>拉丝银簪低挽黑发、静奢小立领象牙白真丝衬衫、左腕复古方表、手持纯棉白手套，窗外中银大厦冷蓝雨夜与桌面2700K一字黄铜暖光形成冷暖反差。\n\n\n> 图02｜闻静·2026静奢穿搭全身三视图锁脸设定卡  （内嵌原图文件名：02_人物_闻静_2026静奢穿搭三视图锁脸卡.jpg）<br>正视、3/4侧视、正侧视三角度五官与身形锁定，供豆包/即梦/可灵角色参考垫图，严防侧脸五官漂移。\n\n\n> 图03｜女二·钟意Joy（29岁，拍卖行主理人兼女房东）2026现代单人定妆母本  （内嵌原图文件名：03_人物_钟意_2026现代单人半身定妆.jpg）<br>蓬松大波浪卷发、左耳银色耳骨夹、丝绒砖红唇、深咖廓形西装内搭黑色斜裁真丝吊带、浆果红美甲、手持钛金属手机。\n\n\n> 图04｜钟意·2026港岛精英穿搭三视图锁脸设定卡  （内嵌原图文件名：04_人物_钟意_2026港岛精英穿搭三视图锁脸卡.jpg）<br>正视、3/4侧视、正侧视三角度浓颜骨相、卷发层次与深咖西装廓形统一锁定。\n\n\n> 图05｜双人对手戏母本A：机位A-1第0帧双女贴框冷开场（勾袖扣试探）  （内嵌原图文件名：05_双人分镜_机位A1第0帧贴框勾袖扣冷开场.jpg）<br>全剧标准起幅构图：左暖浓颜红甲勾袖口 vs 右冷骨相白手套握表芯，前3秒立住双女主身份与张力。\n\n\n> 图06｜双人对手戏母本B：白手套摘下置桌、裸手扣腕验伤破防帧  （内嵌原图文件名：06_双人分镜_摘白手套裸手握腕看伤破防帧.jpg）<br>公事结束切入私事算账的核心动作锚点：白手套已硬切叠放桌面，闻静裸手握住钟意手腕查看红痕。\n\n\n> 图07｜实体护肤商单备选微距帧：冷白指腹推开乳霜（零拧盖防穿模构图）  （内嵌原图文件名：07_软植备选帧_桌面微距涂抹护手霜特写.jpg）<br>后续拓展护手霜/香氛/护肤品商单时直接垫图，膏体已点在手背，仅拍指腹慢速推开，规避拧盖变形。\n\n\n## 第二篇｜方正单间无拐角重构、冷暖双色温光线与四大机位（图08—图11）\n\n针对AI图生视频（12—15秒档）在走廊折角、门洞凹龛处极易“凭空脑补陌生房间或导致人物空间站位错乱”的痛点，正式将3B室物理结构简化为「L型两面平整直墙的方正单间」——左墙一整扇深色横百叶窗紧贴三尺修表桌，右墙一整面平整深胡桃木墙紧贴亚麻双人沙发，两区相距仅两步，无任何多余梁柱和拐角。\n\n\n### ▎ 2.1 全剧锁死「内暖外冷、暗部压黑」光线配方\n\n\n> 冷暖双色温布光参数（全季100集保持统一）<br>• 主光源（2700K 暖琥珀光，占受光面约70%）：修表桌区由极简一字拉丝黄铜长条台灯向下聚光，只照亮双女面部、锁骨、手腕与桌面器物；沙发区由平墙上方方形黄铜壁灯+细杆落地阅读灯提供暖光，衬出闻静冷白皮与钟意暖白皮的细腻反差。<br>• 环境辅光（6500K 冷蓝霓虹雨夜光，占约30%）：从左侧百叶窗挂雨玻璃透入，带出2026中银大厦与中环摩天楼虚化冷蓝光斑，在发丝与肩头勾出冷色轮廓光。<br>• 暗部负空间（防AI闪屏关键）：坚决不开吸顶大白灯，胡桃木墙暗部自然压黑。背景越简洁低照度，豆包跑15秒长镜头越稳。\n\n\n### ▎ 2.2 全剧 4 大固定机位调度表与豆包锁景提示词\n\n\n| 机位代号 | 景别与角度 | 光线落点 | 核心用途与豆包稳定性 |\n| --- | --- | --- | --- |\n| 机位 A-1<br>修表桌双女贴框主镜 | 中近景（胸口以上），斜侧35°贴桌沿平视微仰 | 一字台灯暖光锁住两人面中与手腕，左后百叶窗冷蓝雨夜 | 每集00:00第0帧黄金冷开场、终局隔桌倾身逼近鼻尖切黑 |\n| 机位 A-2<br>单人近景正反打 | 近景（锁骨以上），平视微侧，暗胡桃木浅景深背景 | 6:4明暗交界顺侧光，眼神高光锐利 | 讲单元器物悬案、00:28-00:48读Soul口播挂贴图主力镜头（支持声画错位对口型） |\n| 机位 A-3<br>桌面45°俯拍微距 | 特写/大特写，斜上方45°聚焦桌面暖光圈 | 台灯强聚光打亮木纹中央，四周渐暗 | 验表冠磨损、白手套叠放、拨慢座钟、扣手腕按脉搏；不露正脸，生成良品率极高 |\n| 机位 B-1<br>平墙亚麻沙发中近景 | 腰部以上中近景，正对右墙亚麻双人沙发平视 | 方形壁灯洗墙暖光+细杆落地灯侧光 | 深夜卸防备、微醺靠肩、吃醋算账、并排陷坐拉扯（无拐角平墙背景，绝不穿帮） |\n\n\n> 豆包/即梦直出「方正单间无拐角」无人场景中文锁景词<br>【单间全貌锁景词】：4:3画幅，方正单间室内无走廊无门洞无凹凸拐角，仅由左侧一整面带横百叶窗的直墙与右侧一整面平整深胡桃木直墙组成，无人物。左窗外为2026香港中银大厦冷蓝雨夜霓虹，窗前放深胡桃木修表桌与一字黄铜台灯、复古黄铜小座钟、叠好的白手套与iPad机芯蓝图；右侧平整胡桃木墙下放深灰褐亚麻双人沙发，上方一盏方形黄铜壁灯与细杆黄铜落地灯，冷暖光影对比强烈，暗调电影质感，无文字。\n\n\n### ▎ 2.3 方正单间主母本与分机位无人空镜原图（图08—图11）\n\n\n> 图08｜【最终锁定主场景】半山3B方正单间无拐角一室全貌（4:3母本）  （内嵌原图文件名：08_场景主母本_方正单间无拐角一室全貌_4比3.jpg）<br>砍掉所有走廊、门洞与凹凸折角：仅由左墙一整扇百叶窗（贴修表桌）与右墙一整面平整胡桃木直墙（贴亚麻沙发）组成，彻底封死AI脑补其他空间的穿帮隐患。\n\n\n> 图09｜机位A-1无人空镜底图：靠窗三尺胡桃木修表桌与对坐双椅  （内嵌原图文件名：09_场景机位A1_靠窗修表桌双椅标准空镜_4比3.jpg）<br>2700K一字黄铜台灯聚焦桌面中央，窗外6500K中环摩天楼冷蓝雨夜虚化，可作局部重绘或通用转场空镜。\n\n\n> 图10｜机位A-2联动近景空镜：修表桌、11:58座钟、iPad蓝图与后景沙发同室关系  （内嵌原图文件名：10_场景机位A2_修表桌台灯座钟与沙发联动近景_4比3.jpg）<br>清晰交代修表桌与亚麻沙发同处一室、仅相距两步的空间动线，冷暖光区过渡自然。\n\n\n> 图11｜机位B-1无人空镜底图：平墙亚麻双人沙发区（方形壁灯+细杆落地灯）  （内嵌原图文件名：11_场景机位B1_胡桃木平墙亚麻沙发暖光空镜_4比3.jpg）<br>用于深夜归家卸防备、微醺、吃味算账、并排陷坐等破防戏份（占全季约30%—40%镜头）。\n\n\n## 第三篇｜全剧常驻信物与单元核心道具单独设定图库（图12—图17）\n\n以下6张单独道具微距母本既可作为豆包首帧垫图生成单集特写，也可直接导入剪映做缓慢推拉（Ken Burns动态缩放2—3秒）充当台词切点垫片，零额度消耗即可大幅提升成片精致度。\n\n\n> 图12｜常驻核心信物01：被拨慢两分钟的黄铜机械老座钟（定格11:58）  （内嵌原图文件名：12_道具01_慢两分钟的11点58分黄铜老座钟.jpg）<br>EP.01定锚信物兼全季通用转场空镜B，象征同屋偏爱与私人时间规矩。\n\n\n> 图13｜常驻核心信物02：折叠整齐的纯棉白手套、修表寸镜、镊子与黄铜齿轮盘  （内嵌原图文件名：13_道具02_折叠纯棉白手套与寸镜镊子齿轮盘.jpg）<br>白手套法则视觉锚点兼全季通用空镜C：戴上即公事公办，摘下叠放灯旁即私事家法。\n\n\n> 图14｜常驻核心道具03：iPad Pro机械机芯3D校准蓝图与零误差波形线  （内嵌原图文件名：14_道具03_iPad机芯3D蓝图与零误差走时线.jpg）<br>2026现代科技与百年古董钟表碰撞的智性符号，用于直观呈现“日差零秒、表没坏”。\n\n\n> 图15｜单元委托器物01（EP.01《慢两分钟》）：表冠单边磨损的女式古董金表  （内嵌原图文件名：15_道具04_EP01陈太单边磨损女式古董金表.jpg）<br>开盖展示精密雕花金机芯与右侧表冠竖纹磨损，作为拆穿“每晚逆时针手拨两分钟”的物证特写。\n\n\n> 图16｜单元委托器物02（EP.05《白手套》）：双层底盖暗格夹着泛黄旧船票的1950年代金怀表  （内嵌原图文件名：16_道具05_EP05西环截回暗格夹层旧船票怀表.jpg）<br>钟意冒雨去西环截回的孤品怀表，底盖弹开露出旧船票一角，触发闻静首次当面摘手套上药。\n\n\n> 图17｜常驻核心信物03：画满“正”字笔划的极简台历、黑色钛金属手机与黄铜铅笔  （内嵌原图文件名：17_道具06_钟意正字记账台历与钛金属手机黄铜笔.jpg）<br>钟意记仇与讨债暗号道具：每次吃亏画一笔，攒够一个“正”字讨一次大的。\n\n\n## 第四篇｜96秒商单防违规模型：1/2前出Soul + 零手机纯贴图\n\n\n### ▎ 4.1 为什么此前容易违规及三条保过审硬规则\n\n\n> 星图/商单审核与完播留存双达标铁律<br>1. 严守「1/2进度前出品牌」时间红线：96秒（1分36秒）视频的1/2半程线为00:48。本模板固定在00:28切入关心问答、00:32准时喊出“Soul”并弹出官方宣传贴图，比半程红线提前16秒，稳稳过审。<br>2. 画面零手机、纯靠后期贴图：不要让AI视频模型生成手机屏幕或App界面（AI生成的假UI或乱码字极易被判虚假功能演示拒审，且浪费豆包额度）。人物只需保持隔桌聊天状态读台词，剪映在00:32—00:48于画面侧上方叠加甲方提供的Soul官方贴图+花字「Soul搜【新人礼】」即可，发布时务必通过星图任务组件挂载。<br>3. 悬念卡在00:28半路防划走：前28秒抛出“表没坏，是戴表的人每晚自己往回拨两分钟”的反常悬念，在揭晓“为什么往回拨”之前插进20秒口播贴图，00:48撤贴图后由钟意吃醋护食一句话拉回悬案底牌，观众为了听结局会顺着把广告听完。\n\n\n### ▎ 4.2 Soul 官方三套必审口播词（一字不改）× CP护食反转对照表\n\n\n| 场景版本 | 前戏切入口（00:25） | 00:28-00:48 必审口播原词（钟意读A / 闻静读B，00:32弹贴图） | 00:48撤贴图后CP护食拉回话术 |\n| --- | --- | --- | --- |\n| 一、无聊场景<br>（萌面匹配版） | 八号风球休市，待修表提前封箱，闻静摘手套托腮看雨发呆 | 钟意(A)：怎么了？<br>闻静(B)：最近无聊死了。<br>钟意(A)[00:32弹Soul贴图]：那你就Soul啊，Soul萌面匹配，不用一上来就露脸，各种头套随便挑，今天想走忧郁风，明天走抽象风。安全又自在，社恐也能放飞自我！<br>闻静(B)：可是我嘴巴笨。<br>钟意(A)：怕什么，大家都戴着头套。聊得来还能邀请摘面具，体验一下“开盲盒”的心动。注册搜【新人礼】，超多匹配次数直接送！限量头像炫酷装扮都配齐，给你安排VVVIP式待遇！Soul总有人懂你，灵魂有趣，自在相遇。 | 闻静淡声说那我选个忧郁风头套去开盲盒；钟意瞬间敛笑按住她手背：“喂，我随口讲下咋！戴咩头套都好，不准跟外人摘面具！” |\n| 二、不开心场景<br>（瞬间广场版） | 异乡夜雨，闻静只身从北京来港半年，看着窗外雨雾眉眼冷清 | 钟意(A)：怎么看你最近不太开心？<br>闻静(B)：哎！社交圈小认识不到新朋友呀，一个人刷手机也没意思。<br>钟意(A)[00:32弹Soul贴图]：那你就Soul呀，上面大伙都愿意分享自己的故事，不用端着，做回最真实的自己就好。心里什么烦心事直接往瞬间广场一抛，就能遇见懂你的人。<br>闻静(B)：那可以啊！我现在就想玩。<br>钟意(A)：Soul新人入场搜【新人礼】，直接享受新人专属匹配通道！看更好玩的内容，交有趣的朋友，灵魂有趣自在相遇呀，来体验一下年轻人的社交吧。 | 钟意倾身盯紧她：“不过先讲好喔，你在广场抛烦心事我排第一号接，谁敢乱搭讪我顺着网线去扣他分！” |\n| 三、压力大场景<br>（AI大模型版·EP01首选） | 深夜连轴验表，闻静放下寸镜摘了手套，疲惫按了按眉心 | 钟意(A)：你咋了？<br>闻静(B)：生活压力大，翻遍通讯录也没人能说。<br>钟意(A)[00:32弹Soul贴图]：那你Soul灵魂匹配一下啊，AI情绪大模型根据兴趣、性格，帮你匹配同频朋友，比你还了解自己。烦心事不一定能解决，但遇到一个聊得来的人，心情真的会好很多！<br>闻静(B)：是啊，得给自己换个好心情。<br>钟意(A)：现在注册搜【新人礼】，直接开启VVVIP式交友体验！超多匹配次数直接送，限量款头像、高价值装扮也给你配齐！Soul总有人懂你，灵魂有趣，自在相遇。 | 钟意顺着桌沿凑近吃味：“不过上去聊归聊，有烦心事我排第一号听，不准便宜外人……快讲完啦，陈太干嘛每晚往回拨两分钟？” |\n\n\n## 第五篇｜豆包单集 6 条额度实拍表与 EP.01《慢两分钟》港普终极本\n\n\n### ▎ 5.1 豆包 12—15 秒档低损耗拍片清单（EP.01 仅需 6 条新额度）\n\n前置准备：趁空闲额度先用【图09、图12、图13】跑好3条10秒全季通用空镜（A雨夜中银窗景、B 11:58座钟秒针走动、C折叠白手套与齿轮微光），存进固定夹反复复用20集。正片按下方6条直喂：\n\n\n| 额度序号与时长 | 首帧垫图选择 | 豆包图生视频精简驱动词（不重复写衣服词防串色） | 剪映拆刀位置 |\n| --- | --- | --- | --- |\n| 第1条（12秒）<br>双女贴框主镜 | 垫【图02、图04】双人锁脸 | 固定中近景。左侧卷发女人挑眉轻启红唇说话，手指轻点桌面；右侧白衣挽发女人放下镊子，缓缓抬眼直视左侧女人，眼神冷静克制。 | 切2段：00:00-00:06冷开场 + 00:48撤贴图后双人倾身护食互动 |\n| 第2条（12秒）<br>古董金表微距 | 垫【图15】陈太单边磨损女式金表 | 桌面微距固定镜头。光线温暖稳定，镜头极其缓慢地向古董金表表冠与精密金色机芯推进，展现金属纹理质感。 | 切2段：00:07验表冠单边磨损 + 00:57展示送修单与机芯 |\n| 第3条（15秒）<br>闻静单人正打 | 垫【图02】闻静锁定三视图 | 单人近景固定机位。白衣挽发女人起初垂眼平静说话，随后抬手轻轻按了按眉心显出些许疲惫，接着抬眼平视左前方温和回应，最后低头在平板上落笔。 | 切4段：拆出闻静00:16定论、00:28压力大接话、00:40回应及01:08免收工费 |\n| 第4条（15秒）<br>钟意单人反打 | 垫【图04】钟意锁定三视图 | 单人近景固定机位。深咖西装卷发女人支着下巴面带灵动笑意热情开口介绍，随后散漫笑意渐渐收起露出唏嘘神情，最后重新勾起唇角眼神直球盯住右前方。 | 切4段：拆出00:32-00:48读Soul口播主画面（上盖贴图）、01:00记起陈生往事唏嘘及后段直球 |\n| 第5条（12秒）<br>拨慢座钟触手 | 首帧用【图12】座钟旁红甲手捏旋钮、冷白食指虚抵手背 | 桌面双人手部特写。左侧红美甲手指轻轻捏住黄铜座钟旋钮微转一下，右侧白皙修长的食指伸过来轻轻抵在红美甲手背上向外推开半寸，一触即停。 | 用于01:16-01:25钟意拨慢3B座钟两分钟（配两声清脆齿轮咔哒音效） |\n| 第6条（12秒）<br>终局呼吸切黑 | 建议首尾帧双锁：隔桌对视→钟意压近鼻尖前三寸 | 双人极近特写。左侧卷发女人顺着桌沿缓慢向前倾身逼近，眼神勾人低语；右侧白衣女人没有后退，视线从对方眼底极快滑过唇角又抬起直视。 | 用于01:25-01:36终局掉糖与呼吸相撞瞬间干脆切黑（0.8x补帧拉丝） |\n\n\n### ▎ 5.2 EP.01《慢两分钟》96秒港普配音+Soul纯贴图逐轨成片台词本\n\n\n| 时间轴分段 | 画面轨道与贴图操作 | 港普+北方普通话终极配音台词（逗号与省略号即TTS气口） |\n| --- | --- | --- |\n| 00:00 - 00:07<br>第0帧冷开场 | 【额度1前段】双女贴框。左上角常驻细字：《半山3B》EP.01｜修表师×女房东 | 钟意（港普挑眉）：陈太第三次叫闪送退回来啦，说每天准时慢两分钟喔。闻老师，中环那些阔太很难伺候的，…你到底修不修得好嘛？<br>闻静（清冽平直）：表没坏，日差零秒。是戴表的人在撒谎。 |\n| 00:07 - 00:28<br>抛悬案卡半路 | 【额度2前段】金表表冠微距 → 切【图14】iPad零误差波形 → 切【额度3段1】闻静摘手套按眉心 | 钟意（凑近轻咦）：表冠单边磨得这么深……有人每晚逆时针往回拨？<br>闻静：擒纵轮一秒不差。她每晚睡前自己往回拨两分钟，第二天再送过来怪我走不准。<br>钟意（见她按眉心，话锋一转）：没坏干嘛往回拨吖？……先别管表啦，看你按着眉心，你咋了？ |\n| 00:28 - 00:48<br>Soul保审贴图段<br>(00:32准时出品牌) | 【额度3+额度4正反打】零手机画面！00:32念出Soul瞬间，右上/侧方弹出【Soul官方贴图+花字：Soul搜〖新人礼〗】 | 闻静：生活压力大，翻遍通讯录也没人能说。<br>钟意（00:32弹贴图）：那你Soul灵魂匹配一下啊，AI情绪大模型根据兴趣、性格，帮你匹配同频朋友，比你还了解自己。烦心事不一定能解决，但遇到一个聊得来的人，心情真的会好很多！<br>闻静：是啊，得给自己换个好心情。<br>钟意：现在注册搜【新人礼】，直接开启VVVIP式交友体验！超多匹配次数直接送，限量款头像、高价值装扮也给你配齐！Soul总有人懂你，灵魂有趣，自在相遇。 |\n| 00:48 - 00:56<br>撤贴图护食拉回 | 00:48准时撤掉贴图，切【额度1后段】钟意顺桌沿倾身护食 | 钟意（港普吃味）：不过先讲好喔，上去聊归聊，有烦心事我排第一号听，不准便宜外人。……快讲完啦，陈太干嘛每晚往回拨两分钟？ |\n| 00:56 - 01:16<br>揭晓23:58底牌 | 切【通用空镜A】雨夜中银2s →【额度4段3】钟意敛笑唏嘘 →【额度3段4】闻静在iPad写免收工费 | 闻静：送修单背面有她留的日期，十月十四号。<br>钟意（笑意收起，轻叹）：我记起来啦……去年十月十四号陈先生走的那晚，发给她最后一条语音，时间就是十一点五十八分。差两分钟过十二点。<br>闻静：所以别拆穿她。她不是来修表的，是想找个人告诉她，那两分钟还能留住。 |\n| 01:16 - 01:36<br>拨钟定锚切黑 | 【额度5】钟意把桌角座钟拨慢两格，闻静食指抵住她手背推开半寸 →【额度6】极近压迫对视切黑 | 钟意（盯她两秒，伸手拨座钟，压近鼻尖前三寸低语）：原来闻老师心软起来，三万块手工费都免喔。那我也拨慢两分钟啦……明早陪我下中环吃早茶，迟了两分钟下楼，闻老师是不是也不跟我计较吖？<br>闻静（视线滑过她唇角又抬起）：陈太免工费。房东小姐的钟，另算账。<br>【01:36 呼吸相撞瞬间干脆切黑，留一声清脆座钟滴答声】 |\n\n\n## 第六篇｜第一季前五集单元器物×情感推进×Soul三场景排期表\n\n\n| 集数与标题 | 当集单元委托器物与28秒悬念 | 00:32适配Soul口播场景 | 下半场真相与双女主关系拉扯升级 |\n| --- | --- | --- | --- |\n| EP.01《慢两分钟》 | 陈太三次退修的零误差古董女式金表（每晚自己手拨慢两分钟） | 场景三：压力大（AI情绪大模型版） | 亡夫23:58最后语音；钟意拨慢3B座钟两分钟立下同屋起点 |\n| EP.02《掉包计》 | 富商送拍的翡翠怀表发条盒被新油掉包，对方免提电话反咬讹诈 | 场景一：无聊场景（萌面匹配版） | 闻静报出原厂暗记联手钟意反杀；钟意不准闻静跟外人摘面具 |\n| EP.03《磨字》 | 神秘委托人高价要求磨平铂金怀表底盖内侧刻了十年的名字缩写 | 场景二：不开心场景（瞬间广场版） | 闻静看出缩写是委托人自己却留了半毫米余量；抓包钟意广场树洞小号 |\n| EP.04《八音停摆》 | 八号风球停电夜，一只只在凌晨两点卡壳半拍的古董八音报时座钟 | 场景一：无聊场景（台风休市封箱） | 移到平墙亚麻沙发区（机位B-1），借烛光与体温校音簧，距离破冰 |\n| EP.05《白手套》 | 钟意冒大雨去西环截回双层夹层旧船票怀表，右手虎口被铁盒划伤藏背后 | 场景三：压力大（秋拍截标夜） | 闻静首次当面摘白手套立家法，扣住手腕吹气上药，拇指按两下脉搏准了 |\n\n\n## 第七篇｜EP.01 旧稿备查 · 律师函版\n\n针对“1平米零走位对话剧容易显得温吞平淡、前5秒留不住泛流量”的核心痛点：静态画面绝对不能靠“文艺慢热”开场。人物不动，台词的筹码和肢体越界感就必须见血。只要把前28秒从“温和退修”升级为“真金白银诬告+专家一剑封喉”，把温情底牌压到00:58才翻开，就能用零额外豆包额度做出“前刀后糖”的强反差爽感。\n\n\n### ▎ 7.1 零走位短剧「反平淡三刀」升级法则（不加1条豆包额度）\n\n\n| 容易平淡的隐患点 | 反平淡强钩子改法 | 直接拉升的数据指标 |\n| --- | --- | --- |\n| 隐患1：前5秒只聊“表慢了两分钟”，赌注太轻，路人无痛感 | 加【真金白银/砸招牌生死筹码】：开场直接抛“陈太发律师函索赔三十万，诬告你偷换零件，明早秋拍撤拍” vs 闻静冷淡一句：“让她告。表没坏，是她每晚23:58自己往回拧。” | 前3秒完播率与停留率（豪门撕逼+大神反杀爽点） |\n| 隐患2：中段纯坐着念台词，视觉缺乏侵略性 | 加【桌面三寸越界微动作】：剪映在台词气口切入勾袖扣、裸手扣手腕或红美甲点住退修单，配合呼吸声与布料摩挲音，把“说话”变成“试探与护食”。 | 中段互动率与CP弹幕讨论度 |\n| 隐患3：连载前3集全走温情怀旧风，账号标签偏慢 | 排播采用【爽剧+刀糖交替法】：EP.01用下方“30万索赔强钩子版”立人设；EP.02立刻上《掉包计》免提电话当场打脸讹诈富商（纯强冲突爽集），冷热交替绝不犯困。 | 主页连刷率与转粉率 |\n\n\n### ▎ 7.2 EP.01《慢两分钟》高冲突强钩子修订版（可直接替换原5.2前两段配音，画面100%复用原6条素材）\n\n\n| 时间轴分段 | 复用画面与音效配合 | 强冲突升级版配音台词（对比原版更具火药味与反差张力） |\n| --- | --- | --- |\n| 00:00 - 00:07<br>第0帧生死筹码冷开场 | 【额度1前段】双女贴框冷开场 + 低音脉冲重击一下 | 钟意（港普急促带压迫感）：陈太刚甩了封律师函过来，索赔三十万，说你修坏了她那只古董金表，明早还要去中环秋拍闹场喔！闻老师，这次招牌真要被你砸啦？<br>闻静（眼皮都没抬，清冽一刀）：让她告。表没坏，日差零秒——是戴表的人每晚自己作假。 |\n| 00:07 - 00:28<br>专业打脸+悬念卡半路 | 【额度2前段】表冠磨损微距 → 【图14】零误差波形 → 【额度3段1】闻静摘手套按眉心 | 钟意（愣住凑近）：作假？她身家几亿，讹你三万块手工费干嘛？<br>闻静：看表冠内侧那道新磨痕。擒纵轮一秒不差，是她每晚睡前亲手逆时针往回拧两格，天亮再押回来怪我修不好。<br>钟意（刚想追问，见她指尖发凉按着眉心，眼神一软）：神经病啊每晚自己拧表……先别管她啦，你手这么凉还按着眉心，你咋了？ |\n| 00:28 - 00:56<br>Soul贴图段+吃醋拉回 | 00:32准时弹Soul贴图（压力大场景原词一字不改）；00:48撤贴图切【额度1后段】钟意倾身压桌沿 | 【00:28-00:48 照读4.2场景三Soul必审词】<br>00:48钟意（港普霸道护食）：不过先讲好喔，上去匹配归匹配，谁敢半夜找你聊心事我就扣你下月房租！……快讲完啦，陈太干嘛放着几亿生意不管，每晚往回拧两分钟？ |\n| 00:56 - 01:36<br>刀里藏糖暴击+拨钟切黑 | 00:56冷调BGM转暖琥珀电钢与大提琴；01:34台词落定瞬间BGM骤停，留一声清脆座钟咔哒切黑 | 闻静：律师函附件有她第一次送修的日期，十月十四号。<br>钟意（瞳孔微缩，火气瞬间消散）：十月十四……去年那晚陈先生突发心梗走之前，发给她最后一条微信语音，就是十一点五十八分。<br>闻静（低头在iPad签字）：她不是想告我。她是怕连我都把表修准了，就没人替她留住那两分钟了。（顿半拍）退回给她吧，免收工费。<br>钟意（盯她两秒，伸红甲手指把3B座钟也逆拨两格，压近鼻尖三寸低哑笑）：被人发律师函还免三万块工费喔？那我也拧慢两分钟……明早陪我吃早茶迟到两分钟，闻老师是不是也免罚吖？<br>闻静（视线扫过她红唇又抬起）：陈太免工费。房东小姐的钟，另算账。（切黑） |\n\n\n## 第八篇｜全剧配乐 BGM、ASMR 声景分轨表与 Suno 直出提示词\n\n零走位心理剧“一半的戏在耳朵里”。切忌从头到尾铺同一首网红钢琴曲或喧宾夺主的人声歌。全剧固定采用「常驻雨夜机械表ASMR底噪 + 前冷后暖双段式器乐BGM + 终局台词前1秒抽空BGM留白」的三层混音公式。\n\n\n### ▎ 8.1 96秒单集剪映三轨混音时间轴与分贝（dB）标准表\n\n\n| 时间区间 | 轨道1：环境与道具音效（Foley） | 轨道2：情绪配乐（BGM） | 剪映音量配比与情绪作用 |\n| --- | --- | --- | --- |\n| 00:00 - 00:28<br>抛悬案与专业交锋 | 【常驻底噪01】窗外细雨白噪音 + 18,000振频古董机械表清脆双响滴答声（开场前2秒稍微凸显） | 【前半场冷调BGM 02】Neo-Noir暗涌低音大提琴脉冲 + 稀疏冷感Fender Rhodes电钢琴小九和弦 | 人声 0dB｜滴答雨声 -18dB｜冷调BGM -15dB<br>作用：瞬间建立港岛半山雨夜私密悬疑感，托住前3秒冲突钩子 |\n| 00:28 - 00:48<br>Soul口播纯贴图段 | 雨夜底噪持续，隐去过响的表声防干扰口播字眼 | 冷调BGM开启【自动闪避/压低音量】平滑降至极低铺底，绝不换欢快广告歌防割裂 | 人声 +1dB｜底噪 -24dB｜BGM压低至 -24dB<br>作用：确保甲方必审词字字清晰过机审，同时不断掉剧集夜色氛围 |\n| 00:48 - 00:56<br>撤贴图护食过渡 | 桌面衣袖摩挲声 / 指尖轻叩胡桃木桌面一声 | 冷调BGM淡出收尾，留2秒极轻雨声呼吸过渡口 | 人声 0dB｜底噪 -18dB<br>作用：把观众注意力从广告贴图瞬间抓回双女主暧昧拉扯 |\n| 00:56 - 01:34<br>揭晓底牌与极近推拉 | 01:18 精准卡入【音效04】两声清脆黄铜座钟齿轮逆拨“咔哒、咔哒”声 | 【下半场暖调BGM 03】王家卫式港夜暖琥珀电钢琴琶音 + 独奏大提琴揉弦长音缓缓推起 | 人声 0dB｜咔哒音效 -6dB｜暖调BGM -13dB<br>作用：23:58真相揭晓时瞬间击中泪点，并在拨钟逼近时把暧昧拉满 |\n| 01:34 - 01:36<br>终局台词留白切黑 | 闻静念出“另算账”瞬间，只留极轻交错呼吸声 + 切黑刹那“啪”一声座钟定音单响 | 【关键神来之笔】在01:34闻静开口前0.3秒将BGM果断淡出抽空（静音留白）！ | BGM 静音（-∞dB）｜定音单响 -4dB<br>作用：音乐突然抽空会让观众心跳漏半拍，弹幕与完播后重播率暴涨 |\n\n\n### ▎ 8.2 Suno / Udio 无版权专属配乐直出英文提示词（跑一次管全季20集）\n\n\n| 配乐母带用途 | Suno / Udio 直接复制的 Style & Prompt（记得勾选 Instrumental 纯音乐） | 剪映/汽水曲库平替搜索关键词 |\n| --- | --- | --- |\n| 母带A（前半场悬案暗涌）<br>68 BPM · 冷冽智性 | Instrumental, Neo-noir Hong Kong cinema score, 68 BPM, D minor, minimalist dark ambient jazz, deep bowed cello drone, sparse cool Fender Rhodes electric piano minor 9th chords, subtle muted heartbeat bass pulse, rainy midnight tension, intimate, no drums, no vocals | 剪映搜：「暗涌大提琴」「悬疑极简钢琴」「Neo Noir Jazz」「雨夜低音环境」 |\n| 母带B（下半场刀糖与拉扯）<br>64 BPM · 王家卫暖琥珀 | Instrumental, Wong Kar-wai 2046 & In the Mood for Love inspired nocturnal romance, 64 BPM, warm vintage Fender Rhodes electric piano, melancholic solo cello glides, velvet late night Hong Kong apartment mood, sensual restraint, bittersweet warmth, intimate breathing space, no percussion, no vocals | 剪映搜：「王家卫风大提琴」「微醺电钢琴」「Late Night Rhodes」「港风复古慢爵士」 |\n| 母带C（EP04/05台风夜破防）<br>60 BPM · 烛光贴肤感 | Instrumental, intimate chamber soundtrack, 60 BPM, warm felt piano close-mic with pedal mechanics sound, tender viola and cello duet, slow emotional swell, rainy night indoor warmth, subtle vinyl warmth, deeply romantic and restrained, no vocals | 剪映搜：「毛毡钢琴大提琴」「Felt Piano Cello」「深夜独白纯音乐」 |\n";
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function downloadMarkdown() {
+  const blob = new Blob([lockedRefs(FULL_MARKDOWN), ...BANSHAN_EPISODES.map(e=>'\n\n## '+[e.code,e.title,e.status,lockedRefs(e.prop),e.soul,lockedRefs(e.doubao),e.script].join('\n\n'))], { type: 'text/markdown;charset=utf-8' });
+  triggerBlobDownload(blob, '半山3B_全八篇纯文字剧本与提示词总册.md');
+  showToast('✓ 纯文字全本总册 (.md) 已导出');
+}
+</script>
+<script>const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+for(const portrait of document.querySelectorAll('img[data-cast]')){
+ const source=document.querySelector('#fig-'+portrait.dataset.cast+' img')
+ portrait.src=source.getAttribute('src')
+}
+async function copyCharacterCard(cardId){
+ const clone=document.getElementById(cardId).cloneNode(true)
+ clone.removeAttribute('id')
+ clone.querySelector('button').remove()
+ clone.querySelector('img').remove()
+ clone.querySelectorAll('b,em,small,div,br').forEach(el=>el.after(document.createTextNode('\n')))
+ const out=document.createElement('pre')
+ out.id='wj-copy-text'
+ out.style.cssText='position:fixed;left:-9999px;top:0'
+ out.textContent=clone.textContent.replace(/\n{3,}/g,'\n\n').trim()
+ document.body.append(out)
+ try{await copyText(out.id)}finally{out.remove()}
+}
+
+function voiceWav(buf,i,j){
+ const n=j-i, ch=Math.min(2,buf.numberOfChannels),rate=buf.sampleRate,size=n*ch*2
+ const data=new ArrayBuffer(44+size),d=new DataView(data)
+ const str=(at,v)=>[...v].forEach((x,k)=>d.setUint8(at+k,x.charCodeAt(0)))
+ const u=(at,v)=>d.setUint32(at,v,true),h=(at,v)=>d.setUint16(at,v,true)
+ str(0,'RIFF');u(4,size+36);str(8,'WAVEfmt ');u(16,16);h(20,1);h(22,ch);u(24,rate);u(28,rate*ch*2);h(32,2*ch);h(34,16);str(36,'data');u(40,size)
+ for(let k=0;k<ch;k++){
+  const samples=buf.getChannelData(k)
+  for(let f=0;f<n;f++)d.setInt16(44+2*(f*ch+k),Math.round(32767*Math.max(-1,Math.min(1,samples[i+f]))),true)
+ }
+ return new Blob([data],{type:'audio/wav'})
+}
+;(()=>{
+ let ctx,playing
+ function stop(){if(playing){playing.stop();playing=null}}
+ for(const box of document.querySelectorAll('.vbox')){
+ const [file,start,end]=box.querySelectorAll('input'),msg=box.querySelector('[role=status]'),listen=box.querySelector('.listen'),save=box.querySelector('.wave')
+ let buf,token=0
+ file.onchange=async()=>{
+  const f=file.files[0],t=++token
+  stop();buf=null;listen.disabled=save.disabled=true
+  if(!f){msg.textContent='尚未载入样音';return}
+  msg.textContent='正在本机解码…'
+  try{
+   ctx??=new (window.AudioContext||window.webkitAudioContext)()
+   const decoded=await ctx.decodeAudioData(await f.arrayBuffer())
+   if(t!==token)return
+   buf=decoded;start.value=0;end.value=Math.min(12,buf.duration).toFixed(2)
+   msg.textContent='已载入 '+buf.duration.toFixed(2)+' 秒，可调整起止时间'
+   listen.disabled=save.disabled=false
+  }catch{if(t===token)msg.textContent='无法解码，请换成短片段 WAV、MP3 或 M4A。'}
+ }
+ function range(){
+  const i=Math.round(start.valueAsNumber*buf.sampleRate),j=Math.min(buf.length,Math.round(end.valueAsNumber*buf.sampleRate))
+  if(!(i>=0&&j>i&&end.valueAsNumber<=buf.duration+.01)){msg.textContent='请检查起止时间，原声长 '+buf.duration.toFixed(2)+' 秒';return}
+  return [i,j]
+ }
+ listen.onclick=async()=>{
+  if(listen.textContent==='停止'){stop();return}
+  const r=range();if(!r)return
+  stop();await ctx.resume();document.querySelectorAll('audio').forEach(a=>a.pause())
+  const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination)
+  src.onended=()=>{listen.textContent='试听选段';if(playing===src)playing=null}
+  src.start(0,r[0]/buf.sampleRate,(r[1]-r[0])/buf.sampleRate);playing=src
+  listen.textContent='停止';msg.textContent='选段 '+((r[1]-r[0])/buf.sampleRate).toFixed(2)+' 秒'
+ }
+ save.onclick=()=>{const r=range();if(r){triggerBlobDownload(voiceWav(buf,...r),box.dataset.name+'_声音母本.wav');msg.textContent='已生成所选片段的 WAV 文件'}}
+ }
+})()
+
+const publicEpisodes=JSON.parse(JSON.stringify(window.BANSHAN_EPISODES))
+let localMode=false
+function drafts(){try{const rows=JSON.parse(localStorage.getItem('b3b-v1'));if(Array.isArray(rows)&&rows.length)return rows}catch{}return null}
+function showMode(){const b=q('#draftMode');b.hidden=!drafts();b.textContent=localMode?'当前为本机稿 · 返回线上稿':'查看本机稿'}
+showMode()
+q('#draftMode').onclick=()=>{
+ const rows=drafts();if(!rows)return
+ localMode=!localMode;const id=window.BANSHAN_EPISODES[currentEpIdx]?.id
+ window.BANSHAN_EPISODES=localMode?rows:JSON.parse(JSON.stringify(publicEpisodes))
+ selectEp(Math.max(0,window.BANSHAN_EPISODES.findIndex(e=>e.id===id)));showMode()
+}
+const drawerEl=q('#drawer'),lightEl=q('#light')
+q('#menu').onclick=()=>drawerEl.showModal()
+all('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('a'))d.close()})
+all('table').forEach(t=>{let labels=[...t.rows[0].cells].map(c=>c.textContent);for(const row of t.rows)[...row.cells].forEach((c,i)=>c.dataset.label=labels[i]||'')})
+all('.img-card img').forEach(im=>{im.tabIndex=0;im.onclick=()=>{q('#light img').src=im.src;q('#light p').textContent=im.alt+(sceneInfo[im.alt.slice(1)]?' · '+sceneInfo[im.alt.slice(1)][0]:'');lightEl.showModal()};im.onkeydown=e=>{if(e.key==='Enter')im.click()}})
+all('audio').forEach(a=>a.onplay=()=>all('audio').forEach(b=>{if(a!==b)b.pause()}))
+function routeDesk(){
+ const anchor=location.hash.slice(1)||(requestedEp?'sec-9':'sec-0')
+ let zone='sec-0'
+ for(const x of q('.wrap').children){
+ if(x.id==='ep-modal')continue
+ if(x.id.startsWith('sec-')||['new-scenes','production'].includes(x.id))zone=x.id
+ x.dataset.zone=x.tagName==='DETAILS'&&x.previousElementSibling?.id==='new-scenes'?'sec-0':zone
+ }
+ const target=document.getElementById(anchor),active=target?.closest('[data-zone]')?.dataset.zone||'sec-0'
+ all('.wrap>[data-zone]').forEach(x=>x.toggleAttribute('data-off',x.dataset.zone!==active))
+ all('.nav-inner a,#drawer a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active))
+ if(target&&anchor!==active)target.scrollIntoView({behavior:'instant'})
+ else window.scrollTo({top:0,behavior:'instant'})
+}
+addEventListener('hashchange',routeDesk)
+addEventListener('DOMContentLoaded',routeDesk)
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)routeDesk()})
+const refreshBtn=q('#syncNow')
+const syncDialog=q('#releaseNotice'),accept=q('#releaseAccept'),later=q('#releaseLater')
+const editing=()=>q('#ep-modal').classList.contains('open')
+const version=q('meta[name=desk-version]').content
+const releaseKey='b3b-release-notice-v1'
+function describeRelease(root){
+ const raw=root.querySelector('#inline-episodes-data').textContent.trim()
+ const rows=JSON.parse(raw.slice(raw.indexOf('['),raw.lastIndexOf(']')+1))
+ if(!rows.length)throw Error()
+ const images=Array.from(root.querySelectorAll('.img-card img[data-filename]'),im=>[im.getAttribute('src'),im.dataset.filename])
+ const stamp=root.querySelector('meta[name=desk-version]').content
+ const data=JSON.stringify([stamp,rows,images])
+ let h=2166136261
+ for(let i=0;i<data.length;i++)h=Math.imul(h^data.charCodeAt(i),16777619)
+ return {stamp,rows,key:stamp+'-'+(h>>>0).toString(36)}
+}
+const here=describeRelease(document)
+let checking=false,remote=null,muted=''
+function reloadOnline(){
+ if(editing()){showToast('请先保存或关闭编辑，再刷新线上稿');return}
+ const u=new URL(location.href)
+ if(location.hash==='#sec-9'&&window.BANSHAN_EPISODES[currentEpIdx])u.searchParams.set('episode',window.BANSHAN_EPISODES[currentEpIdx].id)
+ u.searchParams.set('v',Date.now());location.replace(u.href)
+}
+function present(){
+ if(!remote||document.hidden||editing()||document.querySelector('dialog[open]:not(#releaseNotice)'))return
+ const newer=remote.key!==here.key
+ if(muted===remote.key)return
+ if(!newer){
+  try{if(localStorage.getItem(releaseKey)===here.key)return}catch{}
+ }
+ const changed=remote.rows.filter(e=>!publicEpisodes.some(x=>x.id===e.id&&JSON.stringify(x)===JSON.stringify(e)))
+ const selected=changed.length?changed:remote.rows.filter(e=>/^已定稿|^已发布/.test(e.status))
+ q('#releaseTitle').textContent=newer?'工作台有新版本':localMode?'正在查看本机稿':'已载入线上版本'
+ q('#releaseInfo').textContent=(newer?'当前 V'+version+' · ':'')+'线上 V'+remote.stamp+(localMode?' · 本机稿单独保留':'')
+ q('#releaseList').textContent=selected.map(e=>e.code+' '+e.title+'\n'+e.status).join('\n\n')
+ accept.textContent=newer?'刷新到新版':localMode?'返回线上稿':'知道了'
+ later.hidden=!newer&&!localMode
+ if(!syncDialog.open)syncDialog.showModal()
+}
+syncDialog.addEventListener('close',()=>{
+ if(!remote)return
+ muted=remote.key
+ if(remote.key===here.key)try{localStorage.setItem(releaseKey,here.key)}catch{}
+})
+later.onclick=()=>syncDialog.close()
+accept.onclick=()=>{
+ if(remote.key!==here.key)return reloadOnline()
+ syncDialog.close()
+ if(localMode)q('#draftMode').click()
+}
+refreshBtn.onclick=reloadOnline
+async function probe(){
+ if(checking||document.hidden||location.protocol==='file:')return
+ checking=true
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000)
+ try{
+  const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store',signal:controller.signal})
+  if(!r.ok)throw Error()
+  const tpl=document.createElement('template')
+  tpl.innerHTML=await r.text()
+  const result=describeRelease(tpl.content)
+  if(Number(result.stamp)<Number(version))throw Error()
+  remote=result
+  const newer=remote.key!==here.key
+  refreshBtn.textContent=newer?'有更新':'刷新 V'+version
+  refreshBtn.toggleAttribute('data-new',newer)
+  refreshBtn.title='已检查线上版本 '+new Date().toLocaleTimeString()
+  present()
+ }catch{
+  refreshBtn.textContent='同步失败 · 重试'
+  refreshBtn.title='未能核实线上版本，点击重新加载'
+ }finally{clearTimeout(timer);checking=false}
+}
+if(location.protocol!=='file:'){
+ document.addEventListener('visibilitychange',probe)
+ for(const event of ['online','pageshow','focus'])addEventListener(event,probe)
+ document.addEventListener('DOMContentLoaded',probe)
+ setInterval(probe,30000)
+ new MutationObserver(present).observe(q('#ep-modal'),{attributes:true,attributeFilter:['class']})
+}else refreshBtn.textContent='离线副本'
+async function copyText(id){
+ const el=document.getElementById(id),txt=el.textContent.trim()
+ try{await navigator.clipboard.writeText(txt)}catch{
+ const r=document.createRange(),sel=getSelection();r.selectNodeContents(el);sel.removeAllRanges();sel.addRange(r)
+ try{if(!document.execCommand('copy'))throw Error();sel.removeAllRanges()}catch{return showToast('已选中文字，请长按复制')}}
+ showToast('已复制到剪贴板')
+}
+function grab(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()}
+function downloadAllImages(){grab('images.zip?v=8a99f350d056e8a3','半山3B_设定图.zip')}
+function downloadAllAudio(){grab('audio.zip','半山3B_音轨.zip')}
+function downloadAudio(i){const a=q('#aud-'+i);grab(a.src,a.dataset.filename)}
+async function downloadImg(i){const im=q('#img-'+i);try{im.loading='eager';await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>triggerBlobDownload(b,im.dataset.filename),'image/jpeg',.94)}catch{showToast('图片未加载，请重试')}}
+async function exportUpdatedSingleHtml(){
+saveEpInMemory();closeEpEditor()
+try{
+const doc=new DOMParser().parseFromString(await (await fetch(location.pathname)).text(),'text/html')
+for(const el of doc.querySelectorAll('img[src],audio[src]')){
+const b=await (await fetch(el.getAttribute('src'))).blob()
+el.src=await new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(b)})
+}
+
+doc.querySelector('#inline-episodes-data').textContent='window.BANSHAN_EPISODES='+JSON.stringify(BANSHAN_EPISODES).replaceAll('<','\\u003c')+';'
+doc.querySelectorAll('button[onclick^="downloadAll"],button[onclick^="exportUpdated"]').forEach(b=>b.remove())
+triggerBlobDownload(new Blob(['<!DOCTYPE html>'+doc.documentElement.outerHTML],{type:'text/html'}),'半山3B_离线备份.html')
+}catch{showToast('备份失败，请检查网络')}
+}
+</script>
+<style>
+#progressOpen{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--gold-light);white-space:nowrap;font:inherit;font-size:14px;padding:8px 12px;cursor:pointer}
+#serial{width:min(92vw,520px);max-height:86dvh;border-radius:14px;padding:0;background:linear-gradient(150deg,#302219,#171310 45%);overflow:auto}
+#serial header{position:sticky;top:0;background:#271d16;padding:18px 20px 12px;border-bottom:1px solid var(--border)}
+#serial h3{font:500 23px/1.5 serif;color:#fff0d8;margin:4px 0}
+#serial small,#serial b{color:var(--gold-light);letter-spacing:.08em}
+#serial section{padding:14px 20px 20px;margin:0}
+#serial progress{width:100%;height:7px;accent-color:var(--gold);display:block;margin:9px 0 16px}
+#serial .entry{float:none;display:grid;grid-template-columns:56px 1fr auto;align-items:center;text-align:left;gap:6px;width:100%;background:transparent;border-top:1px solid var(--border);border-radius:0;padding:13px 0;color:var(--text);overflow-wrap:anywhere}
+#serial .entry:hover{background:#39291d}
+#serial .entry span{grid-column:2/4;color:var(--muted);font-size:13px}
+#serial .entry em{font-style:normal;color:#9dd1b3;font-size:12px}
+#serial article{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+#serial article button{float:none;display:block;margin-bottom:14px}
+</style>
+<dialog id="serial" class="no-print" aria-labelledby="serialTitle">
+<header><button id="serialClose">关闭</button><small>半山 3B　/　分集进度</small><h3 id="serialTitle"></h3><button class="sceneJump" onclick="this.closest('dialog').close();goScenes()">查看新图 21–26</button></header>
+<section><div id="serialList"></div><article hidden></article></section>
+</dialog>
+<script>
+(()=>{
+const modal=q('#serial'),list=q('#serialList'),detail=q('#serial article'),title=q('#serialTitle')
+const key='b3b-seen-1', signature=e=>JSON.stringify([e.code,e.title,e.status,e.prop,e.soul,e.doubao,e.script])
+let seen=null
+try{seen=JSON.parse(localStorage.getItem(key))}catch{}
+const snapshot=Object.fromEntries(publicEpisodes.map(e=>[e.id,signature(e)]))
+const changes=publicEpisodes.filter(e=>seen&&seen[e.id]!==snapshot[e.id])
+const done=publicEpisodes.filter(e=>/^(已定稿|定稿|已完稿|已发布)/.test(e.status)).length
+const summary='已定稿 '+done+' / '+publicEpisodes.length+' 集'
+q('#serialCount').textContent=summary
+function add(parent,tag,label){
+ const el=document.createElement(tag);el.textContent=label;parent.append(el);return el
+}
+function overview(){
+ detail.hidden=true;list.hidden=false;modal.scrollTop=0
+ title.textContent=changes.length?changes.length+' 集有更新':seen?'分集进度表':'《半山3B》连载进度'
+}
+function read(e){
+ const idx=BANSHAN_EPISODES.findIndex(x=>x.id===e.id)
+ if(idx>=0&&signature(BANSHAN_EPISODES[idx])===signature(e)){
+  modal.close();selectEp(idx);location.hash='sec-9';routeDesk();return
+ }
+ list.hidden=true;detail.hidden=false;detail.replaceChildren();title.textContent=e.code+' '+e.title
+ add(detail,'button','← 返回进度表').onclick=overview
+ add(detail,'small','线上版本 · 本地内容保留不变')
+ episodePictures(e,detail)
+ for(const [field,name] of Object.entries({status:'状态',prop:'道具',soul:'Soul 口播',doubao:'豆包提示词',script:'剧本'})){
+  if(!e[field])continue
+  add(detail,'h4',name);add(detail,'div',lockedRefs(e[field]))
+ }
+ modal.scrollTop=0
+}
+add(list,'b',summary)
+const meter=add(list,'progress','');meter.max=publicEpisodes.length||1;meter.value=done;meter.setAttribute('aria-label',summary)
+for(const e of [...publicEpisodes].sort((a,b)=>a.code.localeCompare(b.code,'zh',{numeric:true}))){
+ const row=add(list,'button','');row.className='entry'
+ add(row,'b',e.code);add(row,'strong',e.title)
+ add(row,'em',changes.includes(e)?(seen[e.id]?'更新':'新增'):'查看 ›')
+ add(row,'span',e.status);row.onclick=()=>read(e)
+}
+function open(){
+ overview();modal.showModal()
+ try{localStorage.setItem(key,JSON.stringify(snapshot))}catch{}
+}
+q('#serialClose').onclick=()=>modal.close()
+q('#progressOpen').onclick=open
+q('#serialCount').onclick=open
+modal.onclick=ev=>{if(ev.target===modal)modal.close()}
+if(changes.length)q('#progressOpen').textContent='进度 ·'
+else if(!seen)try{localStorage.setItem(key,JSON.stringify(snapshot))}catch{}
+modal.addEventListener('close',()=>q('#progressOpen').textContent='进度')
+})()
+</script>
+</body>
+</html>
