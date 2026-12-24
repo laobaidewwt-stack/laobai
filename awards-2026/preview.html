@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>揭榜预告 · 老白的小窝 2026 年度剧集评选</title>
+<style>:root{color-scheme:dark;--gold:#efcb95;--rule:#d6ac744f;--song:"Songti SC",STSong,"Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 24% 45%,#592533 0,transparent 60%),linear-gradient(118deg,#2e111b,#190f14 73%);min-height:100svh;color:#fff3db;font-family:system-ui,"PingFang SC",sans-serif}
+main{max-width:1060px;margin:auto;padding:0 4% 28px}
+header,header a,.links,.pager{display:flex;align-items:center}
+header{justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--rule);margin-bottom:clamp(22px,4vh,50px)}
+a{color:inherit;text-decoration:none}
+header a{gap:10px;font-size:15px;font-weight:600}
+header b{width:30px;line-height:30px;text-align:center;border-radius:50%;background:linear-gradient(135deg,#ffebc0,#bf834c);font:700 20px/30px var(--song);color:#4e1b27;box-shadow:inset 0 0 0 2px #4e1b27,0 0 0 1px #ffdfad}
+header span,small{font:14px Georgia,serif;letter-spacing:.18em;color:var(--gold)}
+section{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.gallery{min-width:0;width:min(100%,56vh);margin:auto}
+.lightbox{aspect-ratio:4/5;background:#491627;box-shadow:0 16px 38px #0f0209aa,0 0 0 1px #e4b47380}
+#print{width:100%;display:block;height:auto;touch-action:pan-y pinch-zoom}
+@keyframes enter{from{opacity:.65;transform:scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.show{animation:enter .36s ease-out}button,a{transition:background .25s,color .25s,box-shadow .25s}}
+button{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
+.pager{justify-content:space-between;color:#ebc59a;padding:5px 0 0;font:italic 18px Georgia,serif;letter-spacing:.1em}
+.pager button{min-height:44px;font:14px system-ui}
+.intro{padding-bottom:18px}
+h1{font:700 clamp(34px,4vw,50px)/1.3 var(--song);letter-spacing:.12em;margin:6px 0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
+nav button{font-size:14px;color:#f1d5b7}
+nav canvas{display:block;width:100%;height:auto;margin:0 auto 6px;opacity:.78;box-shadow:0 2px 7px #14060d}
+nav button[aria-pressed=true] canvas,nav button:hover canvas{opacity:1;outline:2px solid var(--gold);outline-offset:2px}
+nav button[aria-pressed=true]{color:#fff;font-weight:700}
+.caption{margin:18px 0;border-top:1px solid var(--rule);padding-top:15px}
+h2{font:700 21px var(--song);color:var(--gold);margin:0}
+p{font-size:16px;line-height:1.6;margin:6px 0 0;text-wrap:pretty}
+.links{gap:12px}
+.links a{flex:1;text-align:center;font-size:16px;font-weight:600;line-height:46px;border:1px solid var(--rule);border-radius:9px}
+#save{color:#39141a;background:linear-gradient(120deg,#ffe8c1,#e5b77c)}
+.hint{color:#d0aca0;font-size:14px;margin-top:12px}
+@media(max-width:750px){
+ main{max-width:520px;padding-inline:5vw}
+ header{margin-bottom:16px;padding:12px 0}
+ header span{font-size:11px;letter-spacing:.08em}
+ header a{font-size:14px}
+ section,.program{display:contents}
+ main{display:flex;flex-direction:column}
+ .intro{display:none}
+ .gallery{width:min(100%,50svh)}
+ .pager{padding:0}
+ nav{grid-template-columns:repeat(8,1fr);gap:7px}
+ nav button{font-size:0}
+ nav canvas{margin-bottom:0}
+ .caption{margin:13px 0;padding-top:12px}
+ .caption h2:before{content:"揭榜预告　／　";font:14px system-ui;color:#f7e4c9}
+ .hint{text-align:center}
+}
+</style>
+
+</head>
+<body>
+<main>
+<header><a href="./vote.html"><b>白</b>老白的小窝</a><span>GL SCREEN AWARDS　2026</span></header>
+<section>
+<div class="gallery">
+ <div class="lightbox"><img id="print" alt="年度最佳预告" draggable="false"></div>
+ <div class="pager"><button id="prev" aria-label="上一张">上一张</button><span id="count"></span><button id="next" aria-label="下一张">下一张</button></div>
+</div>
+<div class="program">
+ <div class="intro"><small>2026 年度剧集评选</small><h1>揭榜预告</h1></div>
+ <nav aria-label="选择奖项海报" id="awards"></nav>
+ <div class="caption" aria-live="polite"><h2 id="award"></h2><p id="note"></p></div>
+ <div class="links"><a download id="save">保存本张海报</a><a href="./vote.html">进入评选</a></div>
+ <p class="hint">手机可左右滑动切换，长按海报保存。</p>
+</div>
+</section>
+</main>
+<script>'use strict';
+// Independent publicity art. No ballots, private picks or sample winners.
+const cards=[
+ ['year','年度最佳','人气与口碑，谁能双双赢下？','压轴大奖 · AI 短剧和真人剧分开评。人气和粉丝口碑各占 50%，至少得 1 票、满 5 份完整评分才参评。','#871831','#240610'],
+ ['pop','年度人气最佳','这一票，你最想投给谁？','每个分区得票最多的作品获奖。同票并列，粉丝评分不影响这个奖。','#a54c20','#351022'],
+ ['plot','剧情最佳','哪一次反转，让你重看了开头？','看粉丝的剧情评分。一个伏笔，一场重逢，都可能改写结局。','#175560','#071923'],
+ ['looks','颜值最佳','哪一帧，成了你的手机壁纸？','看粉丝的颜值评分。那些舍不得快进的镜头，值得再看一次。','#643c78','#180d29'],
+ ['ship','🚢最佳','看到哪一幕，你按了暂停？','看粉丝的尺度评分。你喜欢的张力，可能藏在一个眼神里。','#992e49','#2e091c'],
+ ['rep','口碑最佳','看完之后，你把哪部安利给了朋友？','这个奖看站内粉丝综合评分，剧情、颜值和尺度都算在内。','#304a88','#080c26'],
+ ['period','最佳年代剧','想和她们一起，回到哪一年？','由老白从年代题材作品中选出，两个分区分别揭晓。','#885126','#23110a'],
+ ['owner','站长之选','如果只能私藏一部，老白会选谁？','这一封留给老白，写下这一年最想推荐的故事。','#246251','#071e1a']
+];
+const $=id=>document.getElementById(id),tau=Math.PI*2;
+const motifs={
+ year:'M-121-120H121C118 32 77 71 16 86L16 133L75 154V169H-75V154L-16 133V86C-77 71-118 32-121-120ZM-120-87H-166Q-174 16-81 28M120-87H166Q174 16 81 28M-122-66H-145Q-139-10-95 4M122-66H145Q139-10 95 4',
+ pop:'M0 147L-137 13C-243-100-84-192 0-91C84-192 243-100 137 13ZM-135 10H-67L-36-44L7 59L47-14L68 10H135',
+ plot:'M0-68Q-52-125-158-107V87Q-44 72 0 123Q44 72 158 87V-107Q52-125 0-68ZM-158-86L-181-78V109Q-70 95 0 135Q70 95 181 109V-78L158-86M0-65V119M-133-71Q-67-77-29-42M-133-36Q-67-42-29-7M-133-1Q-67-7-29 28M-133 34Q-67 28-29 63M133-71Q67-77 29-42M133-36Q67-42 29-7M133-1Q67-7 29 28M133 34Q67 28 29 63',
+ looks:'M-131 70L-172-102L-79-17L0-136L79-17L172-102L131 70ZM-127 93Q0 115 127 93L127 120Q0 143-127 120ZM-108 70L-129-36L-72 20L0-82L72 20L129-36L108 70ZM0-33L26 5L0 46L-26 5Z',
+ ship:'M0 70V-115M-128 49Q-63 3-14-100V49Q-76 27-128 49ZM15-77V49Q64 34 118 55Q74-46 15-77ZM-164 71H164L120 111H-119ZM0-114L72-134L0-157Z',
+ rep:'M-114-91H114Q155-91 155-50V49Q155 84 114 84H36L-51 145L-39 84H-114Q-155 84-155 49V-50Q-155-91-114-91Z',
+ period:'M-150-15H89V136H-150ZM89 28L165-9V134L89 94ZM-129 7H65V112H-129ZM-104 39H-24M-104 67H21M-104 94H-51',
+ owner:'M-134 142L-91-57L47-114L119-42L62 97ZM-134 142L-17 25M34-127L73-166L171-68L132-29ZM-151 164Q-30 124 160 150'
+};
+function render(card,width){
+ const [key,label,line,,light,shade]=card;
+ const canvas=document.createElement('canvas');canvas.width=width;canvas.height=width*1.25;
+ const c=canvas.getContext('2d');c.scale(width/1080,width/1080);c.translate(540,535);
+ const gold=c.createLinearGradient(-168,-176,128,163);
+ ['#a46629','#ffeaba','#cb8239','#fff4c6','#ba762e','#ffdf94'].forEach((x,i)=>gold.addColorStop(i/5,x));
+ const glow=c.createRadialGradient(0,-35,12,0,-35,830);
+ glow.addColorStop(0,light);glow.addColorStop(.98,shade);
+ c.fillStyle=glow;c.fillRect(-540,-535,1080,1350);
+ const path=(d,w=3,ink=gold,fill=false)=>{
+  const p=new Path2D(d);c.strokeStyle=ink;c.lineWidth=w;c.lineJoin='round';c.lineCap='round';
+  if(fill){c.fillStyle=ink;c.fill(p)}else c.stroke(p);
+ };
+ const ring=(x,y,r,w=2,color=gold)=>{c.beginPath();c.arc(x,y,r,0,tau);c.strokeStyle=color;c.lineWidth=w;c.stroke()};
+ function glint(x,y,r){c.save();c.translate(x,y);c.scale(r/10,r/10);path('M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13',1,'#ffe9b1',true);c.restore()}
+ function star(x,y,r){let p='';for(let i=0;i<10;i++){const a=i*tau/10,l=i%2?r*.44:r;p+=(i?'L':'M')+(x+Math.sin(a)*l)+' '+(y-Math.cos(a)*l)}path(p+'Z',1,gold,true)}
+ let seed=157;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let i=0;i<2800;i++){
+  const x=rnd()*1080-540,y=rnd()*1350-535,r=rnd()**6*2+.5;
+  c.fillStyle='rgba(255,217,159,'+(rnd()*.55)+')';c.fillRect(x,y,r,r);
+ }
+ for(let i=0;i<144;i++){
+  c.save();c.rotate(i*tau/144);const outer=i%3?285+rnd()*45:330+rnd()*48;
+  path('M0 -229V-'+outer,i%3?1:2,'#ffda876e');c.restore();
+ }
+ for(const dir of [-1,1]){
+  c.save();c.scale(dir,1);
+  for(let j=0;j<9;j++)path('M'+(495-j*12)+' 753Q'+(405-j*16)+' 491 '+(330-j*9)+' 403Q'+(701-j*17)+' -85 '+(210-j*16)+' -477',j%4?1:2,'#f7c07746');
+  path('M-1 -499H451Q452-449 503-448V726Q452 727 451 778H-1',3);
+  path('M-1 -484H441Q440-438 487-436V714Q440 716 440 763H-1',1.5);
+  glint(456,-450,14);glint(456,728,14);glint(338,-201,12);glint(375,118,8);
+  c.save();c.translate(0,1);
+  for(let j=0;j<11;j++){
+   c.save();c.rotate(-.21-j*.151);c.translate(0,261);
+   path('M0 0Q36 1 57 33Q14 27 0 0M0 0Q16-25 46-28Q29-5 0 0',1,gold,true);c.restore();
+  }
+  c.restore();c.restore();
+ }
+ ring(0,0,227,2);ring(0,0,218,1.5,'#ffd591a6');
+ c.save();c.shadowBlur=16;c.shadowColor='#16030d99';path(motifs[key],9);
+ if(key==='year')star(0,-26,57);
+ if(key==='looks'){glint(0,-147,17);glint(-173,-111,11);glint(173,-111,11)}
+ if(key==='rep')for(const n of [-1,0,1])star(90*n,-4,n?33:46);
+ if(key==='ship')for(let i=0;i<2;i++){c.save();c.translate(0,141+i*24);path('M-147 0Q-110-24-74 0T0 0T74 0T148 0',6);c.restore()}
+ if(key==='period')for(const x of [-90,31]){ring(x,-78,60,9);ring(x,-78,13,6);for(let i=0;i<5;i++)ring(x+34*Math.cos(i*tau/5),-78+34*Math.sin(i*tau/5),8,6)}
+ if(key==='owner')ring(-6,14,17,6);
+ c.restore();
+ c.textAlign='center';c.fillStyle='#ffeac2';
+ const song='"Songti SC","Noto Serif CJK SC",serif';
+ function textLine(t,y,size,font,weight=500,spacing=0){
+  c.font=weight+' '+size+'px '+font;c.letterSpacing=spacing+'px';c.fillText(t,spacing/2,y,870);
+ }
+ textLine('老白的小窝  ·  年度剧集评选',-401,35,song,600,6);
+ textLine('2026',-302,78,'Georgia,serif',500,10);
+ glint(-160,-328,12);glint(160,-328,12);
+ textLine('GL SCREEN AWARDS',343,29,'Georgia,serif',500,10);
+ c.shadowBlur=14;c.shadowColor='#1d080e99';
+ textLine(key==='ship'?'尺度最佳':label,478,112,song,700,12);c.shadowBlur=0;
+ textLine(line,566,44,song,500,2);
+ path('M-305 622H-32M32 622H305',2);glint(0,622,13);
+ textLine('AI 短剧   ·   真人剧     |     揭榜预告',709,36,song,500,3);
+ return canvas;
+}
+let current=-1,start=null;
+const buttons=cards.map((card,i)=>{
+ const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',card[1]);
+ button.append(render(card,180),card[1]);button.onclick=()=>show(i);$('awards').append(button);return button;
+});
+function show(i){
+ current=(i+cards.length)%cards.length;
+ const card=cards[current],img=$('print');
+ const url=render(card,1080).toDataURL('image/png');
+ img.src=url;img.alt='揭榜预告 · '+card[1]+' · '+card[2];
+ img.classList.remove('show');void img.offsetWidth;img.classList.add('show');
+ $('count').textContent='0'+(current+1)+'  /  0'+cards.length;
+ $('award').textContent=card[1];$('note').textContent=card[3];
+ $('save').href=url;$('save').download='老白-2026揭榜预告-'+card[1]+'.png';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+ history.replaceState(null,'','#'+card[0]);
+}
+$('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+$('print').addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+$('print').addEventListener('touchend',e=>{
+ if(!start||e.touches.length)return;
+ const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+ if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.5)show(current+(dx>0?-1:1));start=null;
+},{passive:true});
+function fromHash(){show(Math.max(0,cards.findIndex(c=>c[0]===location.hash.slice(1))))}
+window.addEventListener('hashchange',fromHash);fromHash();
+</script></body></html>
