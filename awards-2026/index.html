@@ -5,7 +5,7 @@
 </style></head><body><main>
 <header><nav><a href="../">‹ 老白的小窝</a><span>2026 &nbsp;✦&nbsp; GL</span></nav><div class="art" aria-hidden="true"></div><h1>2026 年度姬片大赏</h1><div class="label">GL SCREEN AWARDS</div>
 <div class="dates"><div>提名截止<b>12.26 22:00</b></div><div>投票开始<b>12.28 12:00</b></div><div>投票截止<b>12.31 22:00</b></div><div>预计揭榜<b>01.01 12:00</b></div></div></header>
-<div class="intro"><div class="meta"><span>备用片单 · 12 月 24 日更新</span><span>北京时间</span></div><div class="actions"><a id="official" href="https://laobai-screen-awards-2026.laobaidewwt.chatgpt.site/" target="_blank" rel="noopener noreferrer">前往正式评选 ↗</a><button id="fav">我的收藏 0</button></div><p class="note">收藏仅保存在当前浏览器，不计票。提名、投票和结果以正式站为准。</p></div>
+<div class="intro"><div class="meta"><span>备用片单 · 12 月 24 日更新</span><span>北京时间</span></div><div class="actions"><a id="official" href="./vote.html" target="_blank" rel="noopener noreferrer">前往正式评选 ↗</a><button id="fav">我的收藏 0</button></div><p class="note">收藏仅保存在当前浏览器，不计票。补提名、投票和查结果，请点上方评选入口。</p></div>
 <div class="filter"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input type="search" id="q" placeholder="搜中文名、英文名或别名" aria-label="搜索剧名"></label><div id="tabs"><button>全部 581</button><button>AI 姬片 492</button><button>真人姬片 89</button></div></div>
 <div class="line"><span id="count" aria-live="polite"></span><button id="copy" hidden>复制收藏片单</button></div>
 <textarea id="manual" hidden readonly aria-label="长按复制片单"></textarea>
@@ -50,6 +50,6 @@ function render(){const s=foldTitle($('q').value);items=data.filter((x,i)=>(mode
 function update(m,clear=false){mode=m;limit=30;if(clear)$('q').value='';render();if(document.querySelector('.intro').getBoundingClientRect().bottom<0)document.querySelector('.filter').scrollIntoView()}
 tabs.forEach((b,i)=>b.onclick=()=>update(i));$('fav').onclick=()=>update(mode===3?0:3,true);$('q').oninput=()=>update(mode);$('more').onclick=()=>{limit+=30;render()};
 $('copy').onclick=async()=>{const t=data.filter(x=>saved.has(x[5])).map(x=>(x[0]?'真人':'AI')+'《'+x[1]+'》'+(x[2]?' '+x[2]:'')).join('\n');try{await navigator.clipboard.writeText(t);notify('已复制收藏片单')}catch{$('manual').value=t;$('manual').hidden=false;$('manual').select();notify('请长按选中的片单复制')}};
-function schedule(){const now=Date.now(),i=['2026-12-26T22:00','2026-12-28T12:00','2026-12-31T22:00','2027-01-01T12:00'].findIndex(d=>now<Date.parse(d+':00+08:00'));[...document.querySelector('.dates').children].forEach((n,j)=>n.classList.toggle('now',j===i));$('official').textContent=(i===0?'去正式站补提名':i===2?'去正式站投票':i<0?'去正式站看结果':'前往正式评选')+' ↗';$('official').hash=i===0?'nomination':''}
+function schedule(){const now=Date.now(),i=['2026-12-26T22:00','2026-12-28T12:00','2026-12-31T22:00','2027-01-01T12:00'].findIndex(d=>now<Date.parse(d+':00+08:00'));[...document.querySelector('.dates').children].forEach((n,j)=>n.classList.toggle('now',j===i));$('official').textContent=(i===0?'进入评选补提名':i===2?'进入评选投票':i<0?'查看评选结果':'前往正式评选')+' ↗';$('official').hash=''}
 schedule();setInterval(schedule,30000);render()
 </script></body></html>
