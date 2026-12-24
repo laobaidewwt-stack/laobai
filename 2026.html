@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>年度姬片大赏 · 老白的小窝</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203931;background:#f8f5ec;font:15px/1.6 system-ui,"PingFang SC",sans-serif}main{max-width:640px;margin:auto;padding:14px 16px 120px}header{background:#123c33;color:#fff8de;border-radius:14px;padding:20px 19px 16px;position:relative;overflow:hidden;box-shadow:0 4px 12px #133d3217}header:after{content:'✦';position:absolute;right:-10px;top:20px;font-size:100px;color:#cba46c33;line-height:1;pointer-events:none}h1{margin:6px 0 10px;font:600 clamp(24px,6vw,32px)/1.3 Georgia,"Songti SC",serif;letter-spacing:1px}header div{display:flex;justify-content:space-between;letter-spacing:1.5px;color:#e6c68a;font:12px Georgia,serif}header p{margin:0;border-top:1px dotted #e2cc9888;padding-top:10px;font-size:13px}nav,.flex{display:flex;gap:8px;align-items:center}nav{margin:14px 0 10px}nav button{flex:1}button,input,select,textarea{font:inherit;color:inherit;padding:9px 12px;border:1px solid #dadace;border-radius:10px;background:#fffdf7;max-width:100%}button{cursor:pointer;font-weight:600;flex-shrink:0}button:disabled{opacity:.5}button[aria-pressed=true],.go{background:#135941;color:white;border-color:#135941}input,textarea{width:100%;font-size:16px}a{color:#176349}aside{margin:12px 0;color:#76522e;overflow-wrap:anywhere}aside button,details button{font-size:14px;padding:6px 12px}small,summary{display:block;font-size:13px;color:#617168}summary{cursor:pointer;text-decoration:underline}section{padding:13px 0;border-bottom:1px solid #dddccf;overflow-wrap:anywhere}section b{font-size:16px}section>div>div{flex:1}details,form,footer{background:#fffdf7;border-radius:12px;padding:12px;margin:10px 0}form input,form textarea{margin:6px 0}p{margin:8px 0}strong{color:#924d29}#more{width:100%;margin-top:15px}#bar{position:fixed;bottom:0;left:0;right:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#f8f5ec;box-shadow:0 -3px 16px #123c331a;text-align:center}#bar button{width:min(100%,600px)}#status{font-size:14px}#hint{margin:10px 0}#msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(94%,550px);background:#143b32;color:white;border-radius:12px;padding:12px 18px;z-index:10;box-shadow:0 5px 24px #13291826}#msg:empty,[hidden]{display:none!important}footer{font-size:13px;text-align:center}#mine{font-size:13px}select{font-size:14px;padding:7px}#review{margin:10px 0}#retry{font-size:13px;padding:4px 9px}#support img{display:block;width:210px;max-width:100%;margin:12px auto}
+</style></head><body>
+<main>
+<header><div><span>老白的小窝</span><span>GL SCREEN AWARDS</span></div><h1>2026 年度姬片大赏</h1><p id="phase">轻量版 · 正在连接评选后台</p></header>
+<aside id="status" role="status">正在读取最新片单，稍候片刻…</aside>
+<button id="retry" type="button">刷新名单</button>
+<div id="panel" hidden>
+<nav><button id="ai">AI 姬片</button><button id="live">真人姬片</button></nav>
+<input id="search" type="search" placeholder="搜中文名、英文名或别名" aria-label="搜剧名" maxlength="100" autocomplete="off">
+<div id="hint" aria-live="polite"></div>
+<form id="nom" hidden>
+<b>补充提名</b><small>有官中填官中，没有就填英文名。无需上传海报。</small>
+<p id="match"></p><div class="flex"><select aria-label="分区" id="kind"><option value="ai">AI 姬片</option><option value="live">真人姬片</option></select><input id="name" aria-label="提名剧名" maxlength="100" required></div>
+<input id="link" aria-label="作品出处" type="url" placeholder="作品出处，选填" maxlength="400">
+<textarea id="reason" rows="2" maxlength="180" placeholder="推荐理由，选填" aria-label="推荐理由"></textarea>
+<button type="submit" id="send" class="go">提交审核</button> <button type="button" id="back">收起</button>
+</form>
+<div id="mine"></div><div id="review" hidden></div><div id="list"></div><button id="more" hidden>显示更多</button>
+</div>
+<footer><details><summary>评选日程与规则</summary>北京时间，12 月 26 日 22 时截止提名，12 月 28 日 12 时至 31 日 22 时投票，元旦揭榜。每区最多 3 部，可以只投一区，提交后不能修改。满 5 份有效评分并有票的作品参与年度最佳，人气与粉丝口碑各占 50%。</details>
+<details id="support"><summary>翻译不易，谢谢各位的支持</summary></details>
+<a href="./awards-2026/vote.html">海报完整版</a>　·　<a href="./">返回小窝</a></footer>
+<div id="bar" hidden><button id="reviewBtn" class="go"></button></div><div id="msg" role="status"></div>
+</main>
+<script>(function(){
+'use strict';
+var base='https://rlnmzvueiogbhiuakgwy.supabase.co/functions/v1/awards',key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJsbm16dnVlaW9nYmhpdWFrZ3d5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMTQyNjYsImV4cCI6MjExMzY5MDI2Nn0.s5BNEws3IgOjCaFnj1Hd9VwULXCAwfHOr39gicp2YaY',local='laobai.awards.browser.2026.v1',cat='ai',rows=[],chosen=[],state={},cap=20,wait=false,round=0,tick,check,matchID=0,session='',receipt='',labels={ai:'AI 姬片',live:'真人姬片'};
+function $(id){return document.getElementById(id)}
+function add(p,t,s){var a=document.createElement(t);if(s!==undefined)a.textContent=s;p.appendChild(a);return a}
+function btn(p,label,handler){var b=add(p,'button',label);b.type='button';b.onclick=handler;return b}
+function tell(s){clearTimeout(tick);$('msg').textContent=s;tick=setTimeout(function(){$('msg').textContent=''},4000)}
+function norm(s){return String(s||'').toLowerCase().replace(/[\s'’"“”‘’!！?？,，。.:：、·《》()（）_—-]/g,'')}
+function now(){return state.phase==='vote'}
+function selected(kind){return chosen.filter(function(c){return c[1]===kind})}
+function token(){
+ try{
+   var s=localStorage.getItem(local);
+   if(!/^[a-f0-9]{64}$/.test(s||'')){
+    var a=crypto.getRandomValues(new Uint8Array(32));s='';
+    for(var i=0;i<32;i++)s+=('0'+a[i].toString(16)).slice(-2);
+    localStorage.setItem(local,s)
+   }
+   if(localStorage.getItem(local)!==s||session&&s!==session)throw Error();
+   return session=s
+ }catch(e){throw Error('浏览器未保存本机记录，请用系统浏览器重新打开。')}
+}
+function request(path,data){
+ return new Promise(function(ok,no){
+  var s=token(),r=new XMLHttpRequest();r.open(data?'POST':'GET',base+'/'+path,true);r.timeout=18000;
+  r.setRequestHeader('apikey',key);r.setRequestHeader('Authorization','Bearer '+key);r.setRequestHeader('x-awards-session',s);
+  if(data)r.setRequestHeader('Content-Type','application/json');
+  function fail(){no(Error(data?'尚未收到确认，请刷新核对记录。':'网页已打开，但后台连接失败。请稍后刷新名单。'))}
+  r.ontimeout=r.onerror=fail;r.onload=function(){
+   try{var o=JSON.parse(r.responseText);if(r.status===200&&(!data||o.ok))ok(o);else no(Error(o.error||'后台暂时无法处理，请刷新。'))}catch(e){fail()}
+  };r.send(data?JSON.stringify(data):null)
+ })
+}
+function schedule(){
+ var s=state,box=$('phase'),end={nominate:s.nominateEnd,review:s.voteStart,vote:s.voteEnd,closed:s.revealAt}[s.phase];
+ box.textContent=(s.stage||'评选')+' · '+rows.length+' 部';
+ if(end){var d=new Date(Date.parse(end)+28800000).toISOString();box.textContent+=' · '+d.slice(5,10).replace('-','.')+' '+d.slice(11,16)+({nominate:' 截止',review:' 开票',vote:' 截止',closed:' 预计揭榜'}[s.phase]||'')}
+}
+function load(){
+ if(wait)return;
+ var rev=++round;
+ $('retry').disabled=true;
+ $('status').textContent='正在同步最新名单…';
+ request('brief').then(function(o){
+  if(rev!==round)return;
+  if(!o.cards||!o.cards.length)throw Error('名单尚未就绪。');
+  state=o;rows=o.cards;receipt=o.receipt||'';schedule();
+  chosen=receipt?[]:rows.filter(function(c){return chosen.some(function(x){return x[0]===c[0]})});
+  $('status').textContent=receipt?'选票已收录 · 回执 '+receipt:now()?'每区最多选 3 部。评分可单独提交。':o.phase==='nominate'?'找到就点剧名核对，没找到再补提名。':o.phase==='results'?'已揭榜，可在海报完整版查看所有奖项。':'当前仅开放查剧。';
+  $('mine').textContent=(o.myNominations||[]).map(function(n){return '《'+n.title+'》'+({pending:'待审核',merged:'已合并',approved:'已收录',rejected:'未收录'}[n.status]||'处理中')}).join('　');
+  if(o.phase!=='nominate')$('nom').hidden=true;
+  $('panel').hidden=false;$('review').hidden=true;render()
+ }).catch(function(e){$('status').textContent=e.message}).then(function(){$('retry').disabled=false})
+}
+function score(p,c){
+ var prior=(state.myRatings||[]).filter(function(x){return x.id===c[0]})[0],s=[];
+ var line=add(p,'p');
+ ['剧情','颜值','尺度'].forEach(function(t,i){var f=add(line,'select');s.push(f);f.setAttribute('aria-label',t);add(f,'option',t).value='';for(var n=1;n<=5;n++)add(f,'option',t+' '+n+'★').value=n;if(prior)f.value=prior.values[i]});
+ btn(p,prior?'更新评分':'提交评分',function(){
+  if(wait)return;
+  var values=s.map(function(f){return +f.value});if(values.indexOf(0)>=0)return tell('请把三项都打分。');
+  var b=this;b.disabled=wait=true;
+  request('rate',{id:c[0],values:values}).then(function(){if(prior)prior.values=values;else{prior={id:c[0],values:values};state.myRatings.push(prior)}b.textContent='更新评分';tell('评分已保存。')}).catch(function(e){tell(e.message)}).then(function(){b.disabled=wait=false})
+ })
+}
+function bar(){
+ $('bar').hidden=!now()||!!receipt||!chosen.length||!$('review').hidden;
+ $('reviewBtn').textContent='核对选票　AI '+selected('ai').length+'/3　真人 '+selected('live').length+'/3'
+}
+function fits(c,q,exact){
+ return [c[2],c[3]].concat(c[4]||[]).some(function(v){return exact?norm(v)===q:norm(v).indexOf(q)>=0})
+}
+function render(){
+ var q=norm($('search').value),matches=rows.filter(function(c){return q?fits(c,q):c[1]===cat}),exact=q&&matches.some(function(c){return fits(c,q,true)});
+ ['ai','live'].forEach(function(k){$(k).textContent=labels[k]+' '+rows.filter(function(c){return c[1]===k}).length;$(k).setAttribute('aria-pressed',String(k===cat))});
+ var list=$('list'),h=$('hint');list.textContent='';h.textContent=q?(exact?'已收录，无需重复提名。':matches.length?'找到 '+matches.length+' 部相关作品。':'候选名单暂无匹配。'):'';
+ if(state.phase==='nominate'&&q&&!exact&&$('nom').hidden)btn(h,'补提名',function(){$('name').value=$('search').value.trim();$('kind').value=cat;$('nom').hidden=false;h.textContent='';lookup()});
+ if(state.phase==='results'&&!q&&state.decisions){
+  var year=state.decisions[cat].year||[];
+  year.forEach(function(a){var item=rows.find(function(c){return c[0]===a.id});if(item)add(list,'strong','年度最佳 · '+item[2]+' ')})
+ }
+ matches.slice(0,cap).forEach(function(c){
+   var p=add(list,'section'),r=add(p,'div');r.className='flex';var v=add(r,'div');
+   var b=btn(v,c[2],function(){info.hidden=!info.hidden});b.style.cssText='border:0;padding:0;text-align:left;background:none;font-size:16px';
+   if(c[3]&&c[3]!==c[2])add(v,'small',c[3]);
+   if(now()&&!receipt){
+    var pick=btn(r,chosen.indexOf(c)<0?'选择':'已选',function(){
+     if(wait)return;
+     if(chosen.indexOf(c)>=0)chosen.splice(chosen.indexOf(c),1);else{if(selected(c[1]).length>=3)return tell('这一组最多选 3 部。');chosen.push(c)}
+     this.setAttribute('aria-pressed',String(chosen.indexOf(c)>=0));this.textContent=chosen.indexOf(c)<0?'选择':'已选';$('review').hidden=true;bar()
+    });pick.setAttribute('aria-pressed',String(chosen.indexOf(c)>=0))
+   }
+   var info=add(p,'div');info.hidden=true;add(info,'p',labels[c[1]]+' · 已收录'+(c[4].length?'　其他名称 '+c[4].join('、'):''));
+   if(now()){score(info,c);btn(v,'评分',function(){info.hidden=!info.hidden})}
+ });
+ $('more').hidden=matches.length<=cap;bar()
+}
+function lookup(){
+ var id=++matchID,t=$('name').value.trim(),q=norm(t),m=$('match');clearTimeout(check);m.textContent='';$('send').disabled=true;$('send').textContent='提交审核';
+ if(q.length<2){m.textContent='请填写完整剧名。';return}
+ if(rows.some(function(c){return fits(c,q,true)})){m.textContent='已在候选名单，无需重复提交。';return}
+ m.textContent='正在核对片库…';
+ check=setTimeout(function(){
+  request('title-check?q='+encodeURIComponent(t)).then(function(d){
+   if(id!==matchID)return;
+   var found=d.artwork||[],hit=d.matches||[];
+   if(d.reviewPending){m.textContent='已有人提名，正在审核。';return}
+   if(found.some(function(x){return x.candidateId})||hit.some(function(x){return x.candidateId&&!x.ambiguous})){m.textContent='已有关联剧卡，请先核对剧名。';return}
+   if(found.length===1){m.textContent=[found[0].title,found[0].original].filter(Boolean).join(' · ');$('send').textContent='确认提名'}
+   else m.textContent=found.length?'有同名作品，建议补充出处。':'未找到唯一匹配，可直接提交审核。';
+   $('send').disabled=false
+  }).catch(function(){if(id===matchID){m.textContent='片库查询暂不可用，可提交审核。';$('send').disabled=false}})
+ },350)
+}
+$('nom').onsubmit=function(e){
+ e.preventDefault();if(wait||$('send').disabled||state.phase!=='nominate')return;
+ $('send').disabled=wait=true;
+ request('nominate',{title:$('name').value.trim(),kind:$('kind').value,source:$('link').value.trim(),reason:$('reason').value.trim()}).then(function(r){
+  tell(r.message||'后台已收到。');$('nom').reset();$('nom').hidden=true;$('search').value='';wait=false;load()
+ }).catch(function(e){tell(e.message);$('send').disabled=wait=false})
+};
+$('reviewBtn').onclick=function(){
+ var box=$('review');box.textContent='';box.hidden=false;bar();add(box,'b','核对选票 · 提交后不能修改');
+ chosen.forEach(function(c){add(box,'p',labels[c[1]]+'　'+c[2])});
+ btn(box,'返回修改',function(){if(!wait){box.hidden=true;bar()}});
+ btn(box,'确认提交',function(){
+  if(wait||receipt||!chosen.length)return;
+  var b=this;b.disabled=wait=true;
+  function ids(k){return selected(k).map(function(c){return c[0]})}
+  request('vote',{ai:ids('ai'),live:ids('live')}).then(function(r){
+   if(!r.receipt)throw Error('未收到回执，请刷新核对。');
+   receipt=r.receipt;chosen=[];box.hidden=true;$('status').textContent='选票已收录 · 回执 '+receipt;tell('已收到选票回执。');render()
+  }).catch(function(e){tell(e.message)}).then(function(){b.disabled=wait=false})
+ }).className='go';
+ box.scrollIntoView()
+};
+function reset(){cap=20;$('review').hidden=true;$('nom').hidden=true;++matchID;render()}
+$('name').oninput=lookup;
+$('search').oninput=reset;
+$('back').onclick=reset;
+$('ai').onclick=$('live').onclick=function(){cat=this.id;$('search').value='';reset()};
+$('more').onclick=function(){cap+=20;render()};
+$('support').ontoggle=function(){if(this.open&&!this.querySelector('img')){var im=add(this,'img');im.alt='老白赞赏码';im.src='./awards-2026/support.jpg'}};
+$('retry').onclick=load;window.addEventListener('online',load);load()
+})();
+</script></body></html>
