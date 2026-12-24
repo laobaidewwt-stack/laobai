@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: laobai-gl-awards-2026
+    runtime: static
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: |
+      set -eu
+      mkdir public-awards public-awards/awards-2026
+      sed 's|href="./">返回小窝|href="https://laobaidewwt-stack.github.io/laobai/">返回小窝|g' 2026.html > public-awards/index.html
+      cp awards-2026/preview.html awards-2026/support.jpg awards-2026/posters-dec24.webp public-awards/awards-2026/
+      sed "s|const base='https://laobaidewwt-stack.github.io/laobai/awards-2026/vote.html'|const base=location.origin+'/awards-2026/vote.html'|g" awards-2026/vote.html > public-awards/awards-2026/vote.html
+      test -s public-awards/index.html
+      test -s public-awards/awards-2026/vote.html
+    staticPublishPath: ./public-awards
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
