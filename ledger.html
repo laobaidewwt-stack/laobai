@@ -1854,6 +1854,7 @@ function dayNoteItems(date){
       if(!item.en&&en){item.en=en;item.enKey=enKey}
       if(!item.workId&&log.workId)item.workId=log.workId;
     }
+    if(log.hasOfficialZh===true)item.hasOfficialZh=true;
     if(log.workId)ids.set(log.workId,item);
     const add=(map,k)=>{if(!k)return;const matches=map.get(k)||[];if(!matches.includes(item))matches.push(item);map.set(k,matches)};
     add(names,key);add(english,enKey);
@@ -2032,7 +2033,7 @@ function renderToday(ws,tot){
     const zh=it.chineseMissing?'中文名待补':it.displayTitle||it.title;
     const en=it.en&&(it.chineseMissing||it.en.toLowerCase()!==it.title.toLowerCase())?it.en:'';
     const st=/完结/.test(it.detail||'')?it.detail:'';
-    return '<li class="'+(i%2?'dn-e':'dn-o')+'" style="--i:'+i+'">'+DN_STAR+(i<noteItems.length-1?dnRoute(i):'')+'<div class="dn-t"><b>'+esc(zh)+'</b>'+(en||st?'<div class="dn-m">'+(en?'<i lang="en">'+esc(en)+'</i>':'')+(st?'<span class="dn-s">'+esc(st)+'</span>':'')+'</div>':'')+'</div></li>'}).join('');
+    return '<li class="'+(i%2?'dn-e':'dn-o')+'" style="--i:'+i+'">'+DN_STAR+(i<noteItems.length-1?dnRoute(i):'')+'<div class="dn-t"><b>'+esc(zh)+(it.hasOfficialZh?'（有官中）':'')+'</b>'+(en||st?'<div class="dn-m">'+(en?'<i lang="en">'+esc(en)+'</i>':'')+(st?'<span class="dn-s">'+esc(st)+'</span>':'')+'</div>':'')+'</div></li>'}).join('');
     const key=JSON.stringify([S.date,list]);
     if(key!==DN.key){
       dnStop();
