@@ -1743,9 +1743,11 @@ function localArt(c){
  const path=artIndex.get(c.id);
  return path?new URL('./'+path,location.href).href:'';
 }
+const episodeCovers=new Map([["pool-359",["90 Days, You're Mine","/ai-covers/2696e95f66dc1518abcbab4117af89fb.jpg"]],["pool-368",["The Night We Never Finished","/ai-covers/7cff67b14d11aa6850bcef8c48eae556.jpg"]]]);
 function artOf(c){
  if(!c)return '';
- const u=c.cover?.path||c.poster||'';
+ const fallback=episodeCovers.get(c.id);
+ const u=c.cover?.path||c.poster||(fallback&&c.en===fallback[0]?fallback[1]:'');
  if(/^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(u))return u;
  if(!u.startsWith('/posters/')&&bonusArt.has(c.id)&&!c.poster)return bonusArt.get(c.id);
  if(u.startsWith('/posters/')||!artIndex.has(c.id)&&/^\/(ai|live|thai)-covers\//.test(u))return new URL(u,officialHost).href;
@@ -2037,7 +2039,7 @@ function rankNearbyTitles(value,source){
  return ranked.sort((x,y)=>x.best-y.best||String(x.c.title).localeCompare(String(y.c.title),'zh')).slice(0,3).map(x=>x.c);
 }
 function matchPortrait(c){
- if(!c?.cover?.path&&!c?.poster&&!bonusArt.has(c?.id))return '';
+ if(!c?.cover?.path&&!c?.poster&&!bonusArt.has(c?.id)&&!episodeCovers.has(c?.id))return '';
  const url=artOf(c);
  return url?'<img class="match-art" src="'+esc(url)+'" alt="" loading="lazy" decoding="async">':'';
 }
