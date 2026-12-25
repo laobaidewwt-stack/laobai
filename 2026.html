@@ -2347,7 +2347,7 @@ function nominationNotice({listed,own,distinct,kind,reference,pending,confirmed,
  }
  if(distinct)return null;
  if(listed)return ['已在候选名单','点击剧卡查看，无需重复提名。','已收录',true];
- if(lookup==='empty')return ['站内暂未匹配到这部剧','可直接提交审核，无需上传海报，作品链接选填。','提交审核',false];
+ if(lookup==='empty')return ['站内暂未匹配到这部剧','也可以试试英文原名，或直接提交审核，无需上传海报。','提交审核',false];
  if(lookup==='failed')return ['片库查询暂时失败','仍可直接提交剧名，待老白核对。无需上传海报。','提交审核',false];
  if(kind!=='ai'||!reference)return null;
  if(pending)return ['这部剧已有人提名','正在审核中，无需重复提交，也不占你的提名名额。','审核中',true];
@@ -2371,7 +2371,10 @@ function wireNomination(f){
  let library=null;
  f.setLibraryState=(data,hits,refs)=>{
   const lookup=data?.lookupFailed?'failed':data&&!hits.length&&!refs.length&&!data.refine&&!data.suggestions?.length?'empty':null;
-  if(data?.suggestions?.length&&!source.value.trim()&&pending&&pending.automatic)resetLookup();
+  if((hits.length||refs.length||data?.suggestions?.length||data?.reviewPending)&&!source.value.trim()){
+   clearTimeout(autoTimer);
+   if(pending?.automatic)resetLookup();
+  }
   library=data?{hits,refs,pending:!!data.reviewPending,lookup}:null;
   updateNotice();
  };
@@ -2385,7 +2388,9 @@ function wireNomination(f){
   const confirmed=(!hits.length||hits.length===1&&!hits[0].ambiguous&&!hits[0].candidateId&&reference?.original&&norm(hits[0].original)===norm(reference.original))&&reference&&[reference.title,reference.original].some(x=>x&&norm(x)===norm(title.value));
   const lookup=library?.lookup&&!nominationSourceMatches(source.value,catalog).length&&
    !aliases.value.split(/[\n;；]/u).some(x=>x.trim()&&exactNominationMatches(x).length)?library.lookup:null;
-  const status=nominationNotice({listed,lookup,own:mine,distinct:distinct.checked,kind:kind.value,reference,pending:library?.pending,confirmed});
+  const known=hits.length===1&&!hits[0].ambiguous&&!hits[0].candidateId&&!refs.length&&(hits[0].translated||hits[0].published);
+  const status=nominationNotice({listed,lookup,own:mine,distinct:distinct.checked,kind:kind.value,reference,pending:library?.pending,confirmed})||
+   (!distinct.checked&&known&&!source.value.trim()?(library?.pending?['这部剧已有人提名','正在审核，无需重复提交。','审核中',true]:['已查到作品记录，尚未入选','核对剧名和分区后点「提交审核」，无需上传海报。','提交审核',false]):null);
   const [heading,detail,action,blocked]=status||['','','提交审核',false];
   submit.disabled=blocked;submit.textContent=action;
   notice.hidden=!status||!!(exact&&!mine&&!distinct.checked);
