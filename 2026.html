@@ -1058,7 +1058,7 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1;font-weight
 .poster-context .apv-tools summary{font-weight:700;cursor:pointer;min-height:34px}
 .poster-context .apv-tools label{display:grid;gap:4px;margin:8px 0}
 .poster-context .apv-tools input,.poster-context .apv-tools textarea,.poster-context .apv-tools select{box-sizing:border-box;width:100%;padding:7px;font:inherit;border:1px solid var(--line);border-radius:5px}
-</style></head>
+#nomForm .nomHelp{margin:0;padding:0;border:0;background:none}#nomForm .nomHelp summary{font-size:14px;color:var(--acc);cursor:pointer}#nomForm .nomHelp[open] .nomGuide{margin-top:8px}.nomDone{padding:16px;border:1px solid var(--edge);background:var(--accSoft);border-radius:14px;line-height:1.65;overflow-wrap:anywhere}.nomDone strong{display:block;color:var(--acc);font-size:17px}.nomDone p{color:var(--sub);font-size:14px;margin:6px 0 12px}.nomDone .acts button{min-height:44px}#nomForm input:focus,#inlineNom{scroll-margin-top:82px}#nomForm.nomSimple .autoCheck{display:flex;font-size:13px;align-items:center;flex-wrap:wrap}#nomForm.nomSimple .autoCheck small{font-size:12px}</style></head>
 <body>
 <svg class="race-symbols" width="0" height="0" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <defs><linearGradient id="race-flame-fill" x1="0" x2=".6" y1="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#b52d23"/><stop offset=".57" stop-color="#ed612c"/><stop offset="1" stop-color="#ffbe50"/></linearGradient></defs>
@@ -2141,13 +2141,19 @@ function board(move=false){
 function hint(){
  const q=query.trim(),matches=q?matching():[];
  const bySource=taking()&&$('nomForm')?.dataset.hasMatches==='true';
- const listed=taking()&&q&&exactNominationMatches(q).length>0;
+ const exactCards=taking()&&q?exactNominationMatches(q):[];
+ const listed=exactCards.length>0;
+ const canView=exactCards.length===1&&!$('nomForm');
+ const start=$('nomStart');
+ if(!start.dataset.initial)start.dataset.initial=start.innerHTML;
+ start.innerHTML=canView?'查看剧卡':start.dataset.initial;
  const lookup=$('nomTitleCheck')||$('titleCheck');
  const current=taking()&&q&&lookup?.dataset.term===q;
  const found=current&&artCheckHits.get(lookup)?.some(r=>!r.candidateId);
  const suggested=current&&titleCheckSuggestions.get(lookup)?.length;
  $('findHint').innerHTML=state.offline?'已载入本地片单，暂时仅供查询。':(bySource?'出处关联到已有候选，请先核对剧卡。':listed?'已在候选名单，无需重复提名。点击剧卡即可查看。':found?'已找到片库资料，请核对下方剧名。':suggested?'找到相近剧名，点选后可核对完整资料。':q?(matches.length?'找到 '+matches.length+' 部相关作品。点剧卡核对，已收录就不用再提名。':taking()?'候选名单里没找到？可以在下方补提名。':'候选剧单里暂未搜到「'+esc(q)+'」。'):
-  (taking()?'先搜剧名或粘贴链接，没进候选名单的再补提名。':phase()==='review'?'提名已截止，正在核对和合并译名。':casting()?(mode==='rep'?'剧情、颜值、尺度，三项单独打分。':'每区最多选 3 部，只投一区也可以。'):'用中文名、原名或译名找剧。'))+(nomMine.length?' <button type="button" data-nom-history>我的提名</button>':'');
+  (taking()?'先搜剧名或粘贴链接。已收录点剧卡，没找到就补提名。':phase()==='review'?'提名已截止，正在核对和合并译名。':casting()?(mode==='rep'?'剧情、颜值、尺度，三项单独打分。':'每区最多选 3 部，只投一区也可以。'):'用中文名、原名或译名找剧。'))+(nomMine.length?' <button type="button" data-nom-history>我的提名</button>':'');
+ if(canView)$('findHint').insertAdjacentHTML('beforeend',' <button type="button" data-other-title>同名不同剧？</button>');
  if(casting()&&cat==='ai')$('findHint').insertAdjacentHTML('beforeend',' <button type="button" data-themes>'+(theme?'题材已筛选':'筛选题材')+'</button>');
  if(!q&&!bySource&&cat==='live')$('findHint').insertAdjacentHTML('beforeend',' <button type="button" data-live-types>'+(liveFilter==='all'?'按类型找':'类型：'+esc(liveFilters[liveFilter]))+'</button>');
 
@@ -2395,10 +2401,16 @@ function wireNomination(f){
   submit.disabled=blocked;submit.textContent=action;
   notice.hidden=!status||!!(exact&&!mine&&!distinct.checked);
   notice.innerHTML=notice.hidden?'':'<b>'+esc(heading)+'</b><span>'+esc(detail)+'</span>'+(mine?' <button class="nb" type="button" data-nom-history>查看进度</button>':'');
-  const compact=!!status&&(!lookup||blocked)&&!source.value.trim()&&!distinct.checked;
+  $('sourceLabel').textContent=distinct.checked?'作品出处（同名剧必填）':'作品出处（选填）';
+  if(nomMine.length>=8&&!blocked){
+   notice.hidden=false;notice.innerHTML='<b>8 个提名名额已用完</b><button class="nb" type="button" data-nom-history>查看我的提名</button>';
+   submit.disabled=true;submit.textContent='名额已用完';
+  }
+  const compact=!source.value.trim()&&!distinct.checked;
   more.hidden=!compact;
   f.classList.toggle('nomSimple',compact&&more.getAttribute('aria-expanded')!=='true');
-  if(f.classList.contains('nomSimple')){clearTimeout(autoTimer);pending?.abort();}
+  if(f.classList.contains('nomSimple')&&status&&(!lookup||blocked)){clearTimeout(autoTimer);pending?.abort();}
+  if(!more.hidden&&more.getAttribute('aria-expanded')!=='true')more.textContent=choices.length?'查看联网结果（'+Math.min(3,choices.length)+'）或补充出处':'补充出处或联网核对';
  }
  f.updateNotice=updateNotice;
  more.onclick=()=>{
@@ -2431,6 +2443,7 @@ function wireNomination(f){
  function scheduleSearch(){
   clearTimeout(autoTimer);
   const term=title.value.trim(),key=norm(term),video=link()?.video;
+  if(f.classList.contains('nomSimple')&&submit.disabled)return;
   if(!auto.checked||composing||!taking()||busy||distinct.checked||document.hidden)return;
   if(video&&title.value.trim()||!video&&source.value.trim())return;
   if(!video&&(key.length<(/\p{Script=Han}/u.test(key)?2:4)||!/\p{L}/u.test(key)||key.length>80||
@@ -2447,7 +2460,7 @@ function wireNomination(f){
   resetLookup();scheduleSearch();
  };
  const checkTyped=()=>{
-  feedback.textContent='';resetLookup();library=null;checkLocal();paintNominationMatches();queueTitleCheck(title.value,'nomTitleCheck');scheduleSearch();
+  $('checkReceipt').hidden=true;feedback.textContent='';resetLookup();library=null;checkLocal();paintNominationMatches();queueTitleCheck(title.value,'nomTitleCheck');scheduleSearch();
  };
  f.refreshTitle=checkTyped;f.clearSelection=clearSelection;
  title.addEventListener('compositionstart',()=>{composing=true;resetLookup();});
@@ -2510,7 +2523,7 @@ function wireNomination(f){
     const same=!!source.value&&source.value!==m.url&&!video;
     return '<div class="title-check-row"><div><b>'+esc(m.title)+'</b><small>'+esc(m.info)+'</small>'+(year&&year!=='2026'?'<small class="yearNote">请确认 2026 年有新集或上映记录</small>':'')+(m.originalVideo?'<small>原视频 · '+esc(m.originalVideo)+'</small>':'')+'<a href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">'+esc(m.provider)+' 原页</a>'+likely.slice(0,2).map(c=>' <button type="button" class="nb" data-nom-work="'+esc(c.id)+'">同名候选</button>').join('')+'</div><button type="button" class="nb" data-use-online="'+i+'">'+(video?'填入剧名':same?'替换出处':'填入出处')+'</button></div>';
    }).join('');
-   out.innerHTML=(rows?'<b>'+(video?'请核对视频中的剧名和季数':'联网结果 · 请核对年份和季数')+'</b>'+rows:!fail?'联网未找到匹配结果，仍可提交审核。':'')+(fail?'<small>'+fail+' 可以重试或直接提交。</small>':'');
+   updateNotice();out.innerHTML=(rows?'<b>'+(video?'请核对视频中的剧名和季数':'联网结果 · 请核对年份和季数')+'</b>'+rows:!fail?'联网未找到匹配结果，仍可提交审核。':'')+(fail?'<small>'+fail+' 可以重试或直接提交。</small>':'');
   }catch(err){
    if(seq===revision&&out.isConnected)out.textContent=err.name==='AbortError'||err instanceof TypeError?'查询超时或网络不稳定，可重试或直接提交。':err.message;
   }finally{clearTimeout(timer);if(seq===revision)busyLookup(false);}
@@ -2563,18 +2576,19 @@ function nomination(value=query, distinct=false){
  if(!taking()||demo)return;
  inlineAuto=value;
  $('inlineNom').hidden=false;
- const guide='<dl class="nomGuide" aria-label="怎么补提名">'+
+ const guide='<details class="nomHelp"><summary>怎么补提名？</summary><dl class="nomGuide" aria-label="怎么补提名">'+
   '<dt>已是候选</dt><dd>点剧卡查看，无需再提名</dd>'+
   '<dt>仅在片库</dt><dd>核对剧名后点<span>「确认提名」</span></dd>'+
-  '<dt>都没搜到</dt><dd>填剧名、选分区，点<span>「提交审核」</span></dd></dl>';
- $('inlineNom').innerHTML='<form class="fm" id="nomForm"><div class="nomHeading"><strong>补提名</strong><small>还可提名 '+Math.max(0,8-nomMine.length)+' 部</small></div>'+guide+'<div class="nomFields"><label>剧名<input name="title" maxlength="100" required value="'+esc(value)+'" placeholder="官中或英文剧名" aria-describedby="nomTitleHelp"></label><label>分区<select name="kind"><option value="ai">AI 短剧</option><option value="live" '+(cat==='live'?'selected':'')+'>真人剧</option></select></label></div><p id="nomTitleHelp">优先填官方中文名，没有就填英文剧名。</p><div class="box" id="nomSimilar" hidden aria-live="polite"></div><div id="nomNotice" role="status" aria-live="polite" hidden></div><button id="nomMore" class="nb" type="button" aria-expanded="false" hidden>补充出处或联网核对</button><div class="nomFields sourceLine"><label>作品出处（选填）<input type="url" name="source" maxlength="400" placeholder="粘贴作品页或原帖链接" '+(distinct?'required':'')+'></label><button class="nb" type="button" id="lookUp">联网查剧</button></div><label class="ck autoCheck"><input id="autoSearch" type="checkbox" checked>自动联网联想<small>仅查剧名或视频编号</small></label><div id="sourceNote" role="status" hidden></div><div class="title-check" id="onlineResults" aria-live="polite" hidden></div><div id="research"></div><details><summary>其他译名、推荐理由与字幕信息（选填）</summary><label>其他译名<textarea name="aliases" rows="2" maxlength="400" placeholder="每行一个，或用分号分开"></textarea></label><label>推荐理由<input name="reason" maxlength="180" placeholder="例如哪一集有女女感情线"><small>审核通过后，推荐理由可用于汇总年度最佳关键词，不公开原话。</small></label><fieldset class="credit-fields"><legend>字幕信息 · 仅老白可见</legend><small id="creditHelp">仅供核对字幕版本，不公开展示。请勿填写私人联系方式。</small><label>翻译者或字幕组<input name="translator" maxlength="80" autocomplete="off" aria-describedby="creditHelp" placeholder="公开署名或字幕组名"></label><label>字幕出处<input name="creditSource" maxlength="400" autocomplete="off" aria-describedby="creditHelp" placeholder="平台名称、原帖链接或版本说明"></label></fieldset></details><label class="ck"><input type="checkbox" name="distinct" '+(distinct?'checked':'')+'>这是另一部同名剧（需附出处）</label><p class="err" id="nomError" role="status"></p><div class="btns"><button type="button" data-nom-close>收起</button><button type="submit" class="go">提交审核</button></div></form>';
+  '<dt>都没搜到</dt><dd>填剧名、选分区，点<span>「提交审核」</span></dd></dl></details>';
+ $('inlineNom').innerHTML='<form class="fm" id="nomForm"><div class="nomHeading"><strong>补提名</strong><small>还可提名 '+Math.max(0,8-nomMine.length)+' 部</small></div>'+guide+'<div class="nomFields"><label>剧名<input name="title" maxlength="100" required value="'+esc(value)+'" placeholder="官中或英文剧名" aria-describedby="nomTitleHelp"></label><label>分区<select name="kind"><option value="ai">AI 短剧</option><option value="live" '+(cat==='live'?'selected':'')+'>真人剧</option></select></label></div><p id="nomTitleHelp">优先填官方中文名，没有就填英文剧名。</p><div class="box" id="nomSimilar" hidden aria-live="polite"></div><div id="nomNotice" role="status" aria-live="polite" hidden></div><button id="nomMore" class="nb" type="button" aria-expanded="false" hidden>补充出处或联网核对</button><div class="nomFields sourceLine"><label><span id="sourceLabel">作品出处（选填）</span><input type="url" name="source" maxlength="400" placeholder="粘贴作品页或原帖链接" '+(distinct?'required':'')+'></label><button class="nb" type="button" id="lookUp">联网查剧</button></div><label class="ck autoCheck"><input id="autoSearch" type="checkbox" checked>自动联网联想<small>仅查剧名或视频编号</small></label><div id="sourceNote" role="status" hidden></div><div class="title-check" id="onlineResults" aria-live="polite" hidden></div><div id="research"></div><details><summary>其他译名、推荐理由与字幕信息（选填）</summary><label>其他译名<textarea name="aliases" rows="2" maxlength="400" placeholder="每行一个，或用分号分开"></textarea></label><label>推荐理由<input name="reason" maxlength="180" placeholder="例如哪一集有女女感情线"><small>审核通过后，推荐理由可用于汇总年度最佳关键词，不公开原话。</small></label><fieldset class="credit-fields"><legend>字幕信息 · 仅老白可见</legend><small id="creditHelp">仅供核对字幕版本，不公开展示。请勿填写私人联系方式。</small><label>翻译者或字幕组<input name="translator" maxlength="80" autocomplete="off" aria-describedby="creditHelp" placeholder="公开署名或字幕组名"></label><label>字幕出处<input name="creditSource" maxlength="400" autocomplete="off" aria-describedby="creditHelp" placeholder="平台名称、原帖链接或版本说明"></label></fieldset></details><label class="ck"><input type="checkbox" name="distinct" '+(distinct?'checked':'')+'>这是另一部同名剧（需附出处）</label><p class="err" id="nomError" role="status"></p><button type="button" class="nb" id="checkReceipt" data-nom-history hidden>查看我的提名</button><div class="btns"><button type="button" data-nom-close>收起</button><button type="submit" class="go">提交审核</button></div></form>';
  const f=$('nomForm');f.dataset.kind=f.elements.kind.value;
  const lookup=document.createElement('div');lookup.id='nomTitleCheck';lookup.className='title-check';lookup.hidden=true;lookup.setAttribute('aria-live','polite');$('nomSimilar').after(lookup);
- wireNomination(f);
+ wireNomination(f);hint();
  f.onsubmit=async e=>{
   e.preventDefault();if(busy||f.isComposing()||f.querySelector('[type=submit]').disabled)return;
   const a=Object.fromEntries(new FormData(f));a.distinct=!!a.distinct;
   a.title=a.title.trim();a.source=a.source.trim();
+  if(norm(a.title).length<2||/https?:\/\//i.test(a.title)){$('nomError').textContent='请填至少两个字的剧名，链接可粘贴到出处栏。';f.elements.title.focus();return;}
   if(a.source&&!nominationLink(a.source)){$('nomError').textContent='请检查出处链接，或清空后直接提交。';return;}
   if(a.source)a.source=nominationLink(a.source).url;
   if(!a.distinct&&nominationSourceMatches(a.source,catalog).some(x=>nominationLink(x.official)?.key===nominationLink(a.source)?.key)){
@@ -2585,16 +2599,21 @@ function nomination(value=query, distinct=false){
   try{
    const out=await api('/api/nominate',a);
    titleCheckCache.clear();
+   const done=(heading,body)=>{
+    const panel=$('inlineNom');
+    panel.innerHTML='<div class="nomDone" tabindex="-1" role="status"><strong>'+esc(heading)+'</strong><div>《'+esc(a.title)+'》 · '+esc(cn[a.kind])+'</div>'+body+'</div>';
+    panel.firstElementChild.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'});hint();
+   };
    if(out.alreadyPending){
-    $('inlineNom').innerHTML='<p role="status">'+esc(out.message)+'</p><div class="acts"><button type="button" data-nom-close>继续搜剧</button></div>';
+    done('已有提名 · 不占名额','<p>'+esc(out.message)+'</p><div class="acts"><button type="button" data-nom-close>继续搜剧</button></div>');
     return;
    }
    if(out.existingId){
-    $('inlineNom').innerHTML='<p role="status">已找到《'+esc(out.existingTitle)+'》，不用重复提名。</p><div class="acts"><button type="button" data-nom-work="'+esc(out.existingId)+'">查看候选剧卡</button><button type="button" data-nom-close>继续搜剧</button></div>';
+    done('已收录 · 无需重复提名','<div class="acts"><button type="button" data-nom-work="'+esc(out.existingId)+'">查看《'+esc(out.existingTitle)+'》</button><button type="button" data-nom-close>继续搜剧</button></div>');
     return;
    }
-   nomMine=[{title:a.title,kind:a.kind,status:'pending'},...nomMine].slice(0,8);$('inlineNom').innerHTML='<p role="status">'+esc(out.message)+'</p><div class="acts"><button type="button" data-nom-history>我的提名</button><button type="button" data-nom-close>继续搜剧</button></div>';try{nomMine=(await api('/api/state')).myNominations||[];hint();}catch{/* A verified submission is not retried. */}}
-  catch(err){$('nomError').textContent=err.name==='AbortError'||err instanceof TypeError?'尚未收到确认，请先在「我的提名」查进度。内容已保留。':err.message;}finally{busy=false;f.inert=false;if(f.isConnected)f.updateNotice();}
+   nomMine=[{title:a.title,kind:a.kind,status:'pending'},...nomMine].slice(0,8);done('提交成功 · 等待审核','<p>审核通过后才会进入候选名单。还可提名 '+Math.max(0,8-nomMine.length)+' 部。</p><div class="acts"><button type="button" data-nom-history>我的提名</button><button type="button" data-nom-close>继续搜剧</button></div>');try{nomMine=(await api('/api/state')).myNominations||[];hint();}catch{/* A verified submission is not retried. */}}
+  catch(err){$('checkReceipt').hidden=false;$('nomError').textContent=err.name==='AbortError'||err instanceof TypeError?'尚未收到确认，请先在「我的提名」查进度。内容已保留。':err.message;}finally{busy=false;f.inert=false;if(f.isConnected)f.updateNotice();}
  };
 }
 function privateCreditInfo(n){
@@ -2620,7 +2639,7 @@ function changeSearch(){
   else nomination(query);
  }else {
   if(f||!busy){$('inlineNom').hidden=true;$('inlineNom').replaceChildren();}
-  queueTitleCheck(query);
+  queueTitleCheck(query);hint();
  }
 }
 const annualRule='人气与粉丝口碑各占 50%。本区最高票得 50 分，其余按票数比例折算。粉丝综合分乘 5，最高 50 分。至少 1 票、5 份完整评分才参评，合计保留一位小数，同分并列。';
@@ -3396,12 +3415,12 @@ async function route(){
  $('adm').hidden=!canAdmin;$('pub').hidden=canAdmin;$('boardView').hidden=canAdmin||results;$('revealView').hidden=canAdmin||!results;
  document.querySelector('.hero').hidden=results||demo==='vote';
  $('pub').toggleAttribute('data-vote-preview',demo==='vote');
- $('inlineNom').hidden=!taking()||!$('nomForm');
+ $('inlineNom').hidden=!taking()||!$('nomForm')&&!$('inlineNom').querySelector('.nomDone');
  if(canAdmin){await admin();bar();window.scrollTo(0,0);return;}
  if(results)reveal();else all();
  bar();
  if(needGate)openGate();
- if(taking()&&hash==='#nomination'&&!$('nomForm')&&!demo){nomination();$('findForm').scrollIntoView({block:'center'});}
+ if(taking()&&hash==='#nomination'&&!$('nomForm')&&!$('inlineNom').querySelector('.nomDone')&&!demo){nomination();$('findForm').scrollIntoView({block:'center'});}
  if(!visibleVote()&&['#live-race','#result-panel','#reveal'].includes(hash))history.replaceState(null,'',location.pathname+location.search);
  if(visibleVote()&&!results&&hash==='#result-panel'){mode='rep';all();}
 }
@@ -3487,7 +3506,11 @@ $('q').addEventListener('paste',pasteQuery);
 $('q').addEventListener('compositionstart',()=>{searchComposing=true;});
 $('q').addEventListener('compositionend',()=>{searchComposing=false;changeSearch();});
 $('q').oninput=e=>{if(!e.isComposing&&!searchComposing)changeSearch();};
-$('findForm').onsubmit=e=>{e.preventDefault();if(taking()&&!searchComposing&&!busy){if(!$('nomForm'))nomination();$('inlineNom').scrollIntoView({block:'start'});$('nomForm')?.elements.title.focus({preventScroll:true});}};
+$('findForm').onsubmit=e=>{e.preventDefault();if(taking()&&!searchComposing&&!busy){if(!$('nomForm')){
+ const cards=exactNominationMatches(query);
+ if(cards.length===1){detail(cards[0].id);return;}
+ nomination();
+ }$('inlineNom').scrollIntoView({block:'start'});$('nomForm')?.elements.title.focus({preventScroll:true});}};
 $('mask').onclick=e=>{if(e.target===$('mask'))close();};
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
@@ -3527,8 +3550,9 @@ document.addEventListener('click',async e=>{
  if(t.id==='featureLink'){showProgram();return;}
  if(d.detail){detail(d.detail);return;}
  if(d.detailVote){if(pickWork(d.detailVote,t))close();return;}
+ if(d.otherTitle!==undefined&&taking()&&!busy&&!$('nomForm')){nomination(query,true);$('inlineNom').scrollIntoView({block:'start'});$('nomForm')?.elements.source.focus({preventScroll:true});return;}
  if(d.nomClose!==undefined){if(busy)return;dismissed=query;$('inlineNom').hidden=true;$('inlineNom').replaceChildren();$('q').value='';changeSearch();hint();queueTitleCheck('');$('q').focus();return;}
- if(d.nomHistory!==undefined){nominationHistory();return;}
+ if(d.nomHistory!==undefined){nominationHistory();const sheet=$('sheet').firstElementChild;try{const fresh=await api('/api/state');if(Array.isArray(fresh.myNominations)){nomMine=fresh.myNominations;hint();if(sheet?.isConnected&&$('mask').classList.contains('show'))nominationHistory();$('nomForm')?.updateNotice();}}catch{toast('暂时无法刷新，显示上次记录。');}return;}
  if(d.nomWork){
   if(!work(d.nomWork)&&taking())try{loadState(await api('/api/state'));}catch{/* A refresh is optional. */}
   if(work(d.nomWork))detail(d.nomWork);else toast('这张剧卡暂时打不开，请刷新后再试。');
