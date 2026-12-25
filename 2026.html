@@ -1950,7 +1950,8 @@ function matching(s=query){
   else if(keys.some(k=>k.includes(n)))partial.push(c);
   else if(words.length&&(words.length>1||words[0]!==n)&&words.every(w=>keys.some(k=>k.includes(w))))keywords.push(c);
  }
- return exact.concat(prefix,partial,keywords);
+ const hits=exact.concat(prefix,partial,keywords);
+ return hits.length?hits:nearNominationMatches(s,catalog);
 }
 // Suggest only close public-title typos; this never merges or prevents a new nomination.
 function exactNominationMatches(value,source=catalog){
@@ -1961,6 +1962,36 @@ function nominationEdition(value){
  return [Array.from(key.matchAll(/(?:第)?[零一二三四五六七八九十兩两\d]+(?:季|部|篇|章|集)|(?:season|part|volume|vol|sequel)\d+|[sp]\d+$|上部|下部|上篇|下篇|前篇|后篇/gu),m=>m[0]).join('|'),
          (key.match(/\d+/g)||[]).join('|'),
          raw.match(/(?:\s|[-_])([ivx]{1,4})(?:\s*[）)])?\s*$/)?.[1]||''].join(':');
+}
+// Discovery only. Suggestions never establish identity or block submission.
+function relatedTitles(value,source){
+ const key=norm(value),han=/^[\p{Script=Han}]+$/u.test(key);
+ if(key.length>100||key.length<(han?6:10))return [];
+ const edition=nominationEdition(value);
+ const terms=s=>han?Array.from(norm(s).matchAll(/(?=([\p{Script=Han}]{2}))/gu),m=>m[1]):
+  String(s).normalize('NFKC').toLowerCase().match(/[a-z]{3,}/g)?.filter(w=>!['the','and','her','his','she','with','for','was','you','that','from','are','this'].includes(w))||[];
+ const tokens=[...new Set(terms(value))];
+ if(tokens.length<(han?5:3))return [];
+ const ranked=[];
+ for(const c of source){
+  if(c.hidden)continue;
+  const pool=new Set(),names=cardNames(c);
+  if(names.some(t=>norm(t)===key))continue;
+  if([c.title,c.en].some(t=>t&&nominationEdition(t)!=='::'&&nominationEdition(t)!==edition))continue;
+  for(const name of names){
+   if(han!==/\p{Script=Han}/u.test(name)||nominationEdition(name)!==edition)continue;
+   for(const t of terms(name))pool.add(t);
+  }
+  const common=tokens.filter(t=>pool.has(t));
+  if(common.length<(han?4:3)||common.length/tokens.length<(han ? 0.35 : 0.75))continue;
+  if(han&&!names.some(name=>{
+   const label=norm(name);
+   for(let i=0;i+3<=key.length;i++)if(label.includes(key.slice(i,i+3)))return true;
+   return false;
+  }))continue;
+  ranked.push({c,score:common.length/tokens.length+common.length/(pool.size||1)/4});
+ }
+ return ranked.sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.c);
 }
 function shortTitleDistance(a,b,max){
  if(Math.abs(a.length-b.length)>max)return max+1;
@@ -1976,7 +2007,15 @@ function shortTitleDistance(a,b,max){
  }
  return prev[b.length];
 }
+const recentTitleResults=new WeakMap();
 function nearNominationMatches(value,source=catalog){
+ const last=recentTitleResults.get(source);
+ if(last?.value===value&&last?.rows)return last.rows;
+ const rows=rankNearbyTitles(value,source);
+ recentTitleResults.set(source,{value,rows});
+ return rows;
+}
+function rankNearbyTitles(value,source){
  const key=norm(value),a=Array.from(key),chinese=/\p{Script=Han}/u.test(key),min=chinese?4:8,max=a.length>=(chinese?12:17)?2:1,edition=nominationEdition(value);
  if(a.length<min||a.length>100)return [];
  const ranked=[];
@@ -1994,6 +2033,7 @@ function nearNominationMatches(value,source=catalog){
   }
   if(best>0&&Number.isFinite(best))ranked.push({c,best});
  }
+ if(!ranked.length)return relatedTitles(value,source);
  return ranked.sort((x,y)=>x.best-y.best||String(x.c.title).localeCompare(String(y.c.title),'zh')).slice(0,3).map(x=>x.c);
 }
 function matchPortrait(c){
@@ -2026,7 +2066,7 @@ function paintNominationMatches(){
  const exact=exactNominationMatches(value),suggested=exact.length?exact.slice(0,3):nearNominationMatches(value);
  root.hidden=!suggested.length;root.replaceChildren();
  if(!suggested.length)return;
- root.innerHTML='<b>'+(exact.length?'名单里已有这个剧名，无需重复提名':'你是不是要找这部？')+'</b><small>'+(exact.length?'如果是另一部同名作品，仍可勾选下方选项并附出处。':'只是按剧名找的相近候选；不是同一部的话，照常提交。')+'</small><div class="acts">'+suggested.map(c=>'<button type="button" data-nom-work="'+esc(c.id)+'">'+matchPortrait(c)+esc(displayTitle(c))+' · '+cn[c.kind]+(c.en&&norm(c.en)!==norm(displayTitle(c))?'<small>'+esc(c.en)+'</small>':'')+'</button>').join('')+'</div>';
+ root.innerHTML='<b>'+(exact.length?'名单里已有这个剧名，无需重复提名':'你是不是要找这部？')+'</b><small>'+(exact.length?'如果是另一部同名作品，仍可勾选下方选项并附出处。':'看海报和原名，认准了点剧卡。都不对就继续提交。')+'</small><div class="acts">'+suggested.map(c=>'<button type="button" data-nom-work="'+esc(c.id)+'">'+matchPortrait(c)+esc(displayTitle(c))+' · '+cn[c.kind]+(c.en&&norm(c.en)!==norm(displayTitle(c))?'<small>'+esc(c.en)+'</small>':'')+'</button>').join('')+'</div>';
 }
 function nominationHistory(){
  const status={pending:'审核中',approved:'已收录',merged:'已合并',rejected:'未收录'};
