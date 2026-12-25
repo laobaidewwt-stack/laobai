@@ -2146,7 +2146,7 @@ function hint(){
  const current=taking()&&q&&lookup?.dataset.term===q;
  const found=current&&artCheckHits.get(lookup)?.some(r=>!r.candidateId);
  const suggested=current&&titleCheckSuggestions.get(lookup)?.length;
- $('findHint').innerHTML=state.offline?'12 月 24 日片单 · 暂时仅供查询。':(bySource?'出处关联到已有候选，请先核对剧卡。':listed?'已在候选名单，无需重复提名。点击剧卡即可查看。':found?'已找到片库资料，请核对下方剧名。':suggested?'找到相近剧名，点选后可核对完整资料。':q?(matches.length?'找到 '+matches.length+' 部相关作品。点剧卡核对，已收录就不用再提名。':taking()?'候选名单里没找到？可以在下方补提名。':'候选剧单里暂未搜到「'+esc(q)+'」。'):
+ $('findHint').innerHTML=state.offline?'已载入本地片单，暂时仅供查询。':(bySource?'出处关联到已有候选，请先核对剧卡。':listed?'已在候选名单，无需重复提名。点击剧卡即可查看。':found?'已找到片库资料，请核对下方剧名。':suggested?'找到相近剧名，点选后可核对完整资料。':q?(matches.length?'找到 '+matches.length+' 部相关作品。点剧卡核对，已收录就不用再提名。':taking()?'候选名单里没找到？可以在下方补提名。':'候选剧单里暂未搜到「'+esc(q)+'」。'):
   (taking()?'先搜剧名或粘贴链接，没进候选名单的再补提名。':phase()==='review'?'提名已截止，正在核对和合并译名。':casting()?(mode==='rep'?'剧情、颜值、尺度，三项单独打分。':'每区最多选 3 部，只投一区也可以。'):'用中文名、原名或译名找剧。'))+(nomMine.length?' <button type="button" data-nom-history>我的提名</button>':'');
  if(casting()&&cat==='ai')$('findHint').insertAdjacentHTML('beforeend',' <button type="button" data-themes>'+(theme?'题材已筛选':'筛选题材')+'</button>');
  if(!q&&!bySource&&cat==='live')$('findHint').insertAdjacentHTML('beforeend',' <button type="button" data-live-types>'+(liveFilter==='all'?'按类型找':'类型：'+esc(liveFilters[liveFilter]))+'</button>');
