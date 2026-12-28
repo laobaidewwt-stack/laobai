@@ -1190,7 +1190,7 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1;font-weight
   
   <nav class="at"><button type="button" data-atab="pend" aria-pressed="true">待审核</button><button type="button" data-atab="lib" aria-pressed="false">剧卡库</button><button type="button" data-atab="set" aria-pressed="false">评选设置</button></nav>
   <main id="admMain"></main>
-  <small class="build-stamp">版本 CBE5E362</small>
+  <small class="build-stamp">版本 2A537290</small>
 </div>
 
 
@@ -1723,7 +1723,7 @@ function toast(m){$('toast').textContent=m;$('toast').classList.add('show');clea
 function clearPhotoPreview(){if(previewPhotoUrl){URL.revokeObjectURL(previewPhotoUrl);previewPhotoUrl='';}}
 function showSheet(html){if(!$('mask').classList.contains('show'))lastTrigger=document.activeElement;clearPhotoPreview();$('sheet').innerHTML=html;$('sheet').scrollTop=0;$('sheet').setAttribute('aria-label',$('sheet').querySelector('h3')?.textContent||'评选详情');$('mask').classList.add('show');$('sheet').querySelector('button,input,select')?.focus({preventScroll:true});}
 function close(){$('gateForm')?.remove();const open=$('mask').classList.contains('show');$('mask').classList.remove('show');clearPhotoPreview();if(open&&lastTrigger?.isConnected)lastTrigger.focus({preventScroll:true});}
-const endpoint='https://rlnmzvueiogbhiuakgwy.supabase.co/functions/v1/awards',apiKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJsbm16dnVlaW9nYmhpdWFrZ3d5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMTQyNjYsImV4cCI6MjExMzY5MDI2Nn0.s5BNEws3IgOjCaFnj1Hd9VwULXCAwfHOr39gicp2YaY';
+const endpoint=officialHost+'public-awards';
 const sessionKey='laobai.awards.browser.2026.v1';
 function session(){
  let value;
@@ -1763,18 +1763,18 @@ function startupSnapshot(reason){
   browse=true;ready=true;route();
  }
  $('stage').textContent='候选片单 · 593 部';
- $('loadError').innerHTML=esc(reason)+' <button type="button" data-retry>重新连接</button>';
+ $('loadError').innerHTML=esc(reason)+' <button type="button" data-retry>重新连接</button> <a style="color:inherit;text-decoration:underline" href="https://laobai-screen-awards-2026.laobaidewwt.chatgpt.site/" target="_top">打开投票原站</a>';
 }
 
 async function api(path,body,signal){
  if(!/^\/api\/(?:state|live|ratings|nomination-progress|title-check\?q=.+|online-lookup|nominate|vote|rate)$/.test(path))throw Error('管理请使用原站。');
  if(body&&state?.offline)throw Error('正在显示离线片单，连接成功后才能提交。');
  const auth=session();
- const headers={Authorization:'Bearer '+apiKey,apikey:apiKey,'x-awards-session':auth};
+ const headers={'x-awards-session':auth};
  if(body)headers['Content-Type']='application/json';
  let r,out;
  try{
-  r=await fetch(endpoint+path.slice(4),{method:body?'POST':'GET',headers,credentials:'omit',cache:'no-store',signal:signal||AbortSignal.timeout?.(19000),body:body?JSON.stringify(body):undefined});
+  r=await fetch(endpoint+path.slice(4),{method:body?'POST':'GET',headers,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:signal||AbortSignal.timeout?.(19000),body:body?JSON.stringify(body):undefined});
   out=await r.json();
  }catch(e){
   if(signal?.aborted)throw e;
@@ -3532,7 +3532,7 @@ function paintRaceChange(before,{personal=false}={}){
  }
 }
 async function refresh({poll=false}={}){
- if(busy||demo||document.hidden)return;
+ if(busy||demo||document.hidden||window.awardsSyncing)return;window.awardsSyncing=true;
  try{
   if(poll&&casting()){
    const old=readRace();
@@ -3541,7 +3541,7 @@ async function refresh({poll=false}={}){
    if(live&&Date.parse(v.live?.asOf)<Date.parse(live.asOf))return;
    live=v.live;summary=r.scores||[];paintRaceChange(old,{personal:true});
   }else{loadState(await api('/api/state'));ready=true;route();}
- }catch(e){if(!ready||state?.offline)startupSnapshot(e.message);else if(!poll)toast(e.message);}
+ }catch(e){if(!ready||state?.offline)startupSnapshot(e.message);else if(!poll)toast(e.message);}finally{window.awardsSyncing=false;}
 }
 const cq=document.createElement('button');cq.type='button';cq.className='nb';cq.id='clearQ';cq.hidden=true;cq.textContent='清空';$('nomStart').before(cq);
 let searchComposing=false;
@@ -3689,13 +3689,13 @@ function checkSchedule(){
  }
 }
 setInterval(checkSchedule,1000);
-document.addEventListener('visibilitychange',checkSchedule);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state?.offline)refresh();else checkSchedule()});
 setInterval(()=>{if(ready&&casting()&&$('adm').hidden)refresh({poll:true});},30000);
 window.addEventListener('online',()=>{if(state?.offline)refresh();});
 setInterval(watchPublicNominations,90000);
 startupSnapshot('正在同步最新名单，暂时仅供查询。');refresh();
 }
 
-;document.querySelectorAll(".build-stamp").forEach(e=>e.textContent="版本 CBE5E362");
+;document.querySelectorAll(".build-stamp").forEach(e=>e.textContent="版本 2A537290");
 </script></body>
 </html>
