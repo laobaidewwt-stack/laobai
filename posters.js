@@ -7,7 +7,7 @@ const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$/;
 const MAX_PER_TARGET = 12;
 const FULL_EDGE = 1280, FULL_BYTES = 560000;
 const THUMB_EDGE = 360, THUMB_BYTES = 110000;
-const POLL_MS = 20000;
+const POLL_MS = 60000;
 const CACHE_MAX_BYTES = 64 * 1024 * 1024, CACHE_MAX_AGE = 30 * 86400000;
 const MESSAGES = {
   POSTER_LIMIT: '每部最多 12 张海报',
@@ -129,7 +129,7 @@ export async function preparePoster(file) {
   } finally { try { src.close?.(); } catch {} }
 }
 
-export function createPosterUI({ getCloud: rawCloud, fetcher = fetch, canWrite: rawCanWrite = () => true, toast = () => {}, titleOf = () => '' }) {
+export function createPosterUI({ canPoll = () => !document.hidden, getCloud: rawCloud, fetcher = fetch, canWrite: rawCanWrite = () => true, toast = () => {}, titleOf = () => '' }) {
   // 页面初始化早期，这些值可能还没定义；取不到就当作「还没连上」。
   const getCloud = () => { try { return rawCloud(); } catch { return null; } };
   const canWrite = () => { try { return !!rawCanWrite(); } catch { return false; } };
@@ -142,6 +142,12 @@ export function createPosterUI({ getCloud: rawCloud, fetcher = fetch, canWrite: 
   const off = () => !!unavailable && unavailable.key === stateKey && Date.now() - unavailable.at < 600000;
   let etag = null, stateKey = '', polling = null, refreshing = null, editor = null, viewer = null, queue = 0;
   const waiters = [];
+  const observed=new Map();
+  function loadCover(node,first){const img=node.querySelector('img');if(!img||!node.isConnected)return;imageURL(first,'thumb').then(u=>{if(img.isConnected&&node.dataset.pstFirst===first){img.onload=()=>node.classList.add('ready');img.src=u;if(img.complete)node.classList.add('ready')}}).catch(()=>node.classList.add('failed'));}
+  const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries){const node=entry.target,first=observed.get(node);if(!node.isConnected||!first){observer.unobserve(node);observed.delete(node);continue;}if(entry.isIntersecting&&canPoll()){observer.unobserve(node);observed.delete(node);loadCover(node,first);}}},{rootMargin:'360px',threshold:0}):null;
+  function observeCover(node,first){if(observer){observed.set(node,first);observer.observe(node)}else if(canPoll())loadCover(node,first);}
+  function pruneObserved(){for(const node of observed.keys())if(!node.isConnected){observer?.unobserve(node);observed.delete(node)}}
+
 
   const k = (kind, id) => kind + ':' + id;
   const setOf = (kind, id) => sets.get(k(kind, id)) || { ids: [], version: 0 };
@@ -210,12 +216,12 @@ export function createPosterUI({ getCloud: rawCloud, fetcher = fetch, canWrite: 
   }
   function start() {
     if (polling) return;
-    polling = setInterval(() => { if (!document.hidden) void refresh(); }, POLL_MS);
+    polling = setInterval(() => { if (canPoll()){void refresh();for(const node of observed.keys()){observer?.unobserve(node);observer?.observe(node)}} }, POLL_MS);
     document.addEventListener('visibilitychange', onVisible);
-    void refresh();
+    if(canPoll())void refresh();
   }
-  function stop() { clearInterval(polling); polling = null; document.removeEventListener('visibilitychange', onVisible); }
-  function onVisible() { if (!document.hidden) void refresh(); }
+  function stop() { clearInterval(polling); polling = null; document.removeEventListener('visibilitychange', onVisible);observer?.disconnect();observed.clear(); }
+  function onVisible() { if (canPoll()){void refresh();for(const node of observed.keys()){observer?.unobserve(node);observer?.observe(node)}} }
 
   async function slot() { if (queue < 4) { queue++; return; } await new Promise(r => waiters.push(r)); queue++; }
   function release() { queue--; const w = waiters.shift(); if (w) w(); }
@@ -248,8 +254,8 @@ export function createPosterUI({ getCloud: rawCloud, fetcher = fetch, canWrite: 
     return '<button type="button" class="pst-cover" data-pst-open="' + kind + '" data-pst-id="' + esc(id) + '" aria-label="看海报（共 ' + n + ' 张）"><span class="pst-mount"><img alt="" decoding="async" draggable="false"></span>' + (n > 1 ? '<span class="pst-count">✦ ' + n + '</span>' : '') + '</button>';
   }
   function decorate(kind, root) {
-    resetIfKeyChanged(); roots.set(kind, root); start();
-    if (etag === null && !refreshing && getCloud()?.key) void refresh();
+    resetIfKeyChanged(); roots.set(kind, root); start();pruneObserved();
+    if (etag === null && !refreshing && getCloud()?.key && canPoll()) void refresh();
     for (const [el, id] of cards(kind, root)) {
       const s = setOf(kind, id), old = el.querySelector(':scope > .pst-cover');
       if (!s.ids.length) { if (old) old.remove(); el.classList.remove('has-cover'); continue; }
@@ -259,8 +265,7 @@ export function createPosterUI({ getCloud: rawCloud, fetcher = fetch, canWrite: 
       const node = t.content.firstElementChild; node.dataset.pstFirst = s.ids[0]; node.dataset.pstN = String(s.ids.length);
       if (kind === 'work') el.prepend(node); else el.insertBefore(node, el.querySelector(':scope > .pk-title') || el.firstChild);
       el.classList.add('has-cover');
-      const img = node.querySelector('img'), first = s.ids[0];
-      imageURL(first, 'thumb').then(u => { if (img.isConnected && node.dataset.pstFirst === first) { img.src = u; img.onload = () => node.classList.add('ready'); } }).catch(() => node.classList.add('failed'));
+      const first=s.ids[0];observeCover(node,first);
     }
   }
   function redraw() {
