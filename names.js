@@ -1,5 +1,5 @@
 // Official-name confirmations and copy correspondences live separately from source records.
-import {englishKey,matchKind} from './linkage.js?v=20261127-egress-v1';
+import {englishKey,matchKind} from './linkage.js?v=20270101-egress-v2';
 export const NAMES_PROTOCOL='ledger_names_v1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(text,act,attrs='')=>`<button type="button" class="linkbtn" data-name-act="${act}" ${attrs}>${text}</button>`;
@@ -11,7 +11,7 @@ export function copyState(log){
  if(['草稿','draft','未锁定'].includes(value))return '草稿';
  return '状态待核';
 }
-export function createNamesUI({document,sharedOnly,getCloud,getActor,canWrite,fetcher,getPicks,getWorks,getLogs,getWorkLink,getLinkedWorks,linksReady,onChange,toast}){
+export function createNamesUI({document,canPoll=()=>!document.hidden,sharedOnly,getCloud,getActor,canWrite,fetcher,getPicks,getWorks,getLogs,getWorkLink,getLinkedWorks,linksReady,onChange,toast}){
  let namesTag=null;let data={names:[],copies:[]},ready=false,epoch=0,mutation=0,polling=false,connected=false,timer=null,pending=null,dialog=null,returnFocus=null,opened=null;
  const $=s=>document.querySelector(s),enabled=()=>!sharedOnly&&!!getCloud().key;
  const context=()=>({epoch,key:getCloud().key,actor:JSON.stringify(getActor())});
@@ -55,9 +55,9 @@ export function createNamesUI({document,sharedOnly,getCloud,getActor,canWrite,fe
  function workLine(work){if(!enabled())return '';if(!linksReady())return '<div class="names-work-official">官中片名 · 关联资料待核实</div>';const link=getWorkLink(work.id);if(!link?.pickId||!getPicks().has(link.pickId))return '<div class="names-work-official">未关联剧单</div>';const name=ready?nameState(link.pickId)?.name:'';return `<div class="names-work-official">${name?'官中片名：'+esc(name):ready?'官中片名待确认':'官中片名 · 确认资料待核实'}</div>`}
  function pickSummary(p){if(!enabled())return '';const ws=linksReady()?getLinkedWorks(p.id):[],cs=ready?liveCopies(p.id):[],official=ready?nameState(p.id)?.name:'';return `<div class="names-pick-summary" data-names-pick="${esc(p.id)}"><div class="names-row"><span>官中片名</span><b>${official?esc(official):ready?'待确认':'确认资料待核实'}</b></div><div class="names-row"><span>作品用名</span><div>${ws.length?ws.map(w=>`<div>《${esc(w.zh||'中文名未填')}》</div>`).join(''):linksReady()?'未关联作品':'关联资料待核实'}</div></div><div class="names-row"><span>今日文案用名</span><div>${cs.length?cs.map(l=>`<div><em class="names-copy-state">${esc(copyState(l))}</em>《${esc(copyName(l))}》 <small>${esc(l.date||'')}</small></div>`).join(''):ready?'未对应今日文案':'对应资料待核实'}</div></div><div class="names-actions">${btn(official?'改 / 撤官中确认':'确认官中名','official',`data-pick="${esc(p.id)}"`)}${btn('对应今日文案','copies',`data-pick="${esc(p.id)}"`)}</div>${btn('核实这次操作','resume',pending?'':'hidden')}</div>`}
  function clear(){epoch++;namesTag=null;mutation++;connected=false;polling=false;clearInterval(timer);timer=null;data={names:[],copies:[]};ready=false;pending=null;close();const banner=$('#namesPending');if(banner)banner.hidden=true}
- function connect(){if(!enabled()||connected)return;connected=true;void refresh();timer=setInterval(()=>{if(!document.hidden)void refresh()},15000)}
+ function connect(){if(!enabled()||connected)return;connected=true;void refresh();timer=setInterval(()=>{if(canPoll())void refresh()},60000)}
  if(!sharedOnly){document.addEventListener('click',async event=>{const el=event.target.closest('[data-name-act]');if(!el)return;event.preventDefault();event.stopPropagation();const action=el.dataset.nameAct;if(action==='close')return close();if(action==='retry')return retry();if(action==='resume')return show('核实上次操作','');if(action==='official')return officialDialog(el.dataset.pick);if(action==='copies')return copyDialog(el.dataset.pick);if(action==='confirm-official'&&opened?.kind==='official'){const name=$('#officialNameInput').value.trim();if(!name||[...name].length>300)return status('请填写 1 到 300 个字的官中片名。');return command('confirm_name',opened.id,opened.revision,{name})}if(action==='clear-official'&&opened?.kind==='official'){if(!globalThis.confirm('撤销这条官中确认？原剧单和作品里的片名不会删除或改写。'))return;return command('clear_name',opened.id,opened.revision)}if((action==='link-copy'||action==='unlink-copy')&&opened?.kind==='copies'){const id=el.dataset.log,revision=opened.versions.get(id);if(action==='unlink-copy'){if(!globalThis.confirm('只解除对应关系，保留今日文案原文？'))return;return command('unlink_copy',id,revision)}const old=copyLink(id)?.pickId;if(old&&old!==opened.pickId&&!globalThis.confirm('将这条今日文案改为对应当前剧单？两边原记录均保留。'))return;return command('link_copy',id,revision,{pickId:opened.pickId})}},true);
- document.addEventListener('visibilitychange',()=>{if(connected&&!document.hidden)void refresh()});window.addEventListener('beforeunload',event=>{if(pending){event.preventDefault();event.returnValue='操作结果待核实，请勿刷新。'}});
+ document.addEventListener('visibilitychange',()=>{if(connected&&canPoll())void refresh()});window.addEventListener('beforeunload',event=>{if(pending){event.preventDefault();event.returnValue='操作结果待核实，请勿刷新。'}});
  }
  return {connect,clear,refresh,workLine,pickSummary,state:()=>({ready,pending:!!pending}),officialName:id=>enabled()&&ready?nameState(id)?.name||'':'',copyRows:id=>enabled()&&ready?liveCopies(id):[]};
 }
