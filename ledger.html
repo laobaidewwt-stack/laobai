@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QZeAaALVVvl6UpK7p20MIG3kdR9N6c66c96P8IMLONw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://tvoynrohczmovuyorplm.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6ACX5K7CtqcpG21FYmet1/43e2bGj6ow7QYcsKMYcMg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://tvoynrohczmovuyorplm.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1031,6 +1031,13 @@ html:root[data-skin="dream"] .pk-density{background:transparent}
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
+import {TrafficGate,PickDeltaReader,MetadataDeltaReader} from './traffic-sync.js?v=20270101-egress-v2';
+let trafficStorage=null;try{trafficStorage=localStorage}catch{};
+const ledgerTraffic=new TrafficGate({storage:trafficStorage,hidden:()=>document.hidden,online:()=>navigator.onLine!==false});
+const cloudPollAllowed=()=>ledgerTraffic.canPoll();
+for(const event of ['pointerdown','touchstart','keydown','scroll'])document.addEventListener(event,()=>ledgerTraffic.activity(),{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ledgerTraffic.activity()});
+window.addEventListener('focus',()=>ledgerTraffic.activity());
 const {AuthScope,LedgerTransactions,createTransactionForms,LedgerReader,createExistingRpcTransport}=(()=>{
  const coordinator=(()=>{
 // Isolated prototype. Not imported by the published application.
@@ -1310,7 +1317,7 @@ function validateMetadataSnapshot(value){
 class LedgerReader {
  constructor({snapshot,fingerprint,bundle,onMetadata,onSubtitles,onUnchanged=()=>{},broadcast=true}){
   this.snapshot=snapshot;this.fingerprint=fingerprint;this.acceptedFingerprint=null;this.forceFull=true;this.guards=[];this.onUnchanged=onUnchanged;this.bundle=bundle;this.onMetadata=onMetadata;this.onSubtitles=onSubtitles;this.epoch=0;this.sequence=0;this.dead=false;this.running=null;this.requested=false;this.headers=new Map();this.workIds=new Set();this.texts=new Map();this.cachedHeaders=new Map();this.subSequences=new Map();this.subErrors=new Map();this.subEnabled=false;this.subRun=null;this.pendingCount=0;
-  if(broadcast&&globalThis.BroadcastChannel){this.channel=new BroadcastChannel('ledger-metadata-refresh-v2');this.channel.onmessage=()=>{this.invalidate();void this.refresh().catch(()=>{})}}
+  if(broadcast&&globalThis.BroadcastChannel){this.channel=new BroadcastChannel('ledger-metadata-refresh-v2');this.channel.onmessage=()=>{this.invalidate();if(cloudPollAllowed())void this.refresh().catch(()=>{})}}
  }
  invalidate({broadcast=false}={}){this.epoch++;this.forceFull=true;if(this.running)this.requested=true;if(broadcast)this.channel?.postMessage({changed:true})}
  status(){return {enabled:this.subEnabled,pending:this.pendingCount,failed:this.subErrors.size,missing:this.staleIds().length}}
@@ -1649,16 +1656,16 @@ function createNoticeUI(getCloud,getActor,{fetcher=globalThis.fetch.bind(globalT
 }
 
 return {createNoticeUI};})();
-import {createNamesUI} from './names.js?v=20261127-egress-v1';
-import {createLinkageUI,pickTitle as linkedPickTitle} from './linkage.js?v=20261127-egress-v1';
+import {createNamesUI} from './names.js?v=20270101-egress-v2';
+import {createLinkageUI,pickTitle as linkedPickTitle} from './linkage.js?v=20270101-egress-v2';
 import {createActivityUI} from './activity.js?v=20261107-chart2';
-import {createPosterUI} from './posters.js?v=20261109-posters-order1';
-import {OwnerKeyPicksClient,RowStore,safeURL as pkSafeURL,editable as pkEditable,patchBetween as pkPatchBetween,validateDraft as pkValidateDraft,monthDays as pkMonthDays,shiftMonth as pkShiftMonth,validDate as pkValidDate} from './core.js?v=20261116-names-n2';
+import {createPosterUI} from './posters.js?v=20270101-egress-v2';
+import {OwnerKeyPicksClient,RowStore,safeURL as pkSafeURL,editable as pkEditable,patchBetween as pkPatchBetween,validateDraft as pkValidateDraft,monthDays as pkMonthDays,shiftMonth as pkShiftMonth,validDate as pkValidDate} from './core.js?v=20270101-egress-v2';
 const SHARED_ONLY=false;
 
 (function(){
 // 海报：读写经过同一个只读门禁；回调都在用到时才取值（CLOUD 等在本函数后面才定义）。
-const POSTERS=createPosterUI({getCloud:()=>CLOUD,fetcher:(u,o)=>guardedLedgerFetch(u,o),canWrite:()=>writable,toast:m=>toast(m),titleOf:(kind,id)=>kind==='work'?(S.works.has(id)?workChineseTitle(S.works.get(id)):''):(S.picks.get(id)?.zh||S.picks.get(id)?.en||'')});
+const POSTERS=createPosterUI({canPoll:cloudPollAllowed,getCloud:()=>CLOUD,fetcher:(u,o)=>guardedLedgerFetch(u,o),canWrite:()=>writable,toast:m=>toast(m),titleOf:(kind,id)=>kind==='work'?(S.works.has(id)?workChineseTitle(S.works.get(id)):''):(S.picks.get(id)?.zh||S.picks.get(id)?.en||'')});
 const $=s=>document.querySelector(s);
 $('#txBootFailure').hidden=true;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2676,9 +2683,10 @@ function pkIssueRows(){
 }
 /* Full-access shared-key mode: same private ledger key, no accounts or new credentials. */
 const PK_ACTOR={id:'',name:''};
-const LINKS=createLinkageUI({document,sharedOnly:SHARED_ONLY,getCloud:()=>CLOUD,getActor:()=>PK_ACTOR,canWrite:()=>writable,fetcher:guardedLedgerFetch,getWorks:()=>S.works,getPicks:()=>S.picks,onChange:()=>render(),onPick:row=>{PK_ROWS.apply([row]);pkPublish()},openWork:id=>openSearchResult(id,false),openPick:id=>openSearchResult(id,true),toast,decoratePosters:root=>{POSTERS.decorate('pick',root);if(!SHARED_ONLY)POSTERS.decorate('work',root)},copyPublishLink:async(choice,guard)=>{guard();if(SHARED_ONLY||!writable)throw Error('READ_ONLY');const auth=db.authGeneration();if(!choice.edit)choice.edit=await db.transactions().open(choice.workId);guard();if(auth!==db.authGeneration())throw Error('SESSION_CHANGED');if(String(choice.edit.bundle.work.data?.pubLink||'').trim())throw Error('TARGET_NOT_EMPTY');if(!choice.request)choice.request={version:1,mode:'save',savePurpose:'metadata_only',work:{id:choice.workId,expected:choice.edit.bundle.work,patch:{pubLink:choice.url}},subs:{action:'keep',expected:choice.edit.bundle.subs}};try{await LINKS.refresh();guard();await db.transactions().save(choice.edit,choice.request);guard();await db.retry()}finally{void txForms?.refreshPending()}}});
-const NAMES=createNamesUI({document,sharedOnly:SHARED_ONLY,getCloud:()=>CLOUD,getActor:()=>PK_ACTOR,canWrite:()=>writable,fetcher:guardedLedgerFetch,getPicks:()=>S.picks,getWorks:()=>S.works,getLogs:()=>S.logs,getWorkLink:id=>LINKS.getWorkLink(id),getLinkedWorks:id=>LINKS.getLinkedWorks(id),linksReady:()=>LINKS.relationsReady(),onChange:()=>render(),toast});
-const PK_CLIENT=new OwnerKeyPicksClient(()=>CLOUD,()=>PK_ACTOR,guardedLedgerFetch),PK_ROWS=new RowStore();
+const LINKS=createLinkageUI({document,canPoll:cloudPollAllowed,sharedOnly:SHARED_ONLY,getCloud:()=>CLOUD,getActor:()=>PK_ACTOR,canWrite:()=>writable,fetcher:guardedLedgerFetch,getWorks:()=>S.works,getPicks:()=>S.picks,onChange:()=>render(),onPick:row=>{PK_ROWS.apply([row]);pkPublish()},openWork:id=>openSearchResult(id,false),openPick:id=>openSearchResult(id,true),toast,decoratePosters:root=>{POSTERS.decorate('pick',root);if(!SHARED_ONLY)POSTERS.decorate('work',root)},copyPublishLink:async(choice,guard)=>{guard();if(SHARED_ONLY||!writable)throw Error('READ_ONLY');const auth=db.authGeneration();if(!choice.edit)choice.edit=await db.transactions().open(choice.workId);guard();if(auth!==db.authGeneration())throw Error('SESSION_CHANGED');if(String(choice.edit.bundle.work.data?.pubLink||'').trim())throw Error('TARGET_NOT_EMPTY');if(!choice.request)choice.request={version:1,mode:'save',savePurpose:'metadata_only',work:{id:choice.workId,expected:choice.edit.bundle.work,patch:{pubLink:choice.url}},subs:{action:'keep',expected:choice.edit.bundle.subs}};try{await LINKS.refresh();guard();await db.transactions().save(choice.edit,choice.request);guard();await db.retry()}finally{void txForms?.refreshPending()}}});
+const NAMES=createNamesUI({document,canPoll:cloudPollAllowed,sharedOnly:SHARED_ONLY,getCloud:()=>CLOUD,getActor:()=>PK_ACTOR,canWrite:()=>writable,fetcher:guardedLedgerFetch,getPicks:()=>S.picks,getWorks:()=>S.works,getLogs:()=>S.logs,getWorkLink:id=>LINKS.getWorkLink(id),getLinkedWorks:id=>LINKS.getLinkedWorks(id),linksReady:()=>LINKS.relationsReady(),onChange:()=>render(),toast});
+const PK_CLIENT=new OwnerKeyPicksClient(()=>CLOUD,()=>PK_ACTOR,guardedLedgerFetch),PK_ROWS=new RowStore(),PK_DELTA=new PickDeltaReader((name,args)=>PK_CLIENT.rpc(name,args),PK_ROWS);
+let PK_AUX_LAST=0;
 let PK_EDIT=null,PK_TIMER=null,PK_SESSION=0,PK_SYNCING=false,PK_CONNECTED=false;
 const PK_NOTICE=createNoticeUI(()=>CLOUD,()=>PK_ACTOR,{fetcher:guardedLedgerFetch,canWrite:()=>writable});const PK_ACTIVITY=createActivityUI(()=>CLOUD,()=>PK_ACTOR,{fetcher:guardedLedgerFetch,onUnreadChange:()=>renderChartHead(),onError:e=>{if(e.message==='STORAGE_UNAVAILABLE')toast('浏览器未允许保存已读进度，刷新后可能再次看到提醒')}});
 const PK_RESPONSES=new ReactionController({store:PK_ROWS,request:(name,args)=>PK_CLIENT.rpc(name,args),getActor:()=>PK_ACTOR,onChange:()=>pkPublish(),onCommit:()=>{PK_NOTICE.sync();PK_ACTIVITY.sync()},onError:(error,uncertain)=>{if(error.code==='bad_key'||error.code==='actor_required')pkError(error);else{toast(uncertain?'没存上，请再试一次。已保留草稿，先核对上次结果':'没存上，请再试一次');void pkSync()}}});
@@ -2720,12 +2728,12 @@ function pkError(e){
  toast('网络未确认保存结果，请刷新核对；新增重试不会重复创建');
 }
 async function pkSync(){
- if(!PK_CONNECTED||PK_SYNCING)return;const session=PK_SESSION;PK_SYNCING=true;
- try{const rows=await PK_CLIENT.rpc('ledger_picks_list');if(session!==PK_SESSION)return;PK_ROWS.apply(rows);pkPublish();PK_NOTICE.sync();PK_ACTIVITY.sync();$('#pkSyncNote').textContent='已同步 · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+ if(!PK_CONNECTED||PK_SYNCING||!cloudPollAllowed())return;const session=PK_SESSION;PK_SYNCING=true;
+ try{const changed=await PK_DELTA.refresh();if(session!==PK_SESSION)return;if(changed)pkPublish();if(changed||Date.now()-PK_AUX_LAST>=60000){PK_AUX_LAST=Date.now();PK_NOTICE.sync();PK_ACTIVITY.sync()}$('#pkSyncNote').textContent='已同步 · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
  catch(e){if(session===PK_SESSION)pkError(e)}finally{if(session===PK_SESSION)PK_SYNCING=false}
 }
-function pkOnLedgerReady(){LINKS.connect();NAMES.connect();if(!PK_CONNECTED){PK_CONNECTED=true;PK_NOTICE.connect();PK_ACTIVITY.connect();PK_SESSION++;PK_TIMER=setInterval(()=>{if(!document.hidden)void pkSync()},30000);void pkSync()}render()}
-function pkDisconnect(){LINKS.clear();NAMES.clear();PK_COMPOSING=false;PK_RESPONSE_REDRAW=false;PK_COMPOSITION_TOKEN++;PK_RESPONSES.clear();PK_NOTICE.clear();PK_ACTIVITY.clear();PK_SESSION++;PK_CLIENT.clear();PK_CONNECTED=false;PK_EDIT=null;PK_ROWS.clear();PK_BUSY.clear();PK_SYNCING=false;clearInterval(PK_TIMER);$('#pkOv').hidden=true;$('#pkForm').reset();$('#kIssues').innerHTML='';S.picks.clear();render()}
+function pkOnLedgerReady(){LINKS.connect();NAMES.connect();if(!PK_CONNECTED){PK_CONNECTED=true;PK_NOTICE.connect();PK_ACTIVITY.connect();PK_SESSION++;PK_TIMER=setInterval(()=>{if(cloudPollAllowed())void pkSync()},30000);void pkSync()}render()}
+function pkDisconnect(){LINKS.clear();NAMES.clear();PK_COMPOSING=false;PK_RESPONSE_REDRAW=false;PK_COMPOSITION_TOKEN++;PK_RESPONSES.clear();PK_NOTICE.clear();PK_ACTIVITY.clear();PK_SESSION++;PK_CLIENT.clear();PK_DELTA.reset();PK_AUX_LAST=0;PK_CONNECTED=false;PK_EDIT=null;PK_ROWS.clear();PK_BUSY.clear();PK_SYNCING=false;clearInterval(PK_TIMER);$('#pkOv').hidden=true;$('#pkForm').reset();$('#kIssues').innerHTML='';S.picks.clear();render()}
 function pkAskMe(){$('#pkActorPanel').hidden=false;$('#pkActorName').value=PK_ACTOR.name;$('#pkActorName').focus()}
 function pkSaveActor(e){e.preventDefault();const name=$('#pkActorName').value.trim();if(!name||name.length>80)return toast('署名请填 1 到 80 个字');PK_CLIENT.clear();PK_RESPONSES.clear();PK_ACTOR.name=name;LINKS.clear();NAMES.clear();LINKS.connect();NAMES.connect();pkSet('picks_actor_name',name);$('#pkActorPanel').hidden=true;render();toast('署名已记下，仅作协作标记，不是个人账号')}
 function pkRenderCalendar(){
@@ -2981,16 +2989,17 @@ function guardedLedgerFetch(url,options={}){
   }
  }
  const name=String(url).split('/').pop();
- if(SHARED_ONLY&&!/^ledger_picks_(?:list|create|update|claim|delete|react|reply|reply_delete|notice|link_flags)$/.test(name)&&!/^ledger_pick_poster_(?:sets|get|add|arrange)$/.test(name))return Promise.reject(Object.assign(new Error('共享视图不读取作品库资料。'),{code:'shared_only'}));
- const read=['ledger_tx_fingerprint','ledger_tx_snapshot','ledger_tx_bundle','ledger_tx_status','ledger_get','ledger_all','ledger_pull','ledger_inbox_pending_page','ledger_picks_list','ledger_links_snapshot','ledger_names_snapshot','ledger_picks_link_flags','ledger_pick_poster_sets','ledger_pick_poster_get','ledger_poster_sets','ledger_poster_get'].includes(name)||(name==='ledger_picks_notice'&&['config','status','changes','events_since'].includes(body.p_op));
+ if(SHARED_ONLY&&!/^ledger_picks_(?:list|sync|create|update|claim|delete|react|reply|reply_delete|notice|link_flags)$/.test(name)&&!/^ledger_pick_poster_(?:sets|get|add|arrange)$/.test(name))return Promise.reject(Object.assign(new Error('共享视图不读取作品库资料。'),{code:'shared_only'}));
+ const read=['ledger_tx_fingerprint','ledger_tx_snapshot','ledger_tx_delta','ledger_tx_bundle','ledger_tx_status','ledger_get','ledger_all','ledger_pull','ledger_inbox_pending_page','ledger_picks_list','ledger_picks_sync','ledger_links_snapshot','ledger_names_snapshot','ledger_picks_link_flags','ledger_pick_poster_sets','ledger_pick_poster_get','ledger_poster_sets','ledger_poster_get'].includes(name)||(name==='ledger_picks_notice'&&['config','status','changes','events_since'].includes(body.p_op));
  if(!read&&!writable)return Promise.reject(Object.assign(new Error('当前为只读，未发送修改。'),{code:'read_only'}));
- return fetch(url,options);
+ const pause=ledgerTraffic.error();if(pause)return Promise.reject(pause);
+ return fetch(url,options).then(r=>{ledgerTraffic.response(r);return r},e=>{if(e?.name!=='AbortError')ledgerTraffic.networkFailure();throw e});
 }
 window.addEventListener('storage',e=>{if((e.key==='ledger_tx_scope'||e.key==='ledger_key')&&db){try{TX_SCOPE.assert();if(e.key==='ledger_key'&&localStorage.getItem('ledger_key')!==CLOUD.key)throw Error('key changed')}catch{CLOUD.key='';TX_SCOPE.key='';db.resetSession();pkDisconnect();showLedgerAccess('钥匙在另一标签页发生变化。旧草稿不会转移，请重新输入当前钥匙。')}}});
 function sharedPicksDb(){
  let generation=0;
  const reset=()=>{generation++;writable=false;S.works.clear();S.logs=[];S.days.clear();S.subs=null;S.ready=0;pkDisconnect()};
- const retry=async()=>{reset();const ticket=generation,key=CLOUD.key;if(!key){showLedgerAccess();return false}try{const rows=await PK_CLIENT.rpc('ledger_picks_list');if(ticket!==generation||key!==CLOUD.key)return false;PK_ROWS.apply(rows);writable=true;S.ready=3;S.view='picks';confirmLedgerAccess();pkPublish();setStatus('仅剧单视图：此页面不读取作品库资料。');return true}catch(e){if(ticket===generation){writable=false;if(e.code==='bad_key')rejectLedgerAccess();else setStatus('剧单暂时连不上，请稍后重试。')}return false}};
+ const retry=async()=>{reset();const ticket=generation,key=CLOUD.key;if(!key){showLedgerAccess();return false}try{await PK_DELTA.refresh();if(ticket!==generation||key!==CLOUD.key)return false;writable=true;S.ready=3;S.view='picks';confirmLedgerAccess();pkPublish();setStatus('仅剧单视图：此页面不读取作品库资料。');return true}catch(e){if(ticket===generation){writable=false;if(e.code==='bad_key')rejectLedgerAccess();else setStatus('剧单暂时连不上，请稍后重试。')}return false}};
  return {retry,resetSession:reset,authGeneration:()=>generation,canWrite:()=>writable,close:reset};
 }
 function supaDb(){
@@ -3000,7 +3009,7 @@ function supaDb(){
   const requestKey=CLOUD.key,requestSession=session,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),fn==='ledger_tx_snapshot'&&!loaded?25000:15000);
   try{const r=await guardedLedgerFetch(CLOUD.url+'/rest/v1/rpc/'+fn,{method:'POST',signal:controller.signal,headers:{apikey:CLOUD.anon,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_key:requestKey},args||{}))});
    const text=await r.text();if(requestKey!==CLOUD.key||requestSession!==session)throw Object.assign(new Error('key changed'),{code:'stale_key'});
-   if(!r.ok){const e=new Error(text);e.code=/bad key/.test(text)?'bad_key':r.status===413?'quota_exceeded':'http_'+r.status;throw e}return text?JSON.parse(text):null;
+   if(!r.ok){const e=new Error(text);e.code=/bad key/.test(text)?'bad_key':r.status===402?'quota_exceeded':r.status===429?'rate_limited':r.status===413?'quota_exceeded':'http_'+r.status;throw e}return text?JSON.parse(text):null;
   }finally{clearTimeout(timeout)}
  };
  const readTransport=createExistingRpcTransport(call);
@@ -3016,7 +3025,7 @@ function supaDb(){
   const next={works:new Map(),logs:new Map(),days:new Map()};for(const row of snapshot.rows)next[row.coll].set(row.id,structuredClone(row.data));
   for(const c of ['works','logs','days'])cache[c]=next[c];cache.subs=new Map([...(texts||[])].map(([id,text])=>[id,{text}]));subStatus=status;loaded=true;connected=true;subtitleNotice();publish();
  }
- function makeReader(){return new LedgerReader({snapshot:()=>call('ledger_tx_snapshot'),fingerprint:()=>call('ledger_tx_fingerprint'),onUnchanged:()=>{connected=true;writable=loaded&&connected&&capable;publish()},bundle:id=>readTransport.bundle(id),onMetadata:applyMetadata,onSubtitles:(texts,status)=>{cache.subs=new Map([...(texts||[])].map(([id,text])=>[id,{text}]));subStatus=status;subtitleNotice();publish()}})}
+ function makeReader(){const delta=new MetadataDeltaReader(call);return new LedgerReader({snapshot:()=>delta.snapshot(),fingerprint:()=>call('ledger_tx_fingerprint'),onUnchanged:()=>{connected=true;writable=loaded&&connected&&capable;publish()},bundle:id=>readTransport.bundle(id),onMetadata:applyMetadata,onSubtitles:(texts,status)=>{cache.subs=new Map([...(texts||[])].map(([id,text])=>[id,{text}]));subStatus=status;subtitleNotice();publish()}})}
  reader=makeReader();
  async function applyBundle(_bundle,guard=()=>{}){
   // A delayed transaction bundle may predate an already accepted snapshot.
@@ -3025,12 +3034,12 @@ function supaDb(){
   if(subStatus.enabled)await target.refreshSubtitles();
  }
  const transactions=()=>{TX_SCOPE.assert();if(!CLOUD.key)throw Object.assign(new Error('No key'),{code:'stale_key'});if(!tx){const epoch=session;tx=new LedgerTransactions({scope:TX_SCOPE.id,key:CLOUD.key,call,assertCurrent:(scope,key)=>{TX_SCOPE.assert(scope,key);if(key!==CLOUD.key)throw Object.assign(new Error('Key changed'),{code:'stale_key'})},assertWritable:()=>{if(!TX_SCOPE.durable)throw Object.assign(new Error('Scope unavailable'),{code:'scope_unavailable'})},beforeWrite:()=>reader.invalidate(),afterWrite:()=>{if(epoch===session)void reader.refresh().catch(readFailure)},applyBundle})}return tx};
- function resetSession(){session++;tx?.close();tx=null;reader.close();reader=makeReader();loaded=false;connected=false;capable=false;probe=null;inboxRunning=false;reason='正在检查本机保存能力…';lastPublished='';clearTimeout(timer);COLS.forEach(c=>cache[c].clear());subStatus={enabled:false,pending:0,failed:0,missing:0};inboxAfter=null;inboxProblems.clear();inboxScanProblems.clear();S.works=new Map();S.logs=[];S.subs=null;S.days=new Map();S.ready=0;writable=false;txForms?.reset();subtitleNotice();render()}
+ function resetSession(){session++;tx?.close();tx=null;reader.close();reader=makeReader();loaded=false;connected=false;capable=false;probe=null;inboxRunning=false;reason='正在检查本机保存能力…';lastPublished='';clearTimeout(timer);COLS.forEach(c=>cache[c].clear());subStatus={enabled:false,pending:0,failed:0,missing:0};inboxAfter=null;lastInboxPoll=0;inboxProblems.clear();inboxScanProblems.clear();S.works=new Map();S.logs=[];S.subs=null;S.days=new Map();S.ready=0;writable=false;txForms?.reset();subtitleNotice();render()}
  async function probeWrites(){
   if(probe)return probe;const epoch=session;probe=(async()=>{let okay=false,note='';try{await transactions().checkCapability();okay=true}catch(e){note=e.code==='coordination_unavailable'?'此浏览器没有安全保存锁':e.code==='scope_unavailable'?'无法持久保存本机恢复标记':'本机恢复存储不可用'}if(epoch!==session)return false;capable=okay;reason=okay?'':'只读模式：'+note+'。云端记录继续更新，所有修改与自动导入已停用。';writable=loaded&&connected&&capable;publish();return okay})().finally(()=>{if(epoch===session)probe=null});return probe;
  }
  function readFailure(error){if(error?.code==='stale_key')return;connected=false;writable=false;batches.forEach(s=>s.err?.(error));COLS.forEach(c=>listeners[c]?.forEach(s=>s.err?.(error)))}
-  let inboxAfter=null,inboxProblems=new Map(),inboxScanProblems=new Map();
+  let inboxAfter=null,inboxProblems=new Map(),inboxScanProblems=new Map(),lastInboxPoll=0;
   function showInboxProblems(){
     const issues=new Map([...inboxProblems,...inboxScanProblems]),el=$('#inboxStatus');
     el.hidden=!issues.size;
@@ -3070,8 +3079,8 @@ function supaDb(){
     if(count)toast('收到 '+count+' 篇新文案，放进「今日文案」了');
   }
 
- function scheduleInbox(){if(!capable||!writable||inboxRunning)return;inboxRunning=true;const epoch=session;void drainInbox().catch(e=>{if(epoch===session&&e.code!=='stale_key')toast('云端文案暂未导入，已保留等待重试')}).finally(()=>{if(epoch===session)inboxRunning=false})}
- async function loop(){if(!CLOUD.key)return false;const epoch=session;clearTimeout(timer);try{const accepted=await reader.refresh();if(epoch!==session)return false;if(accepted){if(!PK_CONNECTED)confirmLedgerAccess();void probeWrites().then(ok=>{if(epoch===session&&ok)scheduleInbox()});void txForms?.refreshPending()}return accepted}catch(e){if(epoch===session)readFailure(e);return false}finally{if(epoch===session){clearTimeout(timer);timer=setTimeout(loop,document.hidden?60000:10000)}}}
+ function scheduleInbox(){if(!capable||!writable||inboxRunning||!cloudPollAllowed()||Date.now()-lastInboxPoll<60000)return;lastInboxPoll=Date.now();inboxRunning=true;const epoch=session;void drainInbox().catch(e=>{if(epoch===session&&e.code!=='stale_key')toast('云端文案暂未导入，已保留等待重试')}).finally(()=>{if(epoch===session)inboxRunning=false})}
+ async function loop(manual=false){if(!CLOUD.key)return false;const epoch=session;clearTimeout(timer);if(!manual&&!cloudPollAllowed()){timer=setTimeout(loop,ledgerTraffic.delay(30000));return false}try{const accepted=await reader.refresh();if(epoch!==session)return false;if(accepted){if(!PK_CONNECTED)confirmLedgerAccess();void probeWrites().then(ok=>{if(epoch===session&&ok)scheduleInbox()});void txForms?.refreshPending()}return accepted}catch(e){if(epoch===session)readFailure(e);return false}finally{if(epoch===session){clearTimeout(timer);timer=setTimeout(loop,ledgerTraffic.delay(30000))}}}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){clearTimeout(timer);void loop()}});
  const split=p=>{const i=p.indexOf('/');return[p.slice(0,i),p.slice(i+1)]},newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  const local=(c,id,data)=>{reader.invalidate({broadcast:true});if(cache[c]&&c!=='subs'){if(data==null)cache[c].delete(id);else cache[c].set(id,structuredClone(data));publish()}void reader.refresh().catch(readFailure)};
@@ -3084,7 +3093,7 @@ function supaDb(){
  return {close(){session++;clearTimeout(timer);reader.close();tx?.close()},transactions,resetSession,authGeneration:()=>session,canWrite:()=>loaded&&connected&&capable,writeReason:()=>connected?reason:'云端连接暂时中断，显示上次读取的记录，暂不能修改。',probeWrites,reader:()=>reader,
   async loadSubtitles(){return reader.loadSubtitles()},
   onBatch(cb,err){const item={cb,err};batches.push(item);if(loaded){lastPublished='';publish()}return()=>{const i=batches.indexOf(item);if(i>=0)batches.splice(i,1)}},
-  retry(){clearTimeout(timer);return loop()},doc:p=>{const[c,id]=split(p);return ref(c,id)},
+  retry(){clearTimeout(timer);return loop(true)},doc:p=>{const[c,id]=split(p);return ref(c,id)},
   collection:c=>({doc:id=>ref(c,id||newId()),async add(data){const item=ref(c,newId());await item.set(data);return item},async get(){const rows=cache[c]&&c!=='subs'?[...cache[c]].map(([id,data])=>({id,data})):await call('ledger_all',{p_coll:c})||[];return{docs:rows.map(row=>({id:row.id,data:()=>structuredClone(row.data)}))}},onSnapshot(cb,err){const item={cb,err};(listeners[c]??=[]).push(item);if(loaded)cb(snap(c));return()=>{listeners[c]=listeners[c].filter(x=>x!==item)}}})};
 }
 
@@ -3101,10 +3110,10 @@ async function offerFile(name,data,mime){
   if(SHARED_ONLY){db=sharedPicksDb();S.view='picks';S.works.clear();S.logs=[];S.days.clear();S.subs=null;void db.retry();return}
   db=supaDb();
   txForms=createTransactionForms({document,getDb:()=>db,S,populateWork,openOv,closeOv,toast,findWork,normName,ymd,legacyLog:saveLegacyLog,writable:()=>writable,posters:POSTERS,onWorkOpen:(id,isNew)=>LINKS.edit('work',id,{isNew}),onWorkSaved:async id=>{const generation=db.authGeneration();try{await db.retry();if(generation===db.authGeneration())await LINKS.saved('work',id)}catch{toast('作品已保存，关联资料暂未同步。稍后可从作品卡片继续。')}}});
-  writable=false;setStatus(CLOUD.key?'正在读取云端账本…':'请输入一次钥匙，打开这台设备上的账本。');
+  writable=false;setStatus(CLOUD.key?(ledgerTraffic.blocked()?.kind==='quota_exceeded'?'云端流量额度暂时用完，已暂停高频重试；历史记录仍在云端。':'正在读取云端账本…'):'请输入一次钥匙，打开这台设备上的账本。');
   if(!CLOUD.key)showLedgerAccess();
-  const timer=setTimeout(()=>{if(CLOUD.key&&S.ready<3)setStatus('云端记录读取较慢，正在继续加载…')},10000);
-  const fail=e=>{if(e?.code==='stale_key')return;clearTimeout(timer);writable=false;if(e&&e.code==='bad_key'){rejectLedgerAccess();setStatus('请输入正确钥匙。记录仍保存在云端。')}else if(e&&e.code==='revoked'){writable=false;setStatus('这个页面的访问权限变了，暂时只能看')}else setStatus(S.ready<3?'云端数据尚未加载成功 正在自动重试 这不代表今天没有记录':'云端连接暂时中断 正在自动重试 当前显示上次读取的记录');render()};
+  const timer=setTimeout(()=>{if(CLOUD.key&&S.ready<3&&!ledgerTraffic.blocked())setStatus('云端记录读取较慢，正在继续加载…')},10000);
+  const fail=e=>{if(e?.code==='stale_key')return;clearTimeout(timer);writable=false;if(e&&e.code==='bad_key'){rejectLedgerAccess();setStatus('请输入正确钥匙。记录仍保存在云端。')}else if(e&&e.code==='revoked'){writable=false;setStatus('这个页面的访问权限变了，暂时只能看')}else if(e&&e.code==='quota_exceeded'){setStatus('云端流量额度暂时用完，已暂停高频重试；历史记录仍在云端。')}else setStatus(S.ready<3?'云端数据尚未加载成功 正在自动重试 这不代表今天没有记录':'云端连接暂时中断 正在自动重试 当前显示上次读取的记录');render()};
   db.onBatch(snap=>{
     S.works=new Map(snap.works.docs.map(d=>[d.id,Object.assign({id:d.id},d.data())]));
     S.logs=snap.logs.docs.map(d=>Object.assign({id:d.id},d.data()));
